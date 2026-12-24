@@ -1,0 +1,15 @@
+KF: qwen3:4b | Vorauswahl: Modell allein 7/60, Suche allein 59/60, Suche und bei Unsicherheit das Modell 58/60, 20.4 s je Frage
+KF: qwen3:4b | alle Überschriften: Modell allein 0/60, Suche allein 59/60, Suche und bei Unsicherheit das Modell 56/60, 7.0 s je Frage
+KF: MANGEL 82 s | Meine Wärmepumpe schaltet ständig mit Hochdruckstörung ab. | nicht auf Deutsch
+KF: MANGEL 70 s | Warum vereist mein Verdampfer nur auf einer Seite? | nicht auf Deutsch
+KF: MANGEL 89 s | Was sagen meine Messwerte, und was soll ich als Nächstes tun? | nicht auf Deutsch
+KF: MANGEL 65 s | Welche Temperatur hat R32 bei 8 bar? | nicht auf Deutsch | ausgeblendet: 1 bar
+KF: MANGEL 86 s | Muss eine Anlage mit 5 kg R454C geprüft werden? | nicht auf Deutsch | ausgeblendet: 730 kg
+KF: ok 65 s | Was ist Überhitzung?
+KF: ok 57 s | Was ist Unterkühlung?
+KF: MANGEL 69 s | Wie viel Strom spart 1 K weniger Verflüssigungstemperatur? | nicht auf Deutsch
+KF: MANGEL 67 s | Verdichter brummt und geht wieder aus. Einphasig. | nicht auf Deutsch
+KF: MANGEL 88 s | Darf ich R404A noch nachfüllen? | nicht auf Deutsch
+KF: ok 71 s | Wie prüfe ich ein 4-Wege-Ventil?
+KF: ok 65 s | Wie lange muss ich Vakuum ziehen?
+KF: qwen3:4b: 4 von 12 Erklärungen ohne Widerspruch, bei 2 wurden Sätze ohne Beleg ausgeblendet, 73 s je Erklärung
