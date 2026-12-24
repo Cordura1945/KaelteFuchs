@@ -1,0 +1,125 @@
+ator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest --extracted-metadata-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsTests.build/KaelteFuchsTests.DependencyMetadataFileList --source-file /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest/Info.plist --archive-ssu-assets
+2026-12-24 05:29:08.073 appintentsnltrainingprocessor[2508:10931] Parsing options for appintentsnltrainingprocessor
+2026-12-24 05:29:08.074 appintentsnltrainingprocessor[2508:10931] Starting AppIntents SSU YAML Generation
+2026-12-24 05:29:08.074 appintentsnltrainingprocessor[2508:10931] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest (in target 'KaelteFuchsTests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest (in target 'KaelteFuchsTests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest
+
+Touch /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest (in target 'KaelteFuchsTests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/PlugIns/KaelteFuchsTests.xctest
+
+CodeSign /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/KaelteFuchs.debug.dylib (in target 'KaelteFuchs' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/KaelteFuchs.debug.dylib
+
+CodeSign /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/__preview.dylib (in target 'KaelteFuchs' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app/__preview.dylib
+
+CodeSign /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app (in target 'KaelteFuchs' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app (in target 'KaelteFuchs' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app
+
+Validate /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app (in target 'KaelteFuchs' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-validationUtility /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app (in target 'KaelteFuchs' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchs.app
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Info.plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/empty-KaelteFuchsUITests.plist (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-infoPlistUtility /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/empty-KaelteFuchsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Info.plist
+
+Ld /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/KaelteFuchsUITests normal (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/_temp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/KaelteFuchsUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/KaelteFuchsUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/KaelteFuchsUITests
+
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/KaelteFuchsUITests --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.3AdUtV/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.3AdUtV/Metal.xctoolchain --module-name KaelteFuchsUITests --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier de.kaeltefuchs.app.uitests --output /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/KaelteFuchsUITests --dependency-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests.SwiftFileList --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/KaelteFuchsUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/KaelteFuchsUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/Objects-normal/arm64/KaelteFuchsUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-24 05:29:08.860 appintentsmetadataprocessor[2519:10978] Starting appintentsmetadataprocessor export
+2026-12-24 05:29:08.862 appintentsmetadataprocessor[2519:10978] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/ssu --bundle-id de.kaeltefuchs.app.uitests --product-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest --extracted-metadata-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/KaelteFuchs.build/Debug-iphonesimulator/KaelteFuchsUITests.build/KaelteFuchsUITests.DependencyMetadataFileList --source-file /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-24 05:29:08.910 appintentsnltrainingprocessor[2520:10987] Parsing options for appintentsnltrainingprocessor
+2026-12-24 05:29:08.911 appintentsnltrainingprocessor[2520:10987] Starting AppIntents SSU YAML Generation
+2026-12-24 05:29:08.911 appintentsnltrainingprocessor[2520:10987] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /bin/mkdir -p /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/Info.plist /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME KaelteFuchsUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER de.kaeltefuchs.app.uitests.xctrunner --macro-expansion TESTPRODUCTNAME KaelteFuchsUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER de.kaeltefuchs.app.uitests --copy-value UIDeviceFamily /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest/Info.plist --outdir /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app -- /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/KaelteFuchsUITests-Runner (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/KaelteFuchsUITests-Runner -extract arm64
+
+Copy /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PkgInfo /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app
+
+CodeSign /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest
+
+CodeSign /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app
+/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest
+
+Touch /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest (in target 'KaelteFuchsUITests' from project 'KaelteFuchs')
+    cd /Users/runner/work/KaelteFuchs/KaelteFuchs/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/KaelteFuchsUITests-Runner.app/PlugIns/KaelteFuchsUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+

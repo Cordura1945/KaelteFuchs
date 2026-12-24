@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "91E542DF-3804-4B00-9117-5493C01D285E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "start_0_EE832C56-08A1-4E6E-A45F-C72B6BF554A8.png",
+        "timestamp" : 1798090491.273
+      }
+    ],
+    "testIdentifier" : "AblaufTests/testStart()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/AblaufTests/testStart"
+  }
+]

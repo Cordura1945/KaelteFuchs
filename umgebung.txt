@@ -1,0 +1,31 @@
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Xcode 27.1
+Build version 27A9275
+swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx27.0.0
+Apple M1 (Virtual)
+3
+7516192768
+-- iOS 27.0 --
+    iPhone 18 Pro (60A4A74A-640F-4600-ABC5-2D85354622DE) (Shutdown) 
+    iPhone 18 Pro Max (F009E434-8C1E-4D9B-B5D1-8995E032D0AB) (Shutdown) 
+    iPhone 17e (FEE5AA99-E41B-40E7-94AA-3E9AAFF2632B) (Shutdown) 
+    iPhone Air (B883A340-82CD-4A04-82B4-3E4F736D7CE5) (Shutdown) 
+    iPhone 17 (67A19394-84B0-410F-B0E3-A58B4380B622) (Shutdown) 
+-- iOS 27.1 --
+    iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9) (Shutdown) 
+-- iOS 27.2 --
+    iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46) (Shutdown) 
+-- iOS 27.2 --
+    iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126) (Shutdown) 
+    iPhone 17e (E0512A00-C77B-4564-9BF2-EE24E6EBFC23) (Shutdown) 
+    iPhone Air (148FB4DA-67C9-427F-9871-08BCB3F2B4B4) (Shutdown) 
+    iPhone 17 (05C22DCA-6EC8-42A1-8643-809849D2E8EC) (Shutdown) 
+    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Shutdown) 
+[38;2;255;107;128mYOU HAVE NOT AGREED TO THE APPLE FOUNDATION MODELS CLI LEGAL NOTICE & TERMS.
+Agreeing to the Apple Foundation Models CLI Legal Notice & Terms applies to every user on the machine, so it must be run as a privileged user (e.g. 'sudo fm license').
+[0m[38;2;255;107;128mYOU HAVE NOT AGREED TO THE APPLE FOUNDATION MODELS CLI LEGAL NOTICE & TERMS.
+Agreeing to the Apple Foundation Models CLI Legal Notice & Terms applies to every user on the machine, so it must be run as a privileged user (e.g. 'sudo fm license').
+[0m
