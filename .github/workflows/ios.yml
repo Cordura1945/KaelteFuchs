@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad', echt: 'ja' }
-          - { name: 'Azubi, Anzeige, Barriere', teile: 'Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17|KI:KaelteFuchsUITests/KiTests:iPhone 17', modell: 'granite4:350m' }
+          - { name: 'Azubi, Anzeige, Barriere', teile: 'Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17|KI:KaelteFuchsUITests/KiTests:iPhone 17', modell: 'attrappe' }
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
@@ -28,14 +28,12 @@ jobs:
           xcodebuild build-for-testing -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,name=iPhone 17,OS=27.2" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { echo FEHLER > "$RUNNER_TEMP/bau.kaputt"; grep -E "error:|ld: |BUILD FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -60; }
           # Kennt das System die Siri-Befehle?
           M=$(find "$RUNNER_TEMP/dd/Build/Products" -path "*KaelteFuchs.app/Metadata.appintents/extract.actionsdata" | head -1); if [ -n "$M" ]; then echo "warning: KF Siri: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(list(d.get('actions',{}).keys()),[p.get('key') for s in d.get('autoShortcuts',[]) for p in s.get('phraseTemplates',[])])" "$M" 2>&1 | tail -1)" >> "$RUNNER_TEMP/bau.log"; else echo "warning: KF Siri: keine Befehle im Paket" >> "$RUNNER_TEMP/bau.log"; fi
-      - name: Freies Sprachmodell starten
-        # Kleinstes Modell unter Apache-2.0: Hier geht es nur um den Ablauf in der App. Die Qualität prüft ki.yml.
+      - name: KI-Dienst nachstellen
+        # Antwortet sofort und immer gleich: Hier geht es nur um den Ablauf in der App. Echte Modelle prüfen ki.yml und vergleich.yml.
         if: matrix.modell
         run: |
-          HOMEBREW_NO_AUTO_UPDATE=1 brew install ollama 2>&1 | tail -1 || true
-          (OLLAMA_KEEP_ALIVE=90m ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
-          for i in $(seq 30); do curl -s localhost:11434 > /dev/null && break; sleep 1; done
-          ollama pull '${{ matrix.modell }}' 2>&1 | tail -1 || true
+          (python3 kern/tests/attrappe.py 11434 > "$RUNNER_TEMP/dienst.log" 2>&1 &)
+          for i in $(seq 20); do curl -s localhost:11434 > /dev/null && break; sleep 1; done; curl -s localhost:11434
       - name: Testen
         env:
           TEST_RUNNER_JSC_useJIT: "0"
@@ -52,7 +50,7 @@ jobs:
             grep -hE "warning:" "$RUNNER_TEMP/bau.log" | sort -u | head -80 > "$erg/warnungen.txt" || true
             if [ -f "$RUNNER_TEMP/bau.kaputt" ]; then stand=failure; else
               # Der Cloud-Mac ist langsam: erst den Simulator ganz hochfahren. Startet kein einziger Test, liegt es am Simulator, dann noch einmal.
-              id=$(kennung "$geraet"); echo "$teil auf $geraet ($id)"; wdh="-retry-tests-on-failure -test-iterations 2"; [ "$teil" = KI ] && wdh=""
+              id=$(kennung "$geraet"); echo "$teil auf $geraet ($id)"; wdh="-retry-tests-on-failure -test-iterations 2"
               for versuch in 1 2 3; do
                 stand=success; rm -rf "$RUNNER_TEMP/$teil.xcresult"; 
                 (xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null & p=$!; for i in $(seq 36); do kill -0 $p 2> /dev/null || break; sleep 5; done; kill $p 2> /dev/null || true)
@@ -64,7 +62,7 @@ jobs:
               if [ -d "$RUNNER_TEMP/$teil.xcresult" ]; then xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$teil.xcresult" --output-path "$erg/bilder" > /dev/null || true; for f in "$erg"/bilder/*.png; do [ -f "$f" ] && sips -Z 1300 -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; fi
               # Bildschirmvideos fehlgeschlagener Tests sind für ein Repository zu groß
               find "$erg" -type f \( -name '*.mp4' -o -name '*.mov' -o -size +5M \) -delete 2> /dev/null || true
-              [ "$teil" = KI ] && tail -60 "$RUNNER_TEMP/ollama.log" > "$erg/ollama.txt" 2> /dev/null || true
+              [ "$teil" = KI ] && tail -60 "$RUNNER_TEMP/dienst.log" > "$erg/dienst.txt" 2> /dev/null || true
               xcrun simctl shutdown all || true
             fi
             [ $stand = success ] || { schlecht=1; echo "== $teil"; grep -hE "error:" "$erg/test.txt" "$erg/bau.txt" | sort -u | head -30; }

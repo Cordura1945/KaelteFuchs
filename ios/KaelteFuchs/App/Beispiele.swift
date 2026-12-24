@@ -15,6 +15,7 @@ enum Beispiele {
         if let u = wert("-dienst"), let n = wert("-modell") { m.d.einst.ki = "dienst"; m.d.einst.dienstURL = u; m.d.einst.dienstModell = n; Gespraech.gemeinsam.frist = .seconds(150) }
         if arg.contains("-erklaeren") { m.d.einst.erklaeren = true }
         if arg.contains("-immer") { m.d.einst.erklaerenImmer = true }
+        if arg.contains("-anhang"), let b = foto { m.anhang = b; m.anhangText = "MODEL RXM35R5V1B\nR32 GWP: 675\nRefrigerant charge 0.76 kg\nPS HIGH 4.17 MPa" }
         if let j = wert("-testojson"), let u = URL(string: Testo.schema + "://data?userinfo=x&json=" + j) { Navigation.gemeinsam.testo = Testo.lies(u, m) }
         if arg.contains("-messung") { m.d.messung = Messung(n: "R449A", profil: "nk", ventil: "tev", p0u: 1.35, pcu: 15.2, tS: 1.5, tF: 33.9, zeit: Date()) }
         if arg.contains("-anlagen") {
