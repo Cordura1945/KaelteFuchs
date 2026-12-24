@@ -10,6 +10,7 @@ enum Ziel: Hashable {
 }
 
 @Observable final class Navigation {
+    static let gemeinsam = Navigation()
     var reiter: Reiter = .messen
     var pfade: [Reiter: [Ziel]] = [:]
     /// Frage, mit der der Fuchs geöffnet wird

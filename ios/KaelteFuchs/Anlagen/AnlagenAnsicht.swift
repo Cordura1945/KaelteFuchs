@@ -166,6 +166,7 @@ struct AnlageAnsicht: View {
     @State private var dicht = false
     @State private var foto = false
     @State private var liste = false
+    @State private var qr = false
     @State private var folge: ZifferFolge?
 
     var body: some View {
@@ -198,8 +199,9 @@ struct AnlageAnsicht: View {
                     } }
                 }
             }
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Mehr", systemImage: "ellipsis") { Button("Bearbeiten", systemImage: "pencil") { bearbeiten = true }; Button("Löschen", systemImage: "trash", role: .destructive) { loeschen = true } }.accessibilityIdentifier("mehr") } }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Mehr", systemImage: "ellipsis") { Button("Bearbeiten", systemImage: "pencil") { bearbeiten = true }; Button("QR-Code für die Anlage", systemImage: "qrcode") { qr = true }; Button("Löschen", systemImage: "trash", role: .destructive) { loeschen = true } }.accessibilityIdentifier("mehr") } }
             .sheet(isPresented: $bearbeiten) { AnlageFormular(a: a) }
+            .sheet(isPresented: $qr) { QrBlatt(a: a) }
             .sheet(isPresented: $notiz) { TextBlatt(titel: "Notiz") { modell.lege(Eintrag(anlage: id, art: "notiz", datum: modell.heute, text: $0)) } }
             .sheet(isPresented: $foto) { FotoBlatt { b, t in modell.lege(Eintrag(anlage: id, art: "foto", datum: modell.heute, text: t.isEmpty ? nil : t, bilder: b)) } }
             .confirmationDialog("Dichtheitskontrolle heute", isPresented: $dicht, titleVisibility: .visible) {

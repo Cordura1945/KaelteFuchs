@@ -3,7 +3,7 @@
 ["In der Kühlzelle ist zu viel Eis an der Decke","pfad:eis|ursache:eis"],
 ["Klimagerät geht an, aber es passiert nichts Kaltes","pfad:leistung"],
 ["Motor vom Verdichter zieht zu viel Strom","pfad:schutz|ursache:schutz|rechner:motor"],
-["Verdichter ist sehr laut geworden","bauteil:verdichter|pfad:start"],
+["Verdichter ist sehr laut geworden","pfad:laut|bauteil:verdichter|pfad:start"],
 ["Regler fordert an, aber nichts läuft","pfad:start|ursache:start"],
 ["HD-Schalter muss immer von Hand zurückgesetzt werden","pfad:hd|bauteil:druckschalter|ursache:hd"],
 ["Lüfter draußen dreht nur langsam","bauteil:drehzahl|ursache:hd:e_luft|pfad:hd"],

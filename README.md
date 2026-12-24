@@ -9,12 +9,12 @@
 | Bereich | Inhalt |
 |---|---|
 | **Messen** | Monteurhilfe für 27 Kältemittel: Drücke antippen, ziehen oder ansagen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
-| **Störung** | Zehn geführte Störungssuchen, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
+| **Störung** | Elf geführte Störungssuchen, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
 | **Werkzeug** | 18 Rechner, log-p-h-Diagramm, Einheiten, Bauteile, 21 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
-| **Anlagen** | Historie, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
-| **Fuchs** | Frage tippen oder ansagen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. |
+| **Anlagen** | Historie, QR-Code, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
+| **Fuchs** | Frage tippen, ansagen oder über Siri stellen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. |
 
-Alles außer einem selbst eingerichteten KI-Dienst läuft ohne Netz und ohne Konto. Daten bleiben auf dem Gerät.
+Messen, Diagnose, Nachschlagen, Lernen und Berichte laufen ohne Netz und ohne Konto. Daten bleiben auf dem Gerät.
 
 ## Woher die Antworten kommen
 
@@ -30,7 +30,7 @@ Schutzeinrichtungen überbrücken und Kältemittel ablassen lehnt der Fuchs ab u
 kern/     Rechenkern, Diagnose, Wissen, Fuchs, Bericht (JavaScript ohne Oberfläche und ohne Netz)
 kern/tests/   Tests, Fragenkatalog, Prüfstand für Sprachmodelle
 ios/      SwiftUI-App, ruft den Kern über JavaScriptCore auf
-web/      Vorschau im Browser mit demselben Kern
+web/      Vorschau im Browser, braucht die Dateien aus kern/ daneben
 daten/    Erzeugung und Prüfung der Stoffdaten
 ```
 

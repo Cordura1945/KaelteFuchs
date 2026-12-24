@@ -2,7 +2,7 @@
 ["Tiefkühltruhe im Supermarkt taut auf","pfad:leistung|pfad:eis"],
 ["Bier wird nicht mehr kalt","pfad:leistung"],
 ["Anlage hängt bei plus 8 fest","pfad:leistung"],
-["Der Kompressor rattert und geht dann in Störung","pfad:start|ursache:start|bauteil:verdichter"],
+["Der Kompressor rattert und geht dann in Störung","pfad:laut|pfad:start|ursache:start|bauteil:verdichter"],
 ["Verdichter klackert beim Einschalten nur kurz","pfad:start|ursache:start|pfad:takt"],
 ["Nach Stromausfall läuft die Kühlung nicht mehr","pfad:start|pfad:leistung"],
 ["Beim Einschalten der Wärmepumpe geht im Haus alles aus","pfad:schutz|ursache:schutz"],

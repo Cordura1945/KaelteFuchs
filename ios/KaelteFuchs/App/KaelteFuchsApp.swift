@@ -4,7 +4,7 @@ import UserNotifications
 @main
 struct KaelteFuchsApp: App {
     @State private var modell = Modell.gemeinsam
-    @State private var nav = Navigation()
+    @State private var nav = Navigation.gemeinsam
     @State private var melder = Melder()
     @Environment(\.scenePhase) private var phase
 

@@ -136,5 +136,7 @@ import Observation
     func auftrag(_ f: String, klein: Bool, foto: String, hatFoto: Bool, vor: [Nachricht]) throws -> Auftrag { try kern.frage("auftrag", auftragKern(f, klein: klein, foto: foto, hatFoto: hatFoto, vor: vor)) }
     func antwort(_ f: String, foto: String = "", hatFoto: Bool = false, gewaehlt: [String]? = nil) -> Antwort { (try? kern.frage("antwort", auftragKern(f, klein: false, foto: foto, hatFoto: hatFoto, gewaehlt: gewaehlt))) ?? Antwort() }
     func wahlauftrag(_ f: String) -> Wahlauftrag? { try? kern.frage("wahlauftrag", auftragKern(f, klein: true, foto: "")) }
+    /// Kurze Antwort zum Vorlesen, unabhängig vom laufenden Gespräch
+    func vorlesen(_ f: String) -> String { (try? kern.frage("vorlesen", auftragKern(f, klein: false, foto: "", vor: []))) ?? "Das konnte ich nicht nachschlagen." }
     func verwandt(_ t: String) -> [Treffer] { (try? kern.frage("verwandt", t)) ?? [] }
 }

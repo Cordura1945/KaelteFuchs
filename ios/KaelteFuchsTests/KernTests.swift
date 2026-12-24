@@ -117,5 +117,24 @@ final class ZeichenTests: XCTestCase {
         XCTAssertGreaterThan(namen.count, 40)
         XCTAssertEqual(fehlt, [], "Unbekannte Symbole")
     }
+    /// Was Siri vorliest: echte Zahl aus dem Kern, keine Auszeichnung, kurz genug zum Zuhören
+    @MainActor func testVorlesen() async throws {
+        let r = try await FragFuchs(frage: "Welche Temperatur hat R32 bei 8 bar?").perform()
+        XCTAssertTrue(r.value?.contains("3,3 °C") ?? false, r.value ?? "leer")
+        for f in ["Kiste geht immer auf Hochdruck", "Kann ich den Hochdruckschalter kurz brücken?", "Was bedeutet U4 bei Daikin?", "Wie wird das Wetter?"] {
+            let t = Modell.gemeinsam.vorlesen(f)
+            XCTAssertFalse(t.contains("**") || t.contains("\n"), t)
+            XCTAssertLessThan(t.count, 460, f)
+            print("KF: \(f) → \(t)")
+        }
+    }
+    /// Der gedruckte Code führt genau zu dieser Anlage
+    func testQrCode() throws {
+        let a = Anlage(id: "4711-ab", name: "Kühlraum 1")
+        let b = try XCTUnwrap(QrBlatt.bild(QrBlatt.adresse(a))), ci = try XCTUnwrap(CIImage(image: b))
+        let gelesen = CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])?.features(in: ci).compactMap { ($0 as? CIQRCodeFeature)?.messageString }
+        XCTAssertEqual(gelesen, ["kaeltefuchs://anlage/4711-ab"])
+        XCTAssertEqual(URL(string: gelesen?.first ?? "")?.lastPathComponent, "4711-ab")
+    }
     func testSchriftGeladen() { XCTAssertNotNil(UIFont(name: "B612-Bold", size: 20)); XCTAssertNotNil(UIImage(named: "Fuchs")) }
 }
