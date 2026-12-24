@@ -7,6 +7,13 @@
 		<string>B612-Regular.ttf</string>
 		<string>B612-Bold.ttf</string>
 	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Nur nötig, wenn du einen KI-Dienst im eigenen Netzwerk einträgst.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleURLTypes</key>

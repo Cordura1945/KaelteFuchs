@@ -19,7 +19,7 @@ W.PFADE = [
   l2: { f: 'Ist das Register sauber und kann die warme Luft frei weg?', h: 'Zwischen die Registerlagen leuchten: Schmutz sitzt oft innen. Auf Luftkurzschluss achten.', o: [['Ja', 'l3'], ['Nein', 'e_dreck']] },
   l3: { f: 'Wie weit liegt die Verflüssigungstemperatur über der Lufteintrittstemperatur?', h: 'Üblich sind bei luftgekühlten Verflüssigern etwa 8 bis 16 K. Auslegung prüfen.', o: [['Normal, die Luft ist einfach sehr warm', 'e_warm'], ['Deutlich mehr', 'l4']] },
   l4: { f: 'Wie groß ist die Unterkühlung?', o: [['Hoch', 'l5'], ['Normal oder klein', 'e_flaeche']] },
-  l5: { f: 'Stillstandstest: Liegt der Druck nach dem Temperaturausgleich über dem Sättigungsdruck?', h: 'Anlage aus, Lüfter laufen lassen, bis alles Umgebungstemperatur hat. Der Fremdgastest unter Diagnose rechnet den Sollwert aus.', o: [['Ja, deutlich', 'e_fremd'], ['Nein, er passt', 'e_voll']] },
+  l5: { f: 'Stillstandstest: Liegt der Druck nach dem Temperaturausgleich über dem Sättigungsdruck?', h: 'Verdichter aus, Lüfter oder Pumpe weiterlaufen lassen, bis der Verflüssiger so warm ist wie die Luft oder das Wasser. Der Fremdgastest rechnet den Sollwert aus.', o: [['Ja, deutlich', 'e_fremd'], ['Nein, er passt', 'e_voll']] },
   w1: { f: 'Wie groß ist die Spreizung zwischen Vor- und Rücklauf?', h: 'Beide Temperaturen direkt am Verflüssiger messen. Planwert steht in der Anlagendokumentation, bei Wärmepumpen oft 5 bis 8 K.', o: [['Deutlich größer als geplant', 'w2'], ['Etwa wie geplant', 'w3']] },
   w2: { f: 'Was fällt auf der Wasserseite auf?', h: 'Reihenfolge nach Häufigkeit: Schmutzfänger, Luft, geschlossene Kreise, Pumpe.', o: [['Schmutzfänger oder Magnetitfilter ist zu', 'e_sieb'], ['Luft im System, Gluckern', 'e_luftw'], ['Viele Heizkreise geschlossen', 'e_kreis'], ['Pumpe steht oder ist zu schwach', 'e_pumpe']] },
   w3: { f: 'Wie hoch ist die geforderte Vorlauftemperatur?', o: [['Nahe an der Einsatzgrenze, etwa bei Warmwasser', 'e_soll'], ['Normal, aber die Verflüssigung liegt weit darüber', 'w4']] },
@@ -179,6 +179,10 @@ B('druckgeber', 'Druckgeber und Temperaturfühler', 'transmitter sensor ntc pt10
 
 /* ---------- Erklärt in drei Stufen: Azubi, Geselle, Meister ---------- */
 W.THEMEN = [
+{ id: 'kreislauf', titel: 'Der Kältekreislauf', tags: 'grundlagen verdampfen verflüssigen prinzip', s: [
+  'Vier Bauteile, ein Kreis: Der Verdampfer nimmt Wärme auf, der Verdichter bringt das Gas auf hohen Druck, der Verflüssiger gibt die Wärme ab und das Expansionsventil senkt den Druck wieder. Kälte wird nicht hergestellt, sondern Wärme weggebracht. Merke: Verdampfen braucht Wärme, Verflüssigen gibt sie ab.',
+  'Arbeite dich von außen nach innen vor: erst Luft oder Wasser, dann Drücke, dann Rohrtemperaturen. Beide Drücke rechnest du in Temperaturen um, erst dann lassen sie sich mit der Umgebung vergleichen. Wer mit dem Nachfüllen anfängt, übersieht die häufigsten Ursachen: fehlende Luft und fehlendes Wasser.',
+  'Im Beharrungszustand fördert der Verdichter genau so viel Dampf, wie der Verdampfer erzeugt. Verdampfungs- und Verflüssigungstemperatur stellen sich als Gleichgewicht aus Wärmeübertragern, Verdichterkennlinie und Expansionsorgan ein. Jeder Eingriff verschiebt alles. Deshalb: eine Änderung, warten, neu messen.'] },
 { id: 'ueberhitzung', titel: 'Überhitzung', tags: 'superheat sauggas taupunkt', s: [
   'Im Verdampfer kocht das Kältemittel. Wenn der letzte Tropfen verdampft ist, wird das Gas noch etwas wärmer. Diese Erwärmung nennt man Überhitzung. Sie ist dein Sicherheitsabstand: Solange das Gas überhitzt ist, kommt keine Flüssigkeit im Verdichter an. Du misst die Rohrtemperatur am Verdampferausgang und ziehst den Taupunkt zum Saugdruck ab.',
   'Gemessen wird am Verdampferausgang, gerechnet mit der Taulinie. Zu klein heißt Gefahr für den Verdichter, zu groß heißt verschenkte Verdampferfläche. Unterscheide die Arbeitsüberhitzung am Verdampfer von der Gesamtüberhitzung am Verdichter, in der die Saugleitung steckt. Beurteile sie nur bei stabilem Betrieb, denn Ventile pendeln beim Anfahren.',
@@ -218,8 +222,66 @@ W.THEMEN = [
 { id: 'abtauen', titel: 'Bedarfsgerecht abtauen', tags: 'abtauung reif eis energie', s: [
   'Reif am Verdampfer bremst Luft und Wärme. Deshalb muss er regelmäßig weg. Danach soll das Wasser erst abtropfen, bevor der Lüfter wieder läuft, sonst bläst er es in den Raum.',
   'Beende nach Temperatur, nicht nach Zeit. Der Fühler sitzt dort, wo das Eis zuletzt verschwindet. Prüfe nach jeder Änderung, ob der Verdampfer wirklich blank ist. Zu häufiges Abtauen bringt Wärme und Feuchte in den Raum.',
-  'Jede elektrische Abtauung zahlst du doppelt: Heizenergie plus Kälte, um sie wieder abzuführen. Der Abtauwirkungsgrad ist das Verhältnis aus Schmelzwärme zu eingesetzter Energie. Bedarfsabtauung über Temperaturdifferenz, Ventilatorleistung oder Druckverlust verlängert die Intervalle, verlangt aber saubere Fühler und eine Sicherheitsabtauung.'] }
+  'Jede elektrische Abtauung zahlst du doppelt: Heizenergie plus Kälte, um sie wieder abzuführen. Der Abtauwirkungsgrad ist das Verhältnis aus Schmelzwärme zu eingesetzter Energie. Bedarfsabtauung über Temperaturdifferenz, Ventilatorleistung oder Druckverlust verlängert die Intervalle, verlangt aber saubere Fühler und eine Sicherheitsabtauung.'] },
+{ id: 'fuellen', titel: 'Kältemittel richtig füllen', tags: 'füllmenge waage flüssig gasförmig nachfüllen', s: [
+  'Kältemittel wird gewogen, nicht geschätzt. Die richtige Menge steht auf dem Typenschild. Die Flasche steht auf der Waage, du füllst langsam und liest mit. Mischungen mit Gleit immer flüssig aus der Flasche nehmen.',
+  'Ins Vakuum füllst du flüssig auf der Flüssigkeitsseite, bei stehender Anlage. Läuft sie, darf Flüssigkeit nur gedrosselt in die Saugseite, sonst schlägt der Verdichter an. Nach einem Leck: Rest absaugen, reparieren, evakuieren, vollständig neu einwiegen. Menge ins Anlagenbuch.',
+  'Bei Anlagen mit Sammler verrät die Unterkühlung am Sammleraustritt nichts über die Füllung, dort zählen Füllstand und Reserve für Abtauung, Abpumpen und Sommerbetrieb. Kapillaranlagen reagieren auf wenige Prozent Abweichung. Bei Splitgeräten gilt die Tabelle des Herstellers für Leitungslänge und Rohrmaß, nicht das Rohrvolumen allein.'] },
+{ id: 'loeten', titel: 'Hartlöten mit Stickstoff', tags: 'zunder schutzgas lot silber phosphor kapillarspalt', s: [
+  'Beim Hartlöten glüht das Rohr. Ist Luft darin, bildet sich innen schwarzer Zunder, der später Filter und Ventile verstopft. Deshalb fließt beim Löten immer ein wenig trockener Stickstoff durch das Rohr, und zwar bis die Lötstelle abgekühlt ist.',
+  'Gerade abschneiden, entgraten, die Öffnung zeigt dabei nach unten. Nur ein leichter Strom: Zu viel Druck bläst Löcher ins Lot. Kupfer mit Kupfer geht mit phosphorhaltigem Lot ohne Flussmittel. Kupfer mit Messing oder Stahl braucht Silberlot mit Flussmittel, denn Phosphor macht die Naht auf Stahl spröde. Ventile und Schaugläser nass umwickeln.',
+  'Die Festigkeit kommt aus dem Kapillarspalt von etwa 0,05 bis 0,2 mm und genügend Überlappung, nicht aus einem dicken Lotwulst. Ob eine Hartlöterprüfung nach DIN EN ISO 13585 nötig ist, hängt von der Druckgeräte-Kategorie ab. War brennbares Kältemittel in der Anlage: entleeren, spülen, evakuieren, erneut spülen und Gasfreiheit messen, erst dann die Flamme.'] },
+{ id: 'boerdeln', titel: 'Bördelverbindung', tags: 'bördel überwurfmutter drehmoment lösbare verbindung split', s: [
+  'Erst die Überwurfmutter auf das Rohr, dann bördeln. Das vergisst jeder genau einmal. Das Rohr gerade abschneiden und entgraten, ohne dass Späne hineinfallen. Der fertige Bördel muss rund, glatt und ohne Riss sein.',
+  'Für R32 und R410A brauchst du ein passendes Bördelwerkzeug, das Bördelmaß ist größer als früher. Mutter von Hand ansetzen, dann mit zwei Schlüsseln und Drehmoment nach Montageanleitung anziehen. Danach Druckprobe mit Stickstoff und Lecksuche an jeder Verbindung.',
+  'Bördel sind lösbare Verbindungen. Eine Anlage mit Bördeln gilt deshalb nicht als hermetisch geschlossen im Sinne der F-Gase-Verordnung, die Ausnahmen bei der Dichtheitskontrolle entfallen. Sie müssen zugänglich bleiben. Bei brennbaren Kältemitteln begrenzt der Hersteller Zahl und Ort solcher Verbindungen in Räumen.'] },
+{ id: 'schaltplan', titel: 'Schaltplan lesen', tags: 'stromlaufplan schütz kontakt klemme steuerstromkreis kennbuchstabe', s: [
+  'Ein Stromlaufplan zeigt alles im Ruhezustand, ohne Spannung. Der Hauptstromkreis versorgt den Motor, der Steuerstromkreis entscheidet, wann er läuft. Gleiche Bezeichnung heißt gleiches Gerät: Spule K1 und Kontakt K1 gehören zusammen, auch wenn sie weit auseinander gezeichnet sind.',
+  'Die Sicherheitskette liegt in Reihe vor der Spule des Verdichterschützes. Miss Glied für Glied gegen den Neutralleiter: Wo die Spannung verschwindet, ist der offene Kontakt. Kontaktziffern helfen: …1–…2 ist ein Öffner, …3–…4 ein Schließer, A1–A2 die Spule, 95–96 der Öffner am Motorschutzrelais.',
+  'Ältere Pläne folgen DIN 40719: K für Schütze, F für Sicherungen und Druckschalter, Y für Magnetventile, N für Regler. Neuere folgen DIN EN 81346: Q für Leistungsschütze und Schalter, K für Relais und Regler, B für Fühler und Druckschalter, M für Motoren und Magnetspulen. Prüfe zuerst, welche Norm gilt, sonst suchst du am falschen Bauteil.'] },
+{ id: 'sicherheitskette', titel: 'Sicherheitskette', tags: 'hochdruckbegrenzer niederdruck motorschutz überbrücken entriegeln', s: [
+  'Die Sicherheitskette ist eine Reihe von Schaltern. Öffnet nur einer, bleibt der Verdichter stehen. So schützt sie Menschen und Anlage vor zu hohem Druck, fehlendem Öl oder einem überlasteten Motor. Sie wird nie überbrückt, auch nicht kurz zum Testen.',
+  'Suche zuerst das offene Glied, dann den Grund. Ein entriegelter Hochdruckbegrenzer ohne Ursachensuche ist nur eine vertagte Störung. Notiere Schaltwert, Uhrzeit und Außentemperatur, das hilft bei sporadischen Fehlern.',
+  'Welche Schutzeinrichtungen nötig sind, ergibt sich aus Druck, Volumen und Kältemittel nach DIN EN 378-2 und Druckgeräterecht. Der Begrenzer muss unterhalb des zulässigen Drucks PS ansprechen und bauteilgeprüft sein. Nach jedem Tausch gehört der gemessene Schaltpunkt ins Protokoll.'] },
+{ id: 'motor', titel: 'Drehstrommotor und Anlauf', tags: 'phase drehfeld anlaufstrom stern dreieck sanftanlauf unsymmetrie', s: [
+  'Drehstrom hat drei Phasen, die zusammen ein Drehfeld erzeugen. Vertauschst du zwei davon, dreht der Motor rückwärts. Fehlt eine, brummt er und wird schnell heiß.',
+  'Miss immer alle drei Ströme. Ein paar Prozent Unterschied sind normal, große Unterschiede zeigen Kontakt- oder Wicklungsfehler. Beim Start fließt kurz ein Mehrfaches des Nennstroms. Sanftanlauf, Teilwicklungsanlauf oder Umrichter begrenzen ihn.',
+  'Schon 1 % Spannungsunsymmetrie kann 6 bis 10 % Stromunsymmetrie verursachen und die Wicklung spürbar erwärmen. Stern-Dreieck senkt Anlaufstrom und Anlaufmoment auf ein Drittel, das reicht nur bei entlastetem Start. Scroll- und Schraubenverdichter vertragen Rückwärtslauf höchstens Sekunden.'] },
+{ id: 'winter', titel: 'Betrieb im Winter', tags: 'winterregelung niedrige außentemperatur kältemittelverlagerung schwimmende verflüssigung', s: [
+  'Draußen kalt heißt niedriger Hochdruck. Dann fehlt dem Expansionsventil der Druck, um genug Kältemittel in den Verdampfer zu schieben. Deshalb laufen die Verflüssigerlüfter im Winter langsamer oder schalten ab.',
+  'Schaltet die Anlage nur bei Kälte auf Niederdruck, prüfe Lüfterregelung, Winterstart und Verzögerung des Niederdruckschalters. Im Stillstand wandert Kältemittel in den kältesten Teil. Kurbelwannenheizung, Rückschlagventil und Abpumpschaltung halten es vom Verdichter fern.',
+  'Lass die Verflüssigung so weit mit der Außentemperatur sinken, wie Ventil und Verdichter es erlauben. Ein elektronisches Expansionsventil verträgt kleinere Druckdifferenzen als ein TEV und macht den Unterschied oft erst nutzbar. Jedes Kelvin spart rund 2 bis 3 % Strom, der feste Mindestdruck aus der Werkseinstellung verschenkt es.'] },
+{ id: 'luft', titel: 'Feuchte Luft', tags: 'h-x-diagramm taupunkt entfeuchtung sensibel latent kondensat', s: [
+  'Luft enthält unsichtbaren Wasserdampf. Warme Luft trägt mehr davon als kalte. Kühlst du sie unter ihren Taupunkt, fällt Wasser aus. Genau das siehst du als Kondensat am Innengerät.',
+  'Die Leistung eines Luftkühlers teilt sich: Ein Teil senkt die Temperatur (sensibel), der Rest entfeuchtet (latent). Wer nur die Temperaturdifferenz misst, unterschätzt die Kälteleistung. Miss deshalb Temperatur und Feuchte vor und hinter dem Gerät.',
+  'Im h-x-Diagramm läuft die Zustandsänderung näherungsweise auf die mittlere Oberflächentemperatur des Kühlers zu. Weniger Luft oder kälteres Register verschiebt die Leistung zur Entfeuchtung. Für Räume mit wenig Feuchtelast ist eine höhere Verdampfungstemperatur doppelt günstig: weniger unnötiges Kondensat und besserer COP.'] },
+{ id: 'waermepumpe', titel: 'Wärmepumpe und Heizkurve', tags: 'vorlauf rücklauf jaz heizlast bivalenzpunkt puffer', s: [
+  'Die Wärmepumpe ist ein Kältekreis, bei dem die warme Seite der Nutzen ist. Sie holt Wärme aus Luft, Erde oder Wasser und hebt sie auf Heiztemperatur. Je niedriger die Vorlauftemperatur, desto weniger Strom braucht sie.',
+  'Die meisten Störungen kommen von der Wasserseite: Schmutzfänger, Luft, geschlossene Kreise. Prüfe Volumenstrom und Spreizung, bevor du an den Kältekreis gehst. Stelle die Heizkurve so niedrig, dass es bei geöffneten Raumreglern gerade warm genug wird.',
+  'Grundlage ist die Heizlast nach DIN EN 12831, nicht der alte Kessel. Bivalenzpunkt, Mindestvolumenstrom und Abtauenergie entscheiden über Puffer oder Überströmung. Bewerte die Anlage mit Wärmemengen- und Stromzähler über die Jahresarbeitszahl, ein guter COP im Moment sagt wenig über Taktung, Abtauung und Heizstab.'] }
 ];
+
+/* ---------- Kennbuchstaben im Schaltplan: neu nach DIN EN 81346-2, alt nach DIN 40719-2 ---------- */
+W.KENN = [
+['B', 'Fühler, Druckgeber, Druckschalter, Wächter', 'Fühler und Messumformer'],
+['C', 'Kondensator', 'Kondensator'],
+['E', 'Heizung, Beleuchtung', 'Heizung, Beleuchtung'],
+['F', 'Sicherung, Leitungsschutz, FI', 'Sicherung, Motorschutzrelais, Druckschalter'],
+['G', 'Generator, Batterie, Stromversorgung', 'Generator, Batterie'],
+['H', 'in Schaltplänen kaum genutzt', 'Meldeleuchte, Hupe'],
+['K', 'Hilfsschütz, Relais, Regler, Steuerung', 'Schütz, Relais'],
+['M', 'Motor, Magnetspule, Stellantrieb', 'Motor'],
+['N', 'nicht vergeben', 'Regler, Verstärker'],
+['P', 'Anzeige, Meldeleuchte, Zähler', 'Messgerät, Anzeige'],
+['Q', 'Leistungsschütz, Hauptschalter, Motorschutzschalter', 'Hauptschalter, Motorschutzschalter'],
+['R', 'Widerstand, Drossel, Diode', 'Widerstand, NTC, PTC'],
+['S', 'Taster, Wahlschalter', 'Taster, Schalter, Endschalter'],
+['T', 'Transformator, Netzteil, Frequenzumrichter', 'Transformator'],
+['U', 'mechanische Halterung', 'Umrichter, Umsetzer'],
+['V', 'Filter für Stoffe', 'Diode, Transistor, Thyristor'],
+['W', 'Leitung, Kabel, Sammelschiene', 'Leitung, Kabel'],
+['X', 'Klemme, Stecker', 'Klemme, Stecker'],
+['Y', 'nicht vergeben', 'Magnetventil, Magnetspule, Bremse'] ];
 
 /* ---------- Quiz: s Stufe 1 Azubi, 2 Geselle, 3 Meister; r richtige Antwort steht immer zuerst, die App mischt ---------- */
 const Q = (s, th, f, a, e) => ({ s, th, f, a, e });
@@ -253,7 +315,77 @@ Q(3, 'Thermodynamik', 'Warum steigt der Stromverbrauch bei sinkendem Saugdruck t
 Q(3, 'Thermodynamik', 'Carnot-COP Kälte bei −10 °C und 40 °C?', ['Etwa 5,3', 'Etwa 3,2', 'Etwa 8,0'], '263 K / 50 K = 5,3. Reale Anlagen erreichen davon etwa die Hälfte.'),
 Q(3, 'Regelung', 'Was beschreibt die MSS-Linie?', ['Kleinste stabile Überhitzung über der Last', 'Größte zulässige Unterkühlung', 'Mindestdrehzahl des Verdichters'], 'Unterhalb beginnt der Regelkreis zu pendeln.'),
 Q(3, 'Recht', 'Welche Obergrenze gilt für den jährlichen Verlust einer 2020 gebauten Anlage mit 40 kg Füllung?', ['2 %', '5 %', '10 %'], '§ 2 ChemKlimaschutzV 2026: nach dem 30.06.2008 errichtet, 10 bis 100 kg.'),
-Q(3, 'Recht', 'Bis wann gelten Sachkundebescheinigungen nach altem Recht?', ['Bis 12. März 2029', 'Unbegrenzt', 'Bis 31. Dezember 2026'], 'Danach ist ein anerkannter Auffrischungskurs nötig, wiederkehrend spätestens alle sieben Jahre.')
+Q(3, 'Recht', 'Bis wann gelten Sachkundebescheinigungen nach altem Recht?', ['Bis 12. März 2029', 'Unbegrenzt', 'Bis 31. Dezember 2026'], 'Danach ist ein anerkannter Auffrischungskurs nötig, wiederkehrend spätestens alle sieben Jahre.'),
+/* Azubi */
+Q(1, 'Kreislauf', 'In welcher Reihenfolge durchströmt das Kältemittel die Hauptbauteile?', ['Verdichter, Verflüssiger, Expansionsventil, Verdampfer', 'Verdichter, Verdampfer, Expansionsventil, Verflüssiger', 'Verflüssiger, Verdichter, Expansionsventil, Verdampfer'], 'Vom Verdichter geht es als Heißgas zum Verflüssiger.'),
+Q(1, 'Kreislauf', 'Welchen Zustand soll das Kältemittel in der Saugleitung haben?', ['Überhitzter Dampf', 'Unterkühlte Flüssigkeit', 'Nassdampf'], 'Nur so bekommt der Verdichter keine Flüssigkeit.'),
+Q(1, 'Kreislauf', 'Welche Leitung ist im Betrieb am heißesten?', ['Druckleitung', 'Flüssigkeitsleitung', 'Saugleitung'], 'Dort strömt das verdichtete Heißgas. Vorsicht, Verbrennungsgefahr.'),
+Q(1, 'Kreislauf', 'Wie kommst du vom Überdruck zum Absolutdruck?', ['Rund 1 bar Luftdruck addieren', 'Rund 1 bar Luftdruck abziehen', 'Mit 10 multiplizieren'], 'Das Manometer zeigt null, wenn der Umgebungsdruck anliegt.'),
+Q(1, 'Grundlagen', 'Der Druck sinkt. Was macht die Siedetemperatur?', ['Sie sinkt', 'Sie steigt', 'Sie bleibt gleich'], 'Deshalb kocht Kältemittel im Verdampfer unter 0 °C und Wasser im Vakuum bei Raumtemperatur.'),
+Q(1, 'Grundlagen', 'Was ist latente Wärme?', ['Wärme für den Wechsel des Aggregatzustands', 'Wärme, die das Thermometer anzeigt', 'Wärme durch Reibung im Verdichter'], 'Beim Verdampfen steckt sie im Dampf, ohne dass die Temperatur steigt.'),
+Q(1, 'Grundlagen', 'Wie viel Kelvin sind 0 °C?', ['273,15 K', '100 K', '32 K'], 'Temperaturdifferenzen sind in Kelvin und Grad Celsius gleich groß.'),
+Q(1, 'Kältemittel', 'Welche Bezeichnung hat Propan?', ['R290', 'R600a', 'R717'], 'R600a ist Isobutan, R717 ist Ammoniak.'),
+Q(1, 'Kältemittel', 'Was bedeutet die Sicherheitsgruppe A2L?', ['Ungiftig und schwer entflammbar', 'Giftig und leicht entflammbar', 'Ungiftig und nicht brennbar'], 'R32 und R454C gehören dazu. Zündquellen bleiben trotzdem tabu.'),
+Q(1, 'Sicherheit', 'Du riechst Ammoniak im Maschinenraum. Was tust du zuerst?', ['Den Bereich verlassen und andere warnen', 'Das Leck suchen und abdichten', 'Den Verdichter von Hand ausschalten'], 'Danach gilt der Notfallplan des Betreibers.'),
+Q(1, 'Sicherheit', 'Warum darf flüssiges Kältemittel nie zwischen zwei geschlossenen Ventilen stehen?', ['Es dehnt sich beim Erwärmen aus, das Rohr kann bersten', 'Es wird mit der Zeit giftig', 'Es gefriert und verstopft die Leitung'], 'Schon wenige Kelvin reichen für einen gefährlichen Druck.'),
+Q(1, 'Sicherheit', 'Wo sammelt sich austretendes Propan?', ['Am Boden und in Vertiefungen', 'Direkt unter der Decke', 'Gleichmäßig im ganzen Raum'], 'Propan ist schwerer als Luft. Achte auf Schächte und Kellerabgänge.'),
+Q(1, 'Sicherheit', 'Welche Schutzausrüstung gehört beim Umgang mit flüssigem Kältemittel dazu?', ['Schutzbrille und Handschuhe', 'Gehörschutz und Warnweste', 'Staubmaske'], 'Spritzer verursachen Kälteverbrennungen, an den Augen oft bleibende.'),
+Q(1, 'Elektro', 'Welche Farbe hat der Schutzleiter?', ['Grün-gelb', 'Blau', 'Braun'], 'Blau ist der Neutralleiter.'),
+Q(1, 'Elektro', 'Womit stellst du Spannungsfreiheit fest?', ['Mit einem zweipoligen Spannungsprüfer', 'Mit einem Phasenprüfer-Schraubendreher', 'Mit dem Zangenamperemeter'], 'Den Prüfer vorher und nachher an einer bekannten Spannung testen.'),
+Q(1, 'Elektro', 'Was macht ein Schütz?', ['Es schaltet große Ströme mit kleinem Steuerstrom', 'Es misst den Strom des Verdichters', 'Es schützt vor zu hohem Druck'], 'Die Spule liegt an A1 und A2.'),
+Q(1, 'Elektro', 'Was ist ein Öffner?', ['Ein Kontakt, der in Ruhe geschlossen ist', 'Ein Kontakt, der in Ruhe offen ist', 'Ein Kontakt, der verzögert schaltet'], 'Sicherheitsketten nutzen Öffner: Ein Drahtbruch wirkt dann wie eine Abschaltung.'),
+Q(1, 'Elektro', 'Du vertauschst an einem Drehstrommotor zwei Phasen. Was passiert?', ['Er dreht andersherum', 'Er dreht doppelt so schnell', 'Er läuft gar nicht an'], 'Bei Scrollverdichtern und Lüftern deshalb immer die Drehrichtung prüfen.'),
+Q(1, 'Praxis', 'Warum strömt beim Hartlöten Stickstoff durch das Rohr?', ['Damit innen kein Zunder entsteht', 'Damit das Lot schneller fließt', 'Damit das Rohr kühl bleibt'], 'Zunder verstopft später Trockner und Expansionsventil.'),
+Q(1, 'Praxis', 'Was gehört vor dem Bördeln auf das Rohr?', ['Die Überwurfmutter', 'Der Filtertrockner', 'Das Lot'], 'Sonst musst du den Bördel wieder abschneiden.'),
+Q(1, 'Praxis', 'Wie hältst du das Rohr beim Entgraten?', ['Mit der Öffnung nach unten', 'Mit der Öffnung nach oben', 'Das ist egal'], 'So fallen die Späne heraus und nicht in die Anlage.'),
+Q(1, 'Praxis', 'Warum evakuierst du vor dem Füllen?', ['Um Luft und Feuchtigkeit zu entfernen', 'Um das Öl zu kühlen', 'Um den Verdichter zu entlasten'], 'Luft erhöht den Hochdruck, Feuchte bildet Säure und Eis.'),
+Q(1, 'Praxis', 'Wo gehört das Vakuummeter hin?', ['An die Anlage', 'An die Vakuumpumpe', 'An die Kältemittelflasche'], 'An der Pumpe ist das Vakuum immer besser als in der Anlage.'),
+Q(1, 'Praxis', 'Wonach richtet sich die Füllmenge?', ['Nach Typenschild und Waage', 'Nach dem Schauglas', 'Nach dem Saugdruck'], 'Bei Splitgeräten kommt die Zusatzmenge für die Leitungslänge dazu.'),
+Q(1, 'Praxis', 'Wann wechselst du den Filtertrockner?', ['Nach jedem Öffnen des Kältekreises', 'Nur wenn er verstopft ist', 'Nie, er hält ein Anlagenleben'], 'Er nimmt Feuchte aus der Luft auf, sobald die Anlage offen ist.'),
+Q(1, 'Luft', 'Luft wird unter ihren Taupunkt abgekühlt. Was geschieht?', ['Wasser fällt aus', 'Die relative Feuchte sinkt', 'Der Luftdruck steigt'], 'Das ist das Kondensat am Innengerät.'),
+Q(1, 'Luft', 'Warum darf ein Verflüssiger seine Abluft nicht wieder ansaugen?', ['Die Verflüssigungstemperatur steigt', 'Der Lüfter läuft rückwärts', 'Das Kältemittel wird zu kalt'], 'Man nennt das Luftkurzschluss. Er kostet Leistung und Strom.'),
+Q(1, 'Wärmepumpe', 'Wo entsteht bei der Wärmepumpe im Heizbetrieb der Nutzen?', ['Am Verflüssiger', 'Am Verdampfer', 'Am Expansionsventil'], 'Dort geht die Wärme an das Heizungswasser.'),
+Q(1, 'Umwelt', 'Was machst du mit entnommenem Kältemittel?', ['Absaugen und in eine Rückgewinnungsflasche füllen', 'Im Freien langsam ablassen', 'In eine leere Einwegflasche füllen'], 'Ablassen in die Umwelt ist verboten.'),
+Q(1, 'Umwelt', 'Wie voll darf eine Rückgewinnungsflasche werden?', ['Nur bis zur zulässigen Füllmenge', 'Bis nichts mehr hineingeht', 'Randvoll, wenn sie kühl steht'], 'Flüssigkeit braucht Platz zum Ausdehnen. Immer mit Waage füllen.'),
+/* Geselle */
+Q(2, 'Praxis', 'Hochdruck hoch, Luft am Verflüssigeraustritt ungewöhnlich warm. Wo suchst du?', ['Bei der Luftmenge am Verflüssiger', 'Beim Expansionsventil', 'Bei der Füllmenge'], 'Wenig Luft wird stark erwärmt: Lüfter, Drehzahl, Schmutz.'),
+Q(2, 'Praxis', 'Saugdruck hoch, Hochdruck niedrig, Strom niedrig. Was passt?', ['Der Verdichter fördert zu wenig', 'Der Filtertrockner ist zugesetzt', 'Die Anlage ist überfüllt'], 'Undichte Arbeitsventile oder bei Wärmepumpen ein undichtes 4-Wege-Ventil.'),
+Q(2, 'Praxis', 'Beim Anlauf Blasen im Schauglas, danach ist es klar. Was tust du?', ['Nichts, das kann normal sein', 'Kältemittel nachfüllen', 'Den Trockner tauschen'], 'Erst Unterkühlung im Beharrungszustand prüfen, dann urteilen.'),
+Q(2, 'Praxis', 'Druckprobe: abends 30 bar bei 22 °C, morgens 29,4 bar bei 16 °C. Ist ein Leck nachgewiesen?', ['Nein, die Abkühlung erklärt es', 'Ja, 0,6 bar fehlen', 'Ja, Stickstoff ändert seinen Druck nicht'], 'Absolut und in Kelvin gerechnet sind 29,4 bar genau zu erwarten.'),
+Q(2, 'Praxis', 'Standprobe im Vakuum: Der Druck steigt und bleibt dann stehen. Was spricht dafür?', ['Restfeuchte in der Anlage', 'Ein großes Leck', 'Eine zu kleine Pumpe'], 'Er endet am Dampfdruck des Wassers. Beim Leck steigt er immer weiter.'),
+Q(2, 'Praxis', 'Wie misst du die Rohrtemperatur am genauesten?', ['Blankes Rohr, Fühler festgeklemmt und gedämmt', 'Infrarotthermometer auf blankem Kupfer', 'Fühler außen auf der Dämmung'], 'Blankes Kupfer spiegelt, das Infrarotgerät misst dann die Umgebung.'),
+Q(2, 'Kreislauf', 'Wozu dient der äußere Druckausgleich am Expansionsventil?', ['Er berücksichtigt den Druckabfall im Verdampfer', 'Er schützt das Ventil vor Überdruck', 'Er senkt den Hochdruck beim Start'], 'Ohne ihn wäre die Überhitzung bei Verteilern viel zu groß.'),
+Q(2, 'Kreislauf', 'R449A: Mit welcher Temperatur rechnest du die Überhitzung?', ['Taupunkt zum Saugdruck', 'Siedepunkt zum Saugdruck', 'Mittelwert aus beiden'], 'Mit dem Siedepunkt lägst du um den Gleit daneben, rund 5 bis 6 K.'),
+Q(2, 'Regelung', 'Was macht eine Abpumpschaltung?', ['Sie saugt den Verdampfer vor dem Stopp leer', 'Sie pumpt Öl in den Sammler zurück', 'Sie hält den Hochdruck im Winter hoch'], 'Magnetventil zu, der Verdichter läuft bis zum Abschaltwert des Niederdrucks.'),
+Q(2, 'Regelung', 'Wozu dient die Kurbelwannenheizung?', ['Sie hält Kältemittel aus dem Öl fern', 'Sie taut den Verdampfer ab', 'Sie wärmt das Sauggas vor'], 'Sonst schäumt das Öl beim Start auf und die Schmierung reißt ab.'),
+Q(2, 'Regelung', 'Woran liegt es oft, wenn ein thermostatisches Ventil pendelt?', ['Zu große Düse oder schlecht sitzender Fühler', 'Zu viel Unterkühlung', 'Zu sauberer Verflüssiger'], 'Erst Fühlersitz und Last prüfen, dann an die Düse denken.'),
+Q(2, 'Elektro', 'Der FI löst nur während der Abtauung aus. Dein erster Verdacht?', ['Ein Heizstab mit Isolationsfehler', 'Die Verdichterwicklung', 'Der Lüfterkondensator'], 'Heizstäbe einzeln abklemmen und messen.'),
+Q(2, 'Elektro', 'Ein einphasiger Verdichter brummt und schaltet ab. Was prüfst du zuerst?', ['Kondensator und Startrelais', 'Die Kältemittelmenge', 'Das Expansionsventil'], 'Außerdem müssen die Drücke vor dem Start ausgeglichen sein.'),
+Q(2, 'Elektro', 'Was misst du zwischen A1 und A2 eines Schützes?', ['Die Steuerspannung an der Spule', 'Den Strom des Verdichters', 'Den Isolationswiderstand'], 'Spannung da und Schütz zieht nicht an: Spule oder Mechanik defekt.'),
+Q(2, 'Elektro', 'Drehstromlüfter läuft, aber die Luft kommt aus der falschen Richtung. Ursache?', ['Zwei Phasen sind vertauscht', 'Der Kondensator ist defekt', 'Die Spannung ist zu niedrig'], 'Rückwärts fördert ein Lüfter nur einen Bruchteil.'),
+Q(2, 'Wärmepumpe', 'Viele Raumregler sind zu und die Wärmepumpe meldet Hochdruck. Warum?', ['Der Mindestvolumenstrom fehlt', 'Der Verdampfer ist zu klein', 'Das Kältemittel ist zu warm'], 'Die Wärme kommt nicht weg, der Verflüssigungsdruck steigt.'),
+Q(2, 'Wärmepumpe', 'Du senkst die Heizkurve um ein paar Kelvin. Was passiert mit dem COP?', ['Er steigt', 'Er sinkt', 'Er bleibt gleich'], 'Weniger Temperaturhub heißt weniger Verdichterarbeit.'),
+Q(2, 'Kältemittel', 'Welche Vakuumpumpe nimmst du an einer R290-Anlage?', ['Eine für brennbare Kältemittel geeignete', 'Jede zweistufige Pumpe', 'Gar keine, R290 braucht kein Vakuum'], 'Vorher zurückgewinnen, spülen und Zündquellen fernhalten.'),
+Q(2, 'Luft', 'Warum unterschätzt du die Kälteleistung, wenn du nur die Lufttemperaturen misst?', ['Die Entfeuchtung kostet zusätzlich Leistung', 'Der Lüfter kühlt mit', 'Kalte Luft ist leichter'], 'Der latente Anteil taucht im Thermometer nicht auf.'),
+Q(2, 'Recht', 'Du findest ein Leck an einer F-Gas-Anlage. Was gilt?', ['Unverzüglich reparieren und danach erneut kontrollieren', 'Nachfüllen und bis zur nächsten Wartung beobachten', 'Nur melden, wenn mehr als 10 kg fehlen'], 'Die erneute Kontrolle kommt frühestens nach 24 Betriebsstunden.'),
+Q(2, 'Recht', 'Wer darf die Dichtheitskontrolle an F-Gas-Anlagen durchführen?', ['Personen mit passendem Zertifikat', 'Jede Elektrofachkraft', 'Der Betreiber selbst'], 'Die Sachkunde ist in der ChemKlimaschutzV geregelt.'),
+Q(2, 'Recht', 'Wie lange werden die Aufzeichnungen nach der F-Gase-Verordnung mindestens aufbewahrt?', ['5 Jahre', '1 Jahr', '2 Jahre'], 'Betreiber und ausführender Betrieb brauchen sie.'),
+Q(2, 'Recht', 'Darfst du R404A als Neuware in eine Kühlzelle nachfüllen?', ['Nein, seit 1. Januar 2025 nicht mehr', 'Ja, ohne Einschränkung', 'Ja, bis 3 kg im Jahr'], 'Aufgearbeitete oder recycelte Ware bleibt unter Bedingungen bis 1. Januar 2030 erlaubt.'),
+/* Meister */
+Q(3, 'Thermodynamik', 'Mehr Unterkühlung bei gleichen Drücken: Was ändert sich?', ['Kälteleistung steigt, Verdichterarbeit bleibt gleich', 'Kälteleistung und Verdichterarbeit steigen', 'Nur die Verdichterarbeit sinkt'], 'h₃ wandert nach links, q₀ wird länger.'),
+Q(3, 'Thermodynamik', 'Was vergleicht der isentrope Wirkungsgrad?', ['Ideale mit realer Verdichtungsarbeit', 'Kälteleistung mit Heizleistung', 'Saugvolumen mit Hubvolumen'], 'Das Verhältnis der Volumenströme heißt Liefergrad.'),
+Q(3, 'Thermodynamik', 'Warum hat eine transkritische CO₂-Anlage einen optimalen Hochdruck?', ['Weil die Isothermen über dem kritischen Punkt gekrümmt sind', 'Weil der Verdichter sonst rückwärts läuft', 'Weil CO₂ ein zeotropes Gemisch ist'], 'Anfangs bringt mehr Druck viel Kälteleistung, später fast nur noch Verdichterarbeit.'),
+Q(3, 'Elektro', 'Wie groß ist der Anlaufstrom bei Stern-Dreieck gegenüber dem Direktstart?', ['Ein Drittel', 'Die Hälfte', 'Zwei Drittel'], 'Das Anlaufmoment sinkt genauso, der Start muss entlastet sein.'),
+Q(3, 'Regelung', 'Warum werden Saugsteigleitungen bei Leistungsregelung geteilt?', ['Damit bei Teillast genug Gasgeschwindigkeit für das Öl bleibt', 'Damit der Verdichter leiser läuft', 'Damit die Überhitzung sinkt'], 'Bei kleiner Last verschließt Öl das große Rohr, das Gas nimmt das kleine.'),
+Q(3, 'Recht', '120 t CO₂-Äquivalent, Leckage-Erkennungssystem vorhanden. Welches Kontrollintervall gilt?', ['12 Monate', '6 Monate', '24 Monate'], 'Von 50 bis unter 500 t sind es 6 Monate, mit Erkennungssystem doppelt so lang.'),
+Q(3, 'Recht', 'Ab wann ist ein Leckage-Erkennungssystem bei ortsfesten Anlagen Pflicht?', ['Ab 500 t CO₂-Äquivalent oder 100 kg HFO', 'Ab 50 t CO₂-Äquivalent oder 10 kg HFO', 'Ab 5 t CO₂-Äquivalent oder 1 kg HFO'], 'Es muss mindestens alle 12 Monate geprüft werden.'),
+Q(3, 'Recht', 'Eine Kälteanlage von 2015 enthält 150 kg. Welcher Jahresverlust ist höchstens zulässig?', ['1 %', '2 %', '3 %'], '§ 2 ChemKlimaschutzV: nach dem 30.06.2008 errichtet, über 100 kg.'),
+Q(3, 'Wirtschaftlichkeit', 'Du senkst die Verflüssigung um 5 K. Welche Stromersparnis ist realistisch?', ['Etwa 10 bis 15 %', 'Etwa 1 bis 2 %', 'Etwa 40 bis 50 %'], 'Faustregel 2 bis 3 % je Kelvin. Der Rechner „Was bringt 1 K?“ rechnet es für dein Kältemittel.'),
+Q(3, 'Wirtschaftlichkeit', 'Welche Kennzahl zeigt dem Betreiber die echte Effizienz im Jahr?', ['Die Jahresarbeitszahl aus Wärme- und Stromzähler', 'Der COP im Normpunkt', 'Der Carnot-Wirkungsgrad'], 'Nur sie enthält Taktung, Abtauung, Pumpen und Heizstab.'),
+Q(3, 'Planung', 'Nach welcher Norm bestimmst du die Heizlast eines Gebäudes?', ['DIN EN 12831', 'DIN EN 378', 'VDI 2078'], 'VDI 2078 behandelt die Kühllast, DIN EN 378 die Sicherheit von Kälteanlagen.'),
+Q(3, 'Planung', 'Wofür steht der praktische Grenzwert eines Kältemittels?', ['Vereinfachter Grenzwert für die Konzentration im Raum', 'Größte zulässige Füllmenge der Anlage', 'Höchster zulässiger Betriebsdruck'], 'Er steht in kg/m³ und dient der ersten Abschätzung nach DIN EN 378.'),
+Q(3, 'Sicherheit', 'Ab welcher Konzentration in Luft ist Propan zündfähig?', ['Ab etwa 2 Vol.-%', 'Ab etwa 10 Vol.-%', 'Ab etwa 25 Vol.-%'], 'Warngeräte schlagen deshalb schon bei einem Bruchteil dieser Grenze an.'),
+Q(3, 'Planung', 'Warum kommt Kupfer für Ammoniakanlagen nicht in Frage?', ['Ammoniak greift Kupfer und seine Legierungen an', 'Kupfer hält den Druck nicht aus', 'Kupfer leitet zu viel Wärme'], 'Üblich sind Stahl und Edelstahl.')
 ];
 
 /* ---------- Checklisten: m Messwert mit Einheit ---------- */

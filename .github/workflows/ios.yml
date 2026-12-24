@@ -20,7 +20,7 @@ jobs:
       - name: Umgebung
         run: |
           mkdir -p "$RUNNER_TEMP/erg"
-          { sw_vers; xcodebuild -version; swift --version; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; which ollama fm xcbeautify; xcrun simctl list devices available | grep -E 'iOS|iPhone'; } 2>&1 | tee "$RUNNER_TEMP/erg/umgebung.txt"
+          { sw_vers; xcodebuild -version; swift --version; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; xcrun simctl list devices available | grep -E 'iOS|iPhone' || true; fm --help 2>&1 | head -40 || true; fm available 2>&1 | head -5 || true; } 2>&1 | tee "$RUNNER_TEMP/erg/umgebung.txt"
       - name: Bauen
         run: |
           set -o pipefail
@@ -35,7 +35,8 @@ jobs:
           T: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP"
-          grep -hE "error:|warning:|ld: |FAILED|SUCCEEDED" bau.log 2>/dev/null | sort -u | head -300 > erg/bau.txt || true
+          grep -hE "error:|ld: |FAILED|SUCCEEDED" bau.log 2>/dev/null | sort -u | head -200 > erg/bau.txt || true
+          grep -hE "warning:" bau.log 2>/dev/null | sort -u | head -80 > erg/warnungen.txt || true
           tail -c 20000 bau.log > erg/bau-ende.txt 2>/dev/null || true
           grep -hE "error:|Test Case|Test Suite|FAILED|SUCCEEDED|KF:|Terminating|crash" test.log 2>/dev/null | tail -500 > erg/test.txt || true
           [ -d test.xcresult ] && xcrun xcresulttool export attachments --path test.xcresult --output-path erg/bilder || true

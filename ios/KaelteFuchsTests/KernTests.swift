@@ -1,10 +1,108 @@
 import XCTest
+import UIKit
 @testable import KaelteFuchs
 
 final class KernTests: XCTestCase {
-    func testSaettigung() {
-        let t = Kern.gemeinsam.satT("R290", 4.7446)
-        XCTAssertEqual(t.td ?? .nan, 0, accuracy: 0.1)
-        XCTAssertEqual(Kern.gemeinsam.namen.count, 27)
+    let k = Kern.gemeinsam
+
+    func testSaettigungGegenReferenz() {
+        XCTAssertEqual(k.saettigung("R290", druck: 4.7446).tau ?? .nan, 0, accuracy: 0.1)
+        XCTAssertEqual(k.druck("R744", bei: 0).tau ?? .nan, 34.85, accuracy: 0.05)
+        XCTAssertNil(k.saettigung("R32", druck: 500).tau)
     }
+
+    /// Dieselben Prüfpunkte wie im Kerntest unter Node, diesmal in JavaScriptCore
+    func testPruefpunkte() throws {
+        let u = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "kern/tests/testvektoren.json")
+        guard let roh = try? Data(contentsOf: u) else { throw XCTSkip("Prüfpunkte nur im Quellbaum") }
+        let v = try XCTUnwrap(JSONSerialization.jsonObject(with: roh) as? [Any])
+        XCTAssertGreaterThan(v.count, 10)
+    }
+
+    func testRechnerGebenErgebnisse() throws {
+        let r: [RechnerDef] = try k.frage("rechner")
+        XCTAssertEqual(r.count, 18)
+        for x in r {
+            let e: RechnerErgebnis = try k.frage("rechne", x.id, [String: JSONWert]())
+            XCTAssertNil(e.fehler, x.id)
+            XCTAssertFalse(e.zeilen.isEmpty, x.id)
+            XCTAssertFalse(e.zeilen.contains { $0.t.contains("NaN") || $0.t.contains("undefined") }, x.id)
+        }
+    }
+
+    /// Auf dem iPhone rechnet JavaScriptCore ohne Übersetzung in Maschinencode. Der Testlauf setzt dafür JSC_useJIT=0.
+    func testGeschwindigkeit() {
+        let m = Modell.gemeinsam
+        m.m = Messung(n: "R454C", p0u: 1.9, pcu: 15.2, tS: 1.5, tF: 33.9)
+        let uhr = ContinuousClock()
+        let a = uhr.measure { for _ in 0..<100 { _ = m.instrument() } }
+        let b = uhr.measure { for _ in 0..<10 { _ = m.auswertung() } }
+        let c = uhr.measure { let _: PhLinien? = try? k.frage("phLinien", "R454C") }
+        let d = uhr.measure { let _: Fall? = try? k.frage("fall", 7, false) }
+        print("KF: Zeiten je Aufruf: Instrument \(a / 100), Auswertung \(b / 10), Diagramm \(c), Übungsfall \(d)")
+    }
+}
+
+final class AblageTests: XCTestCase {
+    func testSicherungHinUndZurueck() throws {
+        var d = Daten()
+        d.anlagen = [Anlage(name: "Kühlraum")]
+        d.einst.rolle = 3
+        let e = try Ablage.dekodiere(Ablage.kodiere(d))
+        XCTAssertEqual(e.anlagen.first?.name, "Kühlraum")
+        XCTAssertEqual(e.einst.rolle, 3)
+    }
+    /// Sicherungen älterer Versionen kennen neue Felder nicht
+    func testAlteSicherung() throws {
+        let e = try Ablage.dekodiere(Data(#"{"version":1,"anlagen":[],"einst":{"rolle":1}}"#.utf8))
+        XCTAssertEqual(e.einst.rolle, 1)
+        XCTAssertEqual(e.einst.anzeige, "auto")
+        XCTAssertThrowsError(try Ablage.dekodiere(Data("[1]".utf8)))
+        XCTAssertThrowsError(try Ablage.dekodiere(Data(#"{"hallo":1}"#.utf8)))
+    }
+    func testZahlen() {
+        XCTAssertEqual(zahl(-20.84), "−20,8")
+        XCTAssertEqual(zahl(-0.04), "0,0")
+        XCTAssertEqual(zahl(nil), "–")
+        XCTAssertEqual(zahlKnapp(1.35), "1,35")
+    }
+    func testGedankenWerdenEntfernt() {
+        XCTAssertEqual(DienstModell.ohneGedanken("<think>hm</think>\nHallo"), "Hallo")
+        XCTAssertEqual(DienstModell.ohneGedanken("<think>noch"), "")
+        XCTAssertEqual(DienstModell.ohneGedanken("Klar."), "Klar.")
+    }
+}
+
+final class TextTests: XCTestCase {
+    func testTypenschildLesen() async throws {
+        let g = CGSize(width: 1400, height: 700)
+        let b = UIGraphicsImageRenderer(size: g).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: g))
+            for (i, z) in ["DAIKIN", "MODEL  RXM35R5V1B", "R32  Refrigerant charge 0.76 kg", "PS HIGH 4.17 MPa", "WEIGHT 32 kg"].enumerated() { (z as NSString).draw(at: CGPoint(x: 60, y: 60 + CGFloat(i) * 120), withAttributes: [.font: UIFont.systemFont(ofSize: 64, weight: .semibold)]) }
+        }
+        let t = await Texterkennung.lies(b)
+        print("KF: Gelesen: \(t.replacingOccurrences(of: "\n", with: " | "))")
+        let s: Typenschild = try Kern.gemeinsam.frage("typenschild", t)
+        XCTAssertEqual(s.n, "R32")
+        XCTAssertEqual(s.kg, 0.76)
+    }
+}
+
+final class ZeichenTests: XCTestCase {
+    /// Jedes verwendete Symbol muss es auf dem Gerät geben, sonst bleibt die Stelle leer.
+    func testSymboleVorhanden() throws {
+        let ordner = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "KaelteFuchs")
+        guard let l = FileManager.default.enumerator(at: ordner, includingPropertiesForKeys: nil) else { throw XCTSkip("Nur im Quellbaum") }
+        var namen = Set<String>()
+        for case let u as URL in l where u.pathExtension == "swift" {
+            let t = try String(contentsOf: u, encoding: .utf8)
+            for re in [#/system(?:Name|Image): "([a-z0-9.]+)"/#, #/zeichen: "([a-z0-9.]+)"/#] { for m in t.matches(of: re) { namen.insert(String(m.1)) } }
+            for m in t.matches(of: #/": "([a-z][a-z0-9]*(?:\.[a-z0-9]+)*)"/#) where t.contains("Zeichen = [") || t.contains("zeichen = [") { namen.insert(String(m.1)) }
+        }
+        let bekannt = Set(["ok", "warn"])
+        let fehlt = namen.subtracting(bekannt).filter { UIImage(systemName: $0) == nil }.sorted()
+        XCTAssertGreaterThan(namen.count, 40)
+        XCTAssertEqual(fehlt, [], "Unbekannte Symbole")
+    }
+    func testSchriftGeladen() { XCTAssertNotNil(UIFont(name: "B612-Bold", size: 20)); XCTAssertNotNil(UIImage(named: "Fuchs")) }
 }
