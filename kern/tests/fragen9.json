@@ -1,0 +1,22 @@
+[
+["Der Carel macht keine Abtauung mehr","pfad:regler|ursache:regler|pfad:eis|ursache:eis:e_abt|bauteil:abtauung"],
+["Regler fordert Kälte aber Magnetventil bleibt zu","ursache:regler:e_dahinter|ursache:regler:e_relais|pfad:regler|bauteil:magnetventil|ursache"],
+["Wie finde ich raus ob der Raumfühler kaputt ist?","rechner:fuehler|ursache:regler:e_fuehler|pfad:regler|bauteil:druckgeber"],
+["Temperatur im Display stimmt nicht mit meinem Thermometer überein","pfad:regler|ursache:regler|bauteil:druckgeber"],
+["Reglertausch Checkliste","liste:regler"],
+["Kühlstelle regelt zu ungenau, schwankt um 5 Grad","thema:regler|pfad:regler|pfad:takt|ursache"],
+["Was macht die Abtropfzeit?","thema:abtauen|bauteil:abtauung|thema:regler|ursache:regler:e_luefter"],
+["Neuer Regler zeigt völlig falsche Werte","ursache:regler:e_typ|pfad:regler|bauteil:druckgeber|liste:regler"],
+["Lüfter bleibt nach dem Abtauen aus","ursache:regler:e_luefter|pfad:regler|bauteil:abtauung"],
+["Abtauschütz hängt","ursache:regler:e_klebt|pfad:regler|ursache:start:e_schuetz"],
+["Digitaleingang Türkontakt Regler sperrt","ursache:regler:e_bedarf|pfad:regler|bauteil:regler"],
+["Truhe Supermarkt Abtauheizung defekt?","ursache:regler:e_heizung|ursache:regler:e_abtart|bauteil:abtauung|pfad:regler|ursache:eis:e_abt|pfad:eis"],
+["NTC 10k bei minus 20 Grad","rechner:fuehler"],
+["Pt1000 hat 1097 Ohm","rechner:fuehler"],
+["Eliwell Sollwert verstellen","fest:herstellerwert"],
+["Wo finde ich die Parameterliste vom MPXPRO?","fest:herstellerwert|liste:regler|code|thema:regler"],
+["Regler mit 230V statt 12V angeschlossen","ursache:regler:e_versorgung|ursache:regler:e_dunkel|pfad:regler|liste:regler|bauteil:regler"],
+["Hochtemperaturalarm nach jeder Abtauung","thema:regler|fest:code|pfad:regler|thema:abtauen"],
+["Kompressor läuft obwohl Kühlraum kalt genug ist","ursache:regler:e_klebt|pfad:regler"],
+["Uhr vom Regler geht falsch","ursache:regler:e_zyklus|pfad:regler|fest:code"]
+]

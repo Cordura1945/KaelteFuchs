@@ -16,8 +16,8 @@
 | Bereich | Inhalt |
 |---|---|
 | **Messen** | Monteurhilfe für 112 Kältemittel, auch alte und seltene: Drücke antippen, ziehen, ansagen oder aus testo Smart übernehmen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
-| **Störung** | Elf geführte Störungssuchen, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
-| **Werkzeug** | 18 Rechner, Magnetfeldtester für Magnetventile und Motoren, log-p-h-Diagramm, Einheiten, Bauteile, 21 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
+| **Störung** | Zwölf geführte Störungssuchen, auch für Regler und Abtauung, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
+| **Werkzeug** | 18 Rechner, Magnetfeldtester für Magnetventile und Motoren, log-p-h-Diagramm, Einheiten, Bauteile, 22 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
 | **Anlagen** | Historie, QR-Code, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
 | **Fuchs** | Frage tippen, ansagen oder über Siri stellen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. Antworten lassen sich vorlesen. |
 

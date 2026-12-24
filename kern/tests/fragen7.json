@@ -1,6 +1,6 @@
 [
 ["Getränkekühler im Kiosk macht keine Kälte","pfad:leistung"],
-["Kälteanlage piept und zeigt Alarm wegen Temperatur","pfad:leistung|fest:code|ursache:leistung"],
+["Kälteanlage piept und zeigt Alarm wegen Temperatur","pfad:leistung|fest:code|ursache:leistung|ursache:regler:e_code"],
 ["Beim Anlaufen flackert das Licht","pfad:schutz|pfad:start|thema:motor|ursache:schutz"],
 ["Verdichter hat Masseschluss","ursache:schutz:e_iso|pfad:schutz"],
 ["Hochdruck schwankt im Winter stark","thema:winter|pfad:hd|bauteil:drehzahl"],

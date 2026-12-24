@@ -2,7 +2,7 @@ import SwiftUI
 
 struct StoerungAnsicht: View {
     @Environment(Modell.self) private var modell
-    private let zeichen = ["hd": "arrow.up.to.line", "nd": "arrow.down.to.line", "start": "power", "eis": "snowflake", "leistung": "thermometer.medium", "takt": "repeat", "schutz": "bolt.trianglebadge.exclamationmark", "heissgas": "flame", "wpeis": "fan", "wasser": "drop", "laut": "speaker.wave.2"]
+    private let zeichen = ["hd": "arrow.up.to.line", "nd": "arrow.down.to.line", "start": "power", "eis": "snowflake", "leistung": "thermometer.medium", "takt": "repeat", "regler": "slider.horizontal.3", "schutz": "bolt.trianglebadge.exclamationmark", "heissgas": "flame", "wpeis": "fan", "wasser": "drop", "laut": "speaker.wave.2"]
     var body: some View {
         List {
             Section {

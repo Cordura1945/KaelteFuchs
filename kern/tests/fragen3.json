@@ -8,7 +8,7 @@
 ["Gerät macht klack und dann passiert nichts","pfad:start"],
 ["Verdichter will anlaufen, schafft es aber nicht","pfad:start|ursache:start"],
 ["Scroll dreht nicht","pfad:start|ursache:start"],
-["Schütz klebt","ursache:start:e_schuetz|pfad:start|thema:schaltplan"],
+["Schütz klebt","ursache:start:e_schuetz|pfad:start|thema:schaltplan|ursache:regler:e_klebt"],
 ["Strom weg, sobald die Kühlung angeht","pfad:schutz|ursache:schutz"],
 ["RCD löst nachts aus","pfad:schutz|ursache:schutz"],
 ["Überlastrelais ausgelöst","pfad:schutz|bauteil:motorschutz|ursache:schutz|ursache:start:e_motor"],
