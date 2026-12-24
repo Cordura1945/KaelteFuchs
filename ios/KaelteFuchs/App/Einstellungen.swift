@@ -25,8 +25,8 @@ struct EinstellungenAnsicht: View {
                 Toggle("Drücke in psi eingeben", isOn: $modell.d.einst.psi)
             } header: { Text("Messen") } footer: { Text("Luftdruck \(zahl(modell.luftdruck * 1000, 0)) mbar. Er wirkt auf jede Umrechnung von Überdruck.") }
             Section {
-                LabeledContent("testo Smart") { Text(Testo.vorhanden ? "bereit" : "nicht installiert").foregroundStyle(Testo.vorhanden ? Farbe.gut : Farbe.leise) }
-            } header: { Text("Messgeräte") } footer: { Text(Testo.vorhanden ? "Auf der Startseite neben dem Mikrofon holst du die Werte deiner digitalen Monteurhilfe." : "Mit der App testo Smart übernimmt KälteFuchs die Werte deiner digitalen Monteurhilfe. Ist sie installiert, erscheint auf der Startseite ein Knopf neben dem Mikrofon.") }
+                NavigationLink(value: Ziel.testo) { LabeledContent("testo Smart") { Text(Testo.vorhanden ? "bereit" : "nicht gefunden").foregroundStyle(Testo.vorhanden ? Farbe.gut : Farbe.leise) } }.accessibilityIdentifier("testo-einst")
+            } header: { Text("Messgeräte") } footer: { Text(Testo.vorhanden ? "Auf der Startseite neben dem Mikrofon holst du die Werte deiner digitalen Monteurhilfe." : "Mit der App testo Smart übernimmt KälteFuchs die Werte deiner digitalen Monteurhilfe. Ist sie installiert, erscheint auf der Startseite ein Knopf neben dem Mikrofon. Exportierte Dateien öffnest du hier.") }
             Section("Arbeitsbericht") { TextField("Betrieb", text: $modell.d.einst.betrieb); TextField("Dein Name", text: $modell.d.einst.techniker) }
             ki
             Section {
