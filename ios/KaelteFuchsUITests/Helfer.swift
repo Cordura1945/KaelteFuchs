@@ -33,7 +33,8 @@ class Rolle: XCTestCase {
         guard e.exists else { bild("FEHLT-\(text)"); XCTFail("Knopf fehlt: \(text)", line: zeile); return }
         e.tap()
     }
-    func reiter(_ name: String) { app.tabBars.buttons[name].firstMatch.tap() }
+    /// Am iPad liegen die Reiter oben und zählen dort nicht als Leiste
+    func reiter(_ name: String) { let t = app.tabBars.buttons[name].firstMatch; (t.exists ? t : app.buttons[name].firstMatch).tap() }
     func zurueck() { app.navigationBars.buttons.element(boundBy: 0).tap() }
     func ziffern(_ s: String, fertig: Bool = true) {
         XCTAssertTrue(finde("taste-fertig").waitForExistence(timeout: 5))

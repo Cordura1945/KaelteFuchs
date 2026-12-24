@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max' }
+          - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad', echt: 'ja' }
           - { name: 'Azubi, Anzeige, Barriere', teile: 'Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17|KI:KaelteFuchsUITests/KiTests:iPhone 17', modell: 'granite4:350m' }
     steps:
       - uses: actions/checkout@v4
@@ -44,12 +44,14 @@ jobs:
           TEST_RUNNER_KF_MODELL: ${{ matrix.modell }}
         run: |
           cd "$GITHUB_WORKSPACE"; schlecht=0
+          ipad=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[(k,x['name'],x['udid']) for k,v in d.items() if '27-2' in k for x in v if x['name'].startswith('iPad')];print('\n'.join(map(str,l)),file=sys.stderr);print(next((u for _,n,u in l if 'A16' in n or 'Air 11' in n),l[0][2] if l else ''))")
           while IFS=: read -r teil tests geraet; do
             erg="$RUNNER_TEMP/erg-$teil"; mkdir -p "$erg"; stand=success
             grep -hE "error:|ld: |FAILED|SUCCEEDED" "$RUNNER_TEMP/bau.log" | sort -u | head -200 > "$erg/bau.txt" || true
             grep -hE "warning:" "$RUNNER_TEMP/bau.log" | sort -u | head -80 > "$erg/warnungen.txt" || true
+            ziel="platform=iOS Simulator,name=$geraet,OS=27.2"; [ "$geraet" = iPad ] && ziel="platform=iOS Simulator,id=$ipad"
             if [ -f "$RUNNER_TEMP/bau.kaputt" ]; then stand=failure; else
-              xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,name=$geraet,OS=27.2" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/$teil.xcresult" -only-testing:"$tests" -retry-tests-on-failure -test-iterations 2 > "$RUNNER_TEMP/$teil.log" 2>&1 < /dev/null || stand=failure
+              xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ziel" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/$teil.xcresult" -only-testing:"$tests" -retry-tests-on-failure -test-iterations 2 > "$RUNNER_TEMP/$teil.log" 2>&1 < /dev/null || stand=failure
               grep -hE "error:|Test Case|FAILED|SUCCEEDED|KF:|Terminating|crash" "$RUNNER_TEMP/$teil.log" | tail -500 > "$erg/test.txt" || true
               if [ -d "$RUNNER_TEMP/$teil.xcresult" ]; then xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$teil.xcresult" --output-path "$erg/bilder" > /dev/null || true; for f in "$erg"/bilder/*.png; do [ -f "$f" ] && sips -Z 1300 -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; fi
               xcrun simctl shutdown all || true
@@ -59,3 +61,18 @@ jobs:
             (cd "$erg" && git init -q -b "ci-$teil" . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis $teil zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" "ci-$teil")
           done <<< "$(echo "$TEILE" | tr '|' '\n')"
           exit $schlecht
+      - name: Für echte Geräte bauen
+        # Auslieferungsfassung ohne Signatur: zeigt, ob die App auch außerhalb des Simulators baut und was im Paket liegt
+        if: ${{ !cancelled() && matrix.echt }}
+        env:
+          T: ${{ github.token }}
+        run: |
+          erg="$RUNNER_TEMP/erg-Geraet"; mkdir -p "$erg"; stand=success; P="$RUNNER_TEMP/KaelteFuchs.xcarchive"
+          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
+          grep -hE "error:|FAILED|SUCCEEDED|warning:" "$RUNNER_TEMP/geraet.log" | sort -u | head -80 > "$erg/bau.txt" || true
+          A="$P/Products/Applications/KaelteFuchs.app"
+          for d in kern.js diagnose.js wissen.js fuchs.js bericht.js bruecke.js stoffdaten.json PrivacyInfo.xcprivacy Assets.car B612-Regular.ttf Metadata.appintents; do [ -e "$A/$d" ] || { echo "fehlt im Paket: $d" >> "$erg/bau.txt"; stand=failure; }; done
+          { du -sh "$A"; ls "$A"; lipo -info "$A/KaelteFuchs"; plutil -p "$A/Info.plist"; } > "$erg/paket.txt" 2>&1 || true
+          echo "$GITHUB_SHA Geraet $stand" > "$erg/STAND"; cat "$erg/bau.txt"
+          (cd "$erg" && git init -q -b ci-Geraet . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis Geraet zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" ci-Geraet)
+          [ $stand = success ]

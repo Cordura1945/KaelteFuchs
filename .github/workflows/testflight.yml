@@ -1,0 +1,38 @@
+name: TestFlight
+# Baut die App für echte Geräte, lässt sie von Apple signieren und lädt sie in App Store Connect hoch.
+# Braucht ein Apple-Entwicklerkonto und vier Geheimnisse in den Repo-Einstellungen, siehe README. Startet nur von Hand.
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: testflight
+jobs:
+  hochladen:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zugang prüfen
+        env:
+          KEY: ${{ secrets.ASC_KEY }}
+        run: |
+          f=0; for n in TEAM:APPLE_TEAM_ID KEY_ID:ASC_KEY_ID ISSUER:ASC_ISSUER_ID KEY:ASC_KEY; do v="${n%%:*}"; [ -n "${!v}" ] || { echo "::error::Das Geheimnis ${n#*:} fehlt. Anleitung in der README unter „Aufs iPhone“."; f=1; }; done; [ $f = 0 ] || exit 1
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/schluessel.p8"
+      - name: Bauen
+        run: |
+          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/KaelteFuchs.xcarchive" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} > "$RUNNER_TEMP/bau.log" 2>&1 || { grep -E "error:|FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -40; exit 1; }
+      - name: Signieren und hochladen
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>signingStyle</key><string>automatic</string><key>teamID</key><string>$TEAM</string></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/KaelteFuchs.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/schluessel.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Schlüssel löschen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/schluessel.p8"

@@ -44,7 +44,20 @@ open ios/KaelteFuchs.xcodeproj            # Xcode 27, iOS 26 oder neuer
 node kern/tests/ki.mjs http://localhost:11434/v1 granite4:3b   # Sprachmodell prüfen, zum Beispiel mit Ollama
 ```
 
-GitHub Actions baut die App bei jeder Änderung und bedient sie im Simulator so, wie Azubi, Geselle und Meister es tun. Für das eigene iPhone in Xcode unter „Signing & Capabilities“ das eigene Team eintragen.
+GitHub Actions baut die App bei jeder Änderung und bedient sie im Simulator so, wie Azubi, Geselle und Meister es tun.
+
+## Aufs iPhone
+
+**Mit Mac:** `ios/KaelteFuchs.xcodeproj` in Xcode 27 öffnen, unter „Signing & Capabilities“ das eigene Team eintragen, iPhone anschließen, starten. Mit einem kostenlosen Apple-Konto läuft die App sieben Tage und muss dann neu aufgespielt werden.
+
+**Ohne Mac, über TestFlight:** Dafür ist ein kostenpflichtiges Apple-Entwicklerkonto nötig.
+
+1. Im Entwicklerkonto unter „Identifiers“ die Kennung `de.kaeltefuchs.app` anlegen, danach in App Store Connect die App dazu.
+2. In App Store Connect unter „Benutzer und Zugriff“ einen API-Schlüssel mit der Rolle „Admin“ erzeugen.
+3. Hier im Repository unter „Settings“, „Secrets and variables“, „Actions“ vier Geheimnisse eintragen: `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID` und `ASC_KEY` (Inhalt der .p8-Datei).
+4. Unter „Actions“ den Ablauf „TestFlight“ von Hand starten. Er baut, signiert und lädt hoch.
+
+Der Bau für echte Geräte wird bei jeder Änderung geprüft. Signieren und Hochladen sind vorbereitet, aber noch nicht gelaufen, weil dafür ein Entwicklerkonto nötig ist.
 
 ## Quellen und Rechte
 
