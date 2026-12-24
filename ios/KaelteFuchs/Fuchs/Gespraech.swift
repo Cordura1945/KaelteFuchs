@@ -71,7 +71,7 @@ import Observation
         laufend = ""
         erklaert = id
         lauf = Task {
-            func setze(_ f: (inout Nachricht) -> Void) { if let k = m.d.chat.firstIndex(where: { $0.id == id }) { f(&m.d.chat[k]) } }
+            @MainActor func setze(_ f: (inout Nachricht) -> Void) { if let k = m.d.chat.firstIndex(where: { $0.id == id }) { f(&m.d.chat[k]) } }
             do {
                 let a = try m.auftrag(fr, klein: modell.klein, foto: foto?.text ?? "", hatFoto: m.d.chat[i - 1].foto, vor: vor)
                 var roh = ""

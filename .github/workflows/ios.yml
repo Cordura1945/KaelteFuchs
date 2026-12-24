@@ -26,6 +26,8 @@ jobs:
       - name: Bauen
         run: |
           xcodebuild build-for-testing -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,name=iPhone 17,OS=27.2" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { echo FEHLER > "$RUNNER_TEMP/bau.kaputt"; grep -E "error:|ld: |BUILD FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -60; }
+          # Kennt das System die Siri-Befehle?
+          M=$(find "$RUNNER_TEMP/dd/Build/Products" -path "*KaelteFuchs.app/Metadata.appintents/extract.actionsdata" | head -1); if [ -n "$M" ]; then echo "warning: KF Siri: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(list(d.get('actions',{}).keys()),[p.get('key') for s in d.get('autoShortcuts',[]) for p in s.get('phraseTemplates',[])])" "$M" 2>&1 | tail -1)" >> "$RUNNER_TEMP/bau.log"; else echo "warning: KF Siri: keine Befehle im Paket" >> "$RUNNER_TEMP/bau.log"; fi
       - name: Freies Sprachmodell starten
         # Kleinstes Modell unter Apache-2.0: Hier geht es nur um den Ablauf in der App. Die Qualität prüft ki.yml.
         if: matrix.modell
