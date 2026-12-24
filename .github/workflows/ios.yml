@@ -52,16 +52,19 @@ jobs:
             grep -hE "warning:" "$RUNNER_TEMP/bau.log" | sort -u | head -80 > "$erg/warnungen.txt" || true
             if [ -f "$RUNNER_TEMP/bau.kaputt" ]; then stand=failure; else
               # Der Cloud-Mac ist langsam: erst den Simulator ganz hochfahren. Startet kein einziger Test, liegt es am Simulator, dann noch einmal.
-              id=$(kennung "$geraet"); echo "$teil auf $geraet ($id)"
+              id=$(kennung "$geraet"); echo "$teil auf $geraet ($id)"; wdh="-retry-tests-on-failure -test-iterations 2"; [ "$teil" = KI ] && wdh=""
               for versuch in 1 2 3; do
                 stand=success; rm -rf "$RUNNER_TEMP/$teil.xcresult"; 
                 (xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null & p=$!; for i in $(seq 36); do kill -0 $p 2> /dev/null || break; sleep 5; done; kill $p 2> /dev/null || true)
-                xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/$teil.xcresult" -only-testing:"$tests" -retry-tests-on-failure -test-iterations 2 > "$RUNNER_TEMP/$teil.log" 2>&1 < /dev/null || stand=failure
+                xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/$teil.xcresult" -only-testing:"$tests" $wdh > "$RUNNER_TEMP/$teil.log" 2>&1 < /dev/null || stand=failure
                 if [ $stand = success ] || grep -q "Test Case '.*started" "$RUNNER_TEMP/$teil.log"; then break; fi
                 echo "KF: $teil startete nicht, Versuch $versuch"; xcrun simctl shutdown all || true; sleep 5
               done
               grep -hE "error:|Test Case|FAILED|SUCCEEDED|KF:|Terminating|crash" "$RUNNER_TEMP/$teil.log" | tail -500 > "$erg/test.txt" || true
               if [ -d "$RUNNER_TEMP/$teil.xcresult" ]; then xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$teil.xcresult" --output-path "$erg/bilder" > /dev/null || true; for f in "$erg"/bilder/*.png; do [ -f "$f" ] && sips -Z 1300 -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; fi
+              # Bildschirmvideos fehlgeschlagener Tests sind für ein Repository zu groß
+              find "$erg" -type f \( -name '*.mp4' -o -name '*.mov' -o -size +5M \) -delete 2> /dev/null || true
+              [ "$teil" = KI ] && tail -60 "$RUNNER_TEMP/ollama.log" > "$erg/ollama.txt" 2> /dev/null || true
               xcrun simctl shutdown all || true
             fi
             [ $stand = success ] || { schlecht=1; echo "== $teil"; grep -hE "error:" "$erg/test.txt" "$erg/bau.txt" | sort -u | head -30; }
