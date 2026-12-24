@@ -1,0 +1,9 @@
+Test Case '-[KaelteFuchsUITests.BarriereTests testBarrierefreiheit]' started (Iteration 1 of 2).
+objc[42432]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LTn0zU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x103dc4310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LTn0zU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x103df8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+KF: Start, Kontrast: Contrast failed | Normalkühlung | 
+KF: Auswertung, Kontrast: Contrast failed | erste Richtung, noch zu wenig Messwerte | 
+KF: Störung, Kontrast: Contrast nearly passed | Was fällt auf? | 
+KF: Störung, Kontrast: Contrast failed | Verdichter taktet | 
+KF: Störung, Kontrast: Contrast failed | Kurze Laufzeiten, viele Starts | 
+Test Case '-[KaelteFuchsUITests.BarriereTests testBarrierefreiheit]' passed (37.362 seconds).
+** TEST EXECUTE SUCCEEDED **
