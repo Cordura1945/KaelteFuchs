@@ -238,7 +238,7 @@ struct AnlagenArt: View {
             Form {
                 Section { Button { mittel = true } label: { LabeledContent("Kältemittel") { Text(modell.m.n).font(.ziffer(18)).foregroundStyle(Farbe.akzent) } }.foregroundStyle(Farbe.tinte) }
                 Section("Anlagenart") {
-                    Picker("Anlagenart", selection: $modell.m.profil) { ForEach(modell.profile) { Text($0.name).tag($0.id) } }.pickerStyle(.inline).labelsHidden()
+                    Picker("Anlagenart", selection: $modell.anlagenart) { ForEach(modell.profile) { Text($0.name).tag($0.id) } }.pickerStyle(.inline).labelsHidden()
                 }
                 Section("Expansionsorgan") { Picker("Expansionsorgan", selection: $modell.m.ventil) { ForEach(expansionsOrgane, id: \.0) { Text($0.1).tag($0.0) } }.pickerStyle(.segmented).labelsHidden() }
             }

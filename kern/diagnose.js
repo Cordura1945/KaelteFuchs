@@ -15,7 +15,10 @@ K.PROFILE = {
 /* Anlagenarten, in denen ein Kältemittel üblich ist, die häufigste zuerst. Nur Vorauswahl, jederzeit änderbar. */
 const UEBLICH = { R32: 'klima wpl wps kws', R410A: 'klima wpl wps kws', R452B: 'klima kws wpl wps', R454B: 'klima wpl wps kws', R407C: 'klima wpl wps kws nk', R404A: 'nk tk', R407A: 'nk tk', R407F: 'nk tk', R448A: 'nk tk', R449A: 'nk tk', R452A: 'nk tk', R454A: 'nk tk', R455A: 'nk tk', R507A: 'nk tk', R600a: 'nk tk', R454C: 'nk tk wpl wps', R744: 'nk tk wpl wps', R717: 'nk tk kws', R134a: 'nk kws wpl wps klima', R513A: 'nk kws wpl wps', R450A: 'nk kws', R1234yf: 'nk klima', 'R1234ze(E)': 'kws wps nk' };
 /* Neues Kältemittel gewählt: Passt die bisherige Anlagenart dazu, bleibt sie. Sonst gilt die übliche samt Expansionsorgan. */
-K.anlageZu = (n, profil = 'nk', ventil = 'tev') => { const l = UEBLICH[n]?.split(' '), p = !l || l.includes(profil) ? profil : l[0]; return { profil: p, ventil: n === 'R600a' ? 'kap' : p === profil ? ventil : /^[nt]k$/.test(p) ? 'tev' : 'eev' }; };
+const ORGAN = p => /^[nt]k$/.test(p) ? 'tev' : 'eev';
+K.anlageZu = (n, profil = 'nk', ventil = 'tev') => { const l = UEBLICH[n]?.split(' '), p = !l || l.includes(profil) ? profil : l[0]; return { profil: p, ventil: n === 'R600a' ? 'kap' : p === profil ? ventil : ORGAN(p) }; };
+/* Andere Anlagenart gewählt: Das Expansionsorgan wechselt mit, solange es auf dem üblichen stand. */
+K.ventilZu = (alt, neu, ventil) => ventil === ORGAN(alt) ? ORGAN(neu) : ventil;
 /* Merkmale: wie sie heißen, was dafür gemessen werden muss, Aufwand für die Messung */
 const MK = {
   sh: { name: 'Überhitzung', e: 'K', wie: 'Sauggastemperatur am Verdampferausgang messen (Fühler isoliert anklemmen)', auf: 1 },

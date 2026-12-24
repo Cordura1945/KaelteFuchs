@@ -112,7 +112,7 @@ struct AnlageFormular: View {
                     Button { folge = ZifferFolge(felder: [ZifferFeld(id: "kg", titel: "Füllmenge", einheit: "kg", hinweis: "Vom Typenschild, bei Splitgeräten mit Zusatzfüllung", wert: a.kg, min: 0, max: 20000) { a.kg = $0 }]) } label: { LabeledContent("Füllmenge") { Text(a.kg.map { "\(zahlKnapp($0)) kg" } ?? "eintragen").font(a.kg == nil ? .body : .ziffer(18)).foregroundStyle(Farbe.akzent) } }.foregroundStyle(Farbe.tinte).accessibilityIdentifier("f-kg")
                 }
                 Section("Technik") {
-                    Picker("Anlagenart", selection: $a.profil) { ForEach(modell.profile) { Text($0.name).tag($0.id) } }
+                    Picker("Anlagenart", selection: Binding { a.profil } set: { a.ventil = modell.ventilZu(a.profil, $0, a.ventil); a.profil = $0 }) { ForEach(modell.profile) { Text($0.name).tag($0.id) } }
                     Picker("Expansionsorgan", selection: $a.ventil) { ForEach(expansionsOrgane, id: \.0) { Text($0.1).tag($0.0) } }
                     TextField("Hersteller", text: $a.hersteller)
                     TextField("Modell", text: $a.modell)

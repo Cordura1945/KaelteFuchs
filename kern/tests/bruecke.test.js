@@ -21,6 +21,7 @@ test('Anlagenart folgt dem Kältemittel, aber nur wenn die bisherige nicht passt
   a.deepEqual(z('R449A', 'tk', 'eev'), { profil: 'tk', ventil: 'eev' });
   a.deepEqual(z('R290', 'nk', 'tev'), { profil: 'nk', ventil: 'tev' });
   a.equal(z('R600a', 'nk', 'tev').ventil, 'kap');
+  a.equal(ruf('ventilZu', 'nk', 'klima', 'tev'), 'eev'); a.equal(ruf('ventilZu', 'nk', 'klima', 'kap'), 'kap'); a.equal(ruf('ventilZu', 'wpl', 'wps', 'eev'), 'eev'); a.equal(ruf('ventilZu', 'klima', 'tk', 'eev'), 'tev');
   const arten = ruf('profile').map(p => p.id); a.ok(ruf('profile').every(p => p.kurz && p.kurz.length < 17));
   for (const x of ruf('mittel')) for (const p of arten) a.ok(arten.includes(z(x.n, p, 'tev').profil), x.n);
 });

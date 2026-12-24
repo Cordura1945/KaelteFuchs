@@ -13,7 +13,7 @@ const START = () => ({ tab: 'messen', st: Object.fromEntries(Object.keys(TABS).m
 let S = START(); const lade = async heiss => { let x = heiss; if (!x) try { x = JSON.parse(localStorage.getItem(LS) || 'null'); } catch { x = null; } if (x) { S = { ...S, ...x, e: { ...S.e, ...x.e }, lern: { ...S.lern, ...x.lern } }; for (const t in TABS) S.st[t] = Array.isArray(S.st?.[t]) && S.st[t].length ? S.st[t] : [[t]]; if (!TABS[S.tab]) S.tab = 'messen'; } };
 let spT; const speichern = () => { clearTimeout(spT); spT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch { /* Speicher gesperrt: Sitzung läuft weiter */ } }, 250); };
 const amb = () => K.luftdruck(S.e.hoehe), mess = () => { const m = { ...S.m }; if (K.ok(m.p0u)) m.p0 = m.p0u + amb(); if (K.ok(m.pcu)) m.pc = m.pcu + amb(); m.vorgabe = S.vorg[m.profil]; return m; };
-const setze = (k, v) => { if (S.m.bsp) { const { n, profil, ventil } = S.m; S.m = { n, profil, ventil }; } if (k === 'n' && v !== S.m.n) Object.assign(S.m, K.anlageZu(v, S.m.profil, S.m.ventil)); S.m[k] = v; if (!['n', 'profil', 'ventil'].includes(k)) delete S.m.befund; if (v === null || v === undefined) delete S.m[k]; speichern(); };
+const setze = (k, v) => { if (S.m.bsp) { const { n, profil, ventil } = S.m; S.m = { n, profil, ventil }; } if (k === 'n' && v !== S.m.n) Object.assign(S.m, K.anlageZu(v, S.m.profil, S.m.ventil)); if (k === 'profil') S.m.ventil = K.ventilZu(S.m.profil, v, S.m.ventil); S.m[k] = v; if (!['n', 'profil', 'ventil'].includes(k)) delete S.m.befund; if (v === null || v === undefined) delete S.m[k]; speichern(); };
 
 /* ---------- Gespeicherte Einträge: sofort lokal, zusätzlich im privaten Bereich des Kontos ---------- */
 let col = null, sync = 'lokal', kette = Promise.resolve();

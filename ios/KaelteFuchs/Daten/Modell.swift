@@ -66,6 +66,12 @@ import Observation
     }
     /// Anlagenart und Expansionsorgan, die zum Kältemittel passen. Was schon passt, bleibt.
     func anlageZu(_ n: String, _ profil: String, _ ventil: String) -> AnlageZu { (try? kern.frage("anlageZu", n, profil, ventil)) ?? AnlageZu(profil: profil, ventil: ventil) }
+    /// Das Expansionsorgan wechselt mit der Anlagenart, solange es auf dem üblichen stand
+    func ventilZu(_ alt: String, _ neu: String, _ ventil: String) -> String { (try? kern.frage("ventilZu", alt, neu, ventil)) ?? ventil }
+    var anlagenart: String {
+        get { m.profil }
+        set { if newValue != m.profil { var x = m; x.ventil = ventilZu(m.profil, newValue, m.ventil); x.profil = newValue; x.befund = nil; m = x } }
+    }
     func waehleMittel(_ n: String) {
         if n != m.n {
             let z = anlageZu(n, m.profil, m.ventil)
