@@ -1,0 +1,11 @@
+objc[79229]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b1e8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a950398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[KaelteFuchsUITests.BarriereTests testBarrierefreiheit]' started (Iteration 1 of 2).
+KF: Auswertung, Kontrast: Contrast failed | Expansionsventil lässt zu wenig durch | 
+KF: Auswertung, Kontrast: Contrast failed | erste Richtung, noch zu wenig Messwerte | 
+KF: Störung, Kontrast: Contrast nearly passed | Was fällt auf? | 
+KF: Störung, Kontrast: Contrast failed | Kühlt oder heizt zu wenig | 
+KF: Störung, Kontrast: Contrast failed | Solltemperatur wird nicht erreicht | 
+KF: Störung, Kontrast: Contrast failed | Verdichter taktet | 
+KF: Störung, Kontrast: Contrast failed | Kurze Laufzeiten, viele Starts | 
+Test Case '-[KaelteFuchsUITests.BarriereTests testBarrierefreiheit]' passed (45.128 seconds).
+** TEST EXECUTE SUCCEEDED **
