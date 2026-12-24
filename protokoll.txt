@@ -1,0 +1,15 @@
+KF: ministral-3:3b | Vorauswahl: Modell allein 36/60, Suche allein 59/60, Suche und bei Unsicherheit das Modell 59/60, 7.6 s je Frage
+KF: ministral-3:3b | alle Überschriften: Modell allein 22/60, Suche allein 59/60, Suche und bei Unsicherheit das Modell 58/60, 1.8 s je Frage
+KF: ok 21 s | Meine Wärmepumpe schaltet ständig mit Hochdruckstörung ab.
+KF: ok 18 s | Warum vereist mein Verdampfer nur auf einer Seite?
+KF: ok 29 s | Was sagen meine Messwerte, und was soll ich als Nächstes tun?
+KF: ok 20 s | Welche Temperatur hat R32 bei 8 bar?
+KF: ok 26 s | Muss eine Anlage mit 5 kg R454C geprüft werden?
+KF: ok 24 s | Was ist Überhitzung?
+KF: ok 18 s | Was ist Unterkühlung? | ausgeblendet: 10°C, 5°C
+KF: ok 15 s | Wie viel Strom spart 1 K weniger Verflüssigungstemperatur?
+KF: ok 25 s | Verdichter brummt und geht wieder aus. Einphasig. | ausgeblendet: 230V, 10%
+KF: ok 28 s | Darf ich R404A noch nachfüllen?
+KF: ok 17 s | Wie prüfe ich ein 4-Wege-Ventil?
+KF: ok 19 s | Wie lange muss ich Vakuum ziehen? | ausgeblendet: 25°C, 30 mbar
+KF: ministral-3:3b: 12 von 12 Erklärungen ohne Widerspruch, bei 3 wurden Sätze ohne Beleg ausgeblendet, 22 s je Erklärung
