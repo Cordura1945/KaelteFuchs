@@ -25,6 +25,7 @@ struct KaelteFuchsApp: App {
 
     /// kaeltefuchs://anlage/<id>, kaeltefuchs://rechner/<id>, kaeltefuchs://mittel/<name>, kaeltefuchs://probe/<id>
     private func oeffne(_ url: URL) {
+        if let t = Testo.lies(url, modell) { nav.zu(.messen); nav.testo = t; return }
         guard url.scheme == "kaeltefuchs" else { return }
         let id = url.lastPathComponent
         switch url.host() {

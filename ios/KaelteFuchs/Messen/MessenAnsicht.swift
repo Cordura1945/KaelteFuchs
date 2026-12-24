@@ -7,9 +7,12 @@ struct MessenAnsicht: View {
     @State private var folge: ZifferFolge?
     @State private var mittelWahl = false
     @State private var diktat = false
+    @State private var testoStart = false
+    @State private var testoDa = false
     @State private var erklaert: ErklaerThema?
 
     var body: some View {
+        @Bindable var nav = nav
         let info = modell.instrument()
         VStack(spacing: 0) {
             HStack(spacing: 0) {
@@ -34,6 +37,10 @@ struct MessenAnsicht: View {
         .ziffern($folge)
         .sheet(isPresented: $mittelWahl) { MittelWahl(gewaehlt: modell.m.n, mitAnlagenart: true) { modell.waehleMittel($0) } }
         .sheet(isPresented: $diktat) { DiktatMesswerte() }
+        .sheet(isPresented: $testoStart) { TestoStart() }
+        .sheet(item: $nav.testo) { TestoBlatt(messung: $0) }
+        .onChange(of: nav.testo?.id) { _, x in if x != nil { testoStart = false; diktat = false } }
+        .onAppear { testoDa = Testo.vorhanden }
         .sheet(item: $erklaert) { ErklaerBlatt(thema: $0) }
     }
 
@@ -71,6 +78,11 @@ struct MessenAnsicht: View {
         HStack(spacing: 12) {
             Button { diktat = true } label: { Image(systemName: "mic.fill").font(.title2).foregroundStyle(.white).frame(width: 56, height: 56).background(.white.opacity(0.14), in: .circle) }
                 .accessibilityLabel("Messwerte diktieren").accessibilityIdentifier("diktat")
+            // Nur wer testo Smart installiert hat, sieht diesen Knopf
+            if testoDa {
+                Button { if modell.d.einst.testoKlappt { Testo.oeffne { if !$0 { testoStart = true } } } else { testoStart = true } } label: { Image(systemName: "antenna.radiowaves.left.and.right").font(.title2).foregroundStyle(.white).frame(width: 56, height: 56).background(.white.opacity(0.14), in: .circle) }
+                    .accessibilityLabel("Messwerte von testo übernehmen").accessibilityIdentifier("testo")
+            }
             Button { nav.geh(.auswertung) } label: { Label { Text("Auswerten") } icon: { Image("Fuchs").renderingMode(.template).resizable().scaledToFit().frame(width: 28, height: 28) } }
                 .buttonStyle(.haupt).accessibilityIdentifier("auswerten")
         }

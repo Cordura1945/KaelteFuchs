@@ -162,6 +162,8 @@ struct BauteileAnsicht: View {
 
 struct BauteilAnsicht: View {
     let id: String
+    /// Bauteile mit Spule oder Motor
+    private let mitSpule: Set = ["magnetventil", "vierwege", "verdichter"]
     @Environment(Modell.self) private var modell
     var body: some View {
         if let b = modell.wissen.bauteile.first(where: { $0.id == id }) {
@@ -171,6 +173,7 @@ struct BauteilAnsicht: View {
                 Text(b.fkt).lineSpacing(2)
                 Karte { Label("Typische Fehler", systemImage: "exclamationmark.triangle").font(.headline).foregroundStyle(Farbe.tinte); ForEach(b.fehler, id: \.self) { AufzaehlungsPunkt(text: $0) } }
                 Karte { Label("So prüfst du", systemImage: "checklist.checked").font(.headline).foregroundStyle(Farbe.tinte); ForEach(b.pruefen, id: \.self) { AufzaehlungsPunkt(text: $0) } }
+                if mitSpule.contains(b.id) { NavigationLink(value: Ziel.magnet) { Label("Magnetfeld prüfen", systemImage: "dot.radiowaves.left.and.right") }.buttonStyle(.neben) }
                 let wort = String(b.name.lowercased().split(separator: " ").first?.prefix(12) ?? "")
                 let p = modell.wissen.pfade.filter { p in p.k.values.contains { k in [k.u, k.w, k.p, k.t].compactMap { $0?.lowercased() }.contains { $0.contains(wort) } } }.prefix(3)
                 if !p.isEmpty {

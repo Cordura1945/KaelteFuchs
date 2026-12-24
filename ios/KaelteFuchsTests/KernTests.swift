@@ -56,6 +56,23 @@ final class KernTests: XCTestCase {
     }
 }
 
+final class TestoTests: XCTestCase {
+    /// Link, wie ihn testo Smart nach dem Export öffnet
+    func testRueckgabeVonTestoSmart() throws {
+        let m = Modell.gemeinsam
+        let json = #"{"channels":[{"type":{"name":"LP"},"unit":{"name":"bar"},"values":[{"timeStamp":"1","value":1.35}]},{"type":{"name":"toh"},"unit":{"name":"°C"},"values":[{"timeStamp":"1","value":1.5}]}],"properties":[{"name":"refrigerant","description":"R449A","values":[]}],"device":{"name":"testo 558s"},"timeStamp":"1798099200"}"#
+        let b = Data(json.utf8).base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: ",")
+        let u = try XCTUnwrap(URL(string: "testoapp+de.kaeltefuchs.app://data?userinfo=messen&json=\(b)"))
+        let t = try XCTUnwrap(Testo.lies(u, m))
+        XCTAssertEqual(t.n, "R449A")
+        XCTAssertEqual(t.werte?["p0u"], 1.35)
+        XCTAssertEqual(t.werte?["tS"], 1.5)
+        XCTAssertNil(t.fehler)
+        XCTAssertNil(Testo.lies(try XCTUnwrap(URL(string: "kaeltefuchs://anlage/1")), m))
+        XCTAssertNotNil(Testo.lies(try XCTUnwrap(URL(string: "testoapp+de.kaeltefuchs.app://data?userinfo=messen&json=kaputt")), m)?.fehler)
+    }
+}
+
 final class AblageTests: XCTestCase {
     func testSicherungHinUndZurueck() throws {
         var d = Daten()

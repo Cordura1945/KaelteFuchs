@@ -24,6 +24,16 @@
 			<key>CFBundleURLSchemes</key>
 			<array><string>kaeltefuchs</string></array>
 		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>de.kaeltefuchs.app.testo</string>
+			<key>CFBundleURLSchemes</key>
+			<array><string>testoapp+de.kaeltefuchs.app</string></array>
+		</dict>
 	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array><string>testosmartprobes</string></array>
+	<key>NSMotionUsageDescription</key>
+	<string>Der Magnetfeldtester liest den Magnetsensor deines iPhones.</string>
 </dict>
 </plist>

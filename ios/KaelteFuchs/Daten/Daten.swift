@@ -120,6 +120,8 @@ nonisolated struct Einstellungen: Codable, Equatable, Sendable {
     var betrieb = "", techniker = ""
     var ki = "auto"
     var dienstURL = "", dienstModell = ""
+    /// Versteht das Modell des eigenen Dienstes Bilder?
+    var dienstSieht = true
     var psi = false
     var favoriten: [String] = ["fgas", "wasser", "drucktest"]
     var zuletzt: [String] = ["R449A", "R290", "R32", "R410A"]
@@ -128,6 +130,8 @@ nonisolated struct Einstellungen: Codable, Equatable, Sendable {
     var messwerteMitgeben = true
     /// Darf ein Sprachmodell Antworten in eigenen Worten erklären?
     var erklaeren = false
+    /// Nach der ersten gelungenen Übernahme öffnet der Knopf testo Smart ohne Anleitung
+    var testoKlappt = false
 }
 
 nonisolated struct Daten: Codable, Sendable {

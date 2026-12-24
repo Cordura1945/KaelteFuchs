@@ -21,7 +21,7 @@ nonisolated final class Kern: @unchecked Sendable {
         ctx.exceptionHandler = { _, fehler in
             print("KF: Rechenkern meldet \(fehler?.toString() ?? "unbekannt")")
         }
-        for datei in ["kern", "diagnose", "wissen", "fuchs", "bericht", "bruecke"] {
+        for datei in ["kern", "diagnose", "wissen", "fuchs", "bericht", "messgeraet", "bruecke"] {
             ctx.evaluateScript(Kern.text(datei, "js"), withSourceURL: URL(string: "\(datei).js"))
         }
         ruf = ctx.objectForKeyedSubscript("Bruecke").objectForKeyedSubscript("ruf")

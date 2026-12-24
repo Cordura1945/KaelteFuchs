@@ -25,7 +25,7 @@ import Observation
     }
     private static func dienst(_ e: Einstellungen) -> (any Sprachmodell)? {
         guard let u = URL(string: e.dienstURL), u.scheme == "https" || u.scheme == "http" && ["localhost", "127.0.0.1"].contains(u.host() ?? "") || u.scheme == "http" && (u.host() ?? "").hasSuffix(".local"), !e.dienstModell.isEmpty else { return nil }
-        return DienstModell(basis: u, modell: e.dienstModell, schluessel: Schluesselbund.lies())
+        return DienstModell(basis: u, modell: e.dienstModell, schluessel: Schluesselbund.lies(), sieht: e.dienstSieht)
     }
     static func status(_ e: Einstellungen) -> String {
         let basis = "Antworten kommen aus Rechenkern und Nachschlagewerk."
@@ -33,9 +33,13 @@ import Observation
         return e.ki == "aus" ? basis : basis + " " + AppleModell.warum(AppleModell.zustand)
     }
 
-    func frage(_ text: String, _ m: Modell) {
+    /// Frage war gesprochen, dann liest der Fuchs die Antwort auch vor
+    @ObservationIgnored private var vorlesen = false
+
+    func frage(_ text: String, _ m: Modell, gesprochen: Bool = false) {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !laeuft, !t.isEmpty || m.anhang != nil else { return }
+        vorlesen = gesprochen
         let foto = m.anhangText, hat = m.anhang != nil, bild = m.anhang?.verkleinertFuerText().cgImage
         let fr = t.isEmpty ? "Was erkennst du auf dem Foto?" : t
         let n = Nachricht(rolle: "nutzer", text: fr, foto: hat)
@@ -44,7 +48,12 @@ import Observation
         m.anhang = nil
         m.anhangText = ""
         let a = m.antwort(fr, foto: foto, hatFoto: hat)
-        guard a.unsicher, !hat, let modell = Self.modell(m.d.einst), let w = m.wahlauftrag(fr) else { zeige(a, m); return }
+        guard a.unsicher, !hat, let modell = Self.modell(m.d.einst), let w = m.wahlauftrag(fr) else {
+            zeige(a, m)
+            // Ein Foto versteht nur ein Modell, das Bilder sieht. Dann antwortet es ohne weiteren Tipp.
+            if hat, m.d.einst.erklaeren, Self.modell(m.d.einst)?.sieht == true, let l = m.d.chat.last { erklaere(l.id, m) }
+            return
+        }
         laeuft = true
         lauf = Task {
             let wahl: [String] = await modell.waehle(w, frist: frist).flatMap { try? m.kern.frage("wahlErgebnis", $0, w.ids) } ?? []
@@ -61,6 +70,7 @@ import Observation
     private func zeige(_ a: Antwort, _ m: Modell, wahl: String? = nil) {
         m.d.chat.append(Nachricht(rolle: "fuchs", text: a.text, belege: a.quellen, modell: wahl.map { "Ausgewählt mit \($0)" } ?? "", art: a.art, fragen: a.fragen.isEmpty ? nil : a.fragen, gefahr: a.gefahr.isEmpty ? nil : a.gefahr, uebernehmen: a.uebernehmen))
         if m.d.chat.count > 60 { m.d.chat.removeFirst(m.d.chat.count - 60) }
+        if vorlesen, let n = m.d.chat.last { vorlesen = false; Vorleser.gemeinsam.lies(n, m) }
     }
 
     /// Freie Erklärung zur geprüften Antwort. Sätze mit unbelegten Angaben werden ausgeblendet.
@@ -73,7 +83,7 @@ import Observation
         lauf = Task {
             @MainActor func setze(_ f: (inout Nachricht) -> Void) { if let k = m.d.chat.firstIndex(where: { $0.id == id }) { f(&m.d.chat[k]) } }
             do {
-                let a = try m.auftrag(fr, klein: modell.klein, foto: foto?.text ?? "", hatFoto: m.d.chat[i - 1].foto, vor: vor)
+                let a = try m.auftrag(fr, klein: modell.klein, foto: foto?.text ?? "", hatFoto: m.d.chat[i - 1].foto, sieht: modell.sieht && foto?.bild != nil, vor: vor)
                 var roh = ""
                 for try await teil in modell.antworte(a, bild: modell.sieht ? foto?.bild : nil) { roh = teil; laufend = teil }
                 let b: Bereinigt = try m.kern.frage("bereinige", roh, a.grundlage)

@@ -2,6 +2,7 @@ import Foundation
 import CoreGraphics
 import Security
 import FoundationModels
+import UIKit
 
 nonisolated struct KiFehler: LocalizedError { let text: String; var errorDescription: String? { text } }
 
@@ -87,25 +88,46 @@ nonisolated struct DienstModell: Sprachmodell {
     let schluessel: String
     var name: String { "\(modell) über \(basis.host() ?? "eigenen Dienst")" }
     let klein = false
-    let sieht = false
+    let sieht: Bool
 
-    private struct Nachricht: Encodable { let role, content: String }
-    /// Die Obergrenze stoppt Modelle, die sich in Wiederholungen verlieren. Sie lässt auch Modellen Platz, die erst nachdenken.
-    private struct Anfrage: Encodable { let model: String; let messages: [Nachricht]; let stream = true; let temperature = 0.2; let max_tokens = 3000 }
+    /// Text oder Text mit Bild, so wie es die OpenAI-kompatible Schnittstelle erwartet
+    private nonisolated struct Bild: Encodable { let url: String }
+    private nonisolated struct Teil: Encodable { let type: String; var text: String?; var image_url: Bild? }
+    private nonisolated enum Inhalt: Encodable {
+        case text(String), teile([Teil])
+        func encode(to e: any Encoder) throws { var c = e.singleValueContainer(); switch self { case .text(let t): try c.encode(t); case .teile(let t): try c.encode(t) } }
+    }
+    private nonisolated struct Nachricht: Encodable { let role: String; let content: Inhalt }
+    /// Die Obergrenze stoppt Modelle, die sich in Wiederholungen verlieren. Manche starke Modelle lehnen beide Vorgaben ab, dann geht die Frage ohne sie noch einmal hinaus.
+    private nonisolated struct Anfrage: Encodable { let model: String; let messages: [Nachricht]; let stream = true; var temperature: Double?; var max_tokens: Int? }
+    /// Für die üblichen Modelle reichen rund 1500 Bildpunkte an der langen Seite
+    private static func bildLink(_ b: CGImage) -> String? {
+        let k = min(1, 1560 / CGFloat(max(b.width, b.height))), g = CGSize(width: CGFloat(b.width) * k, height: CGFloat(b.height) * k), f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let j = UIGraphicsImageRenderer(size: g, format: f).jpegData(withCompressionQuality: 0.8) { _ in UIImage(cgImage: b).draw(in: CGRect(origin: .zero, size: g)) }
+        return "data:image/jpeg;base64," + j.base64EncodedString()
+    }
     private struct Stueck: Decodable { struct Wahl: Decodable { struct Delta: Decodable { let content: String? }; let delta: Delta? }; let choices: [Wahl]? }
 
     func antworte(_ a: Auftrag, bild: CGImage?) -> AsyncThrowingStream<String, any Error> {
         AsyncThrowingStream { fort in
             let lauf = Task {
                 do {
+                    var teile = [Teil(type: "text", text: a.gespraech)]
+                    if sieht, let bild, let u = Self.bildLink(bild) { teile.append(Teil(type: "image_url", image_url: Bild(url: u))) }
+                    let fragen = [Nachricht(role: "system", content: .text(a.system)), Nachricht(role: "user", content: teile.count > 1 ? .teile(teile) : .text(a.gespraech))]
                     var r = URLRequest(url: basis.appending(path: "chat/completions"), timeoutInterval: 180)
                     r.httpMethod = "POST"
                     r.setValue("application/json", forHTTPHeaderField: "Content-Type")
                     if !schluessel.isEmpty { r.setValue("Bearer \(schluessel)", forHTTPHeaderField: "Authorization") }
-                    r.httpBody = try JSONEncoder().encode(Anfrage(model: modell, messages: [Nachricht(role: "system", content: a.system), Nachricht(role: "user", content: a.gespraech)]))
-                    let (bytes, antwort) = try await URLSession.shared.bytes(for: r)
+                    r.httpBody = try JSONEncoder().encode(Anfrage(model: modell, messages: fragen, temperature: 0.2, max_tokens: 3000))
+                    var (bytes, antwort) = try await URLSession.shared.bytes(for: r)
+                    if (antwort as? HTTPURLResponse)?.statusCode == 400 {
+                        r.httpBody = try JSONEncoder().encode(Anfrage(model: modell, messages: fragen))
+                        (bytes, antwort) = try await URLSession.shared.bytes(for: r)
+                    }
                     let code = (antwort as? HTTPURLResponse)?.statusCode ?? 0
-                    guard code == 200 else { throw KiFehler(text: [401: "Der Dienst hat den Schlüssel abgelehnt.", 403: "Der Dienst hat den Schlüssel abgelehnt.", 404: "Adresse oder Modellname stimmt nicht.", 429: "Das Kontingent des Dienstes ist gerade erschöpft."][code] ?? "Der KI-Dienst meldet Fehler \(code).") }
+                    guard code == 200 else { throw KiFehler(text: [400: teile.count > 1 ? "Der Dienst hat die Frage abgelehnt. Vielleicht versteht das Modell keine Bilder." : "Der Dienst hat die Frage abgelehnt.", 401: "Der Dienst hat den Schlüssel abgelehnt.", 403: "Der Dienst hat den Schlüssel abgelehnt.", 404: "Adresse oder Modellname stimmt nicht.", 429: "Das Kontingent des Dienstes ist gerade erschöpft."][code] ?? "Der KI-Dienst meldet Fehler \(code).") }
                     var text = ""
                     for try await z in bytes.lines where z.hasPrefix("data:") {
                         let d = z.dropFirst(5).trimmingCharacters(in: .whitespaces)

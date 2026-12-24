@@ -4,7 +4,7 @@ import Observation
 enum Reiter: String, Hashable, CaseIterable { case messen, stoerung, werkzeug, anlagen, fuchs }
 
 enum Ziel: Hashable {
-    case auswertung, stillstand, einheiten, mittelliste, bauteile, themen, formeln, vorschriften, kenn, daten, quizwahl, trainer, simulator, chat, einstellungen, lizenzen, datenschutz, typenschild
+    case auswertung, stillstand, magnet, testo, einheiten, mittelliste, bauteile, themen, formeln, vorschriften, kenn, daten, quizwahl, trainer, simulator, chat, einstellungen, lizenzen, datenschutz, typenschild
     case ph(String), rechner(String), mittel(String), bauteil(String), thema(String), recht(String), codes(String), eigenerCode(String), pfad(String), ergebnis(String, String)
     case quiz(Int), vorgaben(String), anlage(String), eintrag(String), notiz(String), liste(String), bericht(String), probe(String), listenwahl(String?)
 }
@@ -15,6 +15,8 @@ enum Ziel: Hashable {
     var pfade: [Reiter: [Ziel]] = [:]
     /// Frage, mit der der Fuchs geöffnet wird
     var frage: String?
+    /// Messung, die gerade von testo Smart kam
+    var testo: TestoMessung?
 
     func pfad(_ r: Reiter) -> Binding<[Ziel]> { Binding { self.pfade[r] ?? [] } set: { self.pfade[r] = $0 } }
     func geh(_ z: Ziel) { pfade[reiter, default: []].append(z) }
@@ -35,6 +37,8 @@ enum Ziel: Hashable {
         case "ph": .ph(mittel)
         case "einheiten": .einheiten
         case "stillstand": .stillstand
+        case "magnet": .magnet
+        case "testo": .testo
         case "kenn": .kenn
         case "auswertung": .auswertung
         case "simulator": .simulator
@@ -52,6 +56,8 @@ struct ZielAnsicht: View {
         switch ziel {
         case .auswertung: AuswertungAnsicht()
         case .stillstand: StillstandAnsicht()
+        case .magnet: MagnetAnsicht()
+        case .testo: Seite(titel: "Messwerte von testo") { TestoInhalt() }
         case .einheiten: EinheitenAnsicht()
         case .mittelliste: MittelListe()
         case .bauteile: BauteileAnsicht()

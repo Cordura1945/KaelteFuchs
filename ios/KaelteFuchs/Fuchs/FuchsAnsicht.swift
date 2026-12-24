@@ -37,6 +37,10 @@ struct ChatAnsicht: View {
     @Environment(Navigation.self) private var nav
     @Environment(Melder.self) private var melder
     @State private var gespraech = Gespraech.gemeinsam
+    @State private var vorleser = Vorleser.gemeinsam
+    @State private var mikrofon = Diktiergeraet()
+    /// Endet das Sprechen, geht die Frage von selbst ab
+    @State private var pause: Task<Void, Never>?
     @State private var text = ""
     @State private var fotoWahl = false
     @State private var sichern: Nachricht?
@@ -63,6 +67,8 @@ struct ChatAnsicht: View {
         .toolbarVisibility(.hidden, for: .tabBar)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Mehr", systemImage: "ellipsis") { Toggle("Messwerte mitgeben", isOn: Bindable(modell).d.einst.messwerteMitgeben); Button("Neues Gespräch", systemImage: "square.and.pencil") { gespraech.anhalten(); modell.d.chat = [] }; Button("KI-Einstellungen", systemImage: "gearshape") { nav.geh(.einstellungen) } } } }
         .sheet(isPresented: $fotoWahl) { NavigationStack { Seite(titel: "Foto zur Frage") { Text("Der Text auf dem Foto wird auf dem Gerät gelesen: Typenschild, Reglermeldung oder Schaltplan.").foregroundStyle(Farbe.leise); BildQuelle { u in fotoWahl = false; modell.anhang = u; Task { modell.anhangText = await Texterkennung.lies(u) } } }.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { fotoWahl = false } } } }.presentationDetents([.medium]) }
+        .onChange(of: mikrofon.text) { _, t in if mikrofon.laeuft { text = t; warteAufPause() } }
+        .onDisappear { pause?.cancel(); mikrofon.stopp(); vorleser.stopp() }
         .sheet(item: $sichern) { n in AnlagenWahl { a in modell.lege(Eintrag(anlage: a, art: "notiz", datum: modell.heute, text: n.text)); melder.zeige("An der Anlage gespeichert") } }
     }
 
@@ -86,7 +92,7 @@ struct ChatAnsicht: View {
                 ForEach(n.gefahr ?? [], id: \.self) { if let t = modell.wissen.gefahr[$0] { Gefahr(text: t) } }
                 if !n.belege.isEmpty { Umbruch(abstand: 8) { ForEach(n.belege) { b in Button { nav.geh(Navigation.ziel(b.ziel, mittel: modell.m.n)) } label: { HStack(spacing: 6) { Text("\(b.nr)").font(.ziffer(13)).foregroundStyle(Farbe.akzent); Text(b.titel).font(.subheadline.weight(.medium)).lineLimit(1) }.padding(.horizontal, 12).frame(minHeight: 40).background(Farbe.karte, in: .capsule).contentShape(.capsule) }.buttonStyle(.plain).foregroundStyle(Farbe.tinte) } } }
                 erklaerung(n)
-                HStack { Label("Geprüfte Daten", systemImage: "checkmark.seal").font(.caption).foregroundStyle(Farbe.leise); Spacer(); Button("An Anlage", systemImage: "tray.and.arrow.down") { sichern = n }.font(.caption.weight(.semibold)).frame(minHeight: 44) }
+                HStack(spacing: 18) { Label("Geprüfte Daten", systemImage: "checkmark.seal").font(.caption).foregroundStyle(Farbe.leise); Spacer(); Button(vorleser.spricht == n.id ? "Stopp" : "Vorlesen", systemImage: vorleser.spricht == n.id ? "stop.fill" : "speaker.wave.2") { if vorleser.spricht == n.id { vorleser.stopp() } else { vorleser.lies(n, modell) } }.font(.caption.weight(.semibold)).frame(minHeight: 44).accessibilityIdentifier("vorlesen"); Button("An Anlage", systemImage: "tray.and.arrow.down") { sichern = n }.font(.caption.weight(.semibold)).frame(minHeight: 44) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -104,7 +110,7 @@ struct ChatAnsicht: View {
                     Text("\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(Farbe.leise)
                 }
             }
-        } else if modell.d.einst.erklaeren, !["schutz", "ablassen", "herstellerwert", "nichts", "auswahl", "foto"].contains(n.art ?? ""), Gespraech.modell(modell.d.einst) != nil {
+        } else if modell.d.einst.erklaeren, let ki = Gespraech.modell(modell.d.einst), !["schutz", "ablassen", "herstellerwert"].contains(n.art ?? ""), !["nichts", "auswahl", "foto"].contains(n.art ?? "") || ki.sieht && n.art == "foto" {
             Button("Von der KI erklären lassen", systemImage: "sparkles") { gespraech.erklaere(n.id, modell) }.buttonStyle(.neben).disabled(gespraech.laeuft).accessibilityIdentifier("erklaeren")
         }
     }
@@ -115,15 +121,34 @@ struct ChatAnsicht: View {
         nav.zu(.messen, .auswertung)
     }
 
+    private func runder(_ zeichen: String, _ name: String, _ tun: @escaping () -> Void) -> some View {
+        Button(action: tun) { Image(systemName: zeichen).font(.headline).frame(width: 44, height: 44).background(Farbe.fuchs, in: .circle).foregroundStyle(Farbe.nacht) }.accessibilityLabel(name)
+    }
+    private func sende(gesprochen: Bool) { let t = text; text = ""; fokus = false; vorleser.stopp(); gespraech.frage(t, modell, gesprochen: gesprochen) }
+    private func gesprochen() {
+        pause?.cancel()
+        mikrofon.stopp()
+        if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { sende(gesprochen: true) }
+    }
+    private func warteAufPause() {
+        pause?.cancel()
+        pause = Task { try? await Task.sleep(for: .seconds(1.8)); if !Task.isCancelled, mikrofon.laeuft { gesprochen() } }
+    }
+
     private var eingabe: some View {
         VStack(alignment: .leading, spacing: 8) {
             if let u = modell.anhang { HStack { Image(uiImage: u).resizable().scaledToFill().frame(width: 52, height: 52).clipShape(.rect(cornerRadius: 10)); Text("Foto wird mitgegeben").font(.subheadline); Spacer(); Button("Entfernen", systemImage: "xmark.circle.fill") { modell.anhang = nil; modell.anhangText = "" }.labelStyle(.iconOnly).foregroundStyle(Farbe.leise) } }
             HStack(alignment: .bottom, spacing: 10) {
                 Button { fotoWahl = true } label: { Image(systemName: "camera.fill").font(.title3).frame(width: 44, height: 44) }.accessibilityLabel("Foto anhängen")
                 TextField("Frage stellen", text: $text, axis: .vertical).lineLimit(1...5).padding(.horizontal, 14).padding(.vertical, 11).background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 22)).focused($fokus).accessibilityIdentifier("frage")
-                Button { if gespraech.laeuft { gespraech.anhalten() } else { let t = text; text = ""; fokus = false; gespraech.frage(t, modell) } } label: { Image(systemName: gespraech.laeuft ? "stop.fill" : "arrow.up").font(.headline).frame(width: 44, height: 44).background(Farbe.fuchs, in: .circle).foregroundStyle(Farbe.nacht) }
-                    .accessibilityLabel(gespraech.laeuft ? "Anhalten" : "Senden").accessibilityIdentifier("senden").disabled(!gespraech.laeuft && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && modell.anhang == nil)
+                let leer = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && modell.anhang == nil
+                if gespraech.laeuft { runder("stop.fill", "Anhalten") { gespraech.anhalten() }.accessibilityIdentifier("senden") }
+                else if mikrofon.laeuft { runder("stop.fill", "Aufnahme beenden") { gesprochen() }.accessibilityIdentifier("mikrofon") }
+                else if leer { runder("mic.fill", "Frage ansagen") { fokus = false; vorleser.stopp(); mikrofon.text = ""; mikrofon.umschalten() }.accessibilityIdentifier("mikrofon") }
+                else { runder("arrow.up", "Senden") { sende(gesprochen: false) }.accessibilityIdentifier("senden") }
             }
+            if mikrofon.laeuft { Label("Ich höre zu. Nach einer kurzen Pause antworte ich.", systemImage: "waveform").font(.footnote).foregroundStyle(Farbe.leise) }
+            if let f = mikrofon.fehler { Text(f).font(.footnote).foregroundStyle(Farbe.warnung) }
             Text("Sicherheitsrelevantes immer mit der Originalunterlage abgleichen.").font(.caption2).foregroundStyle(Farbe.leise).frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 14).padding(.vertical, 10).background(.bar)

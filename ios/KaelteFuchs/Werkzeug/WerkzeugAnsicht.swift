@@ -30,6 +30,7 @@ struct WerkzeugAnsicht: View {
         if !fav.isEmpty { Section("Favoriten") { ForEach(fav) { zeile($0) } } }
         Section {
             NavigationLink(value: Ziel.ph(modell.m.n)) { Reihe(titel: "log-p-h-Diagramm", unter: "Zustände ablesen, Kreislauf ansehen", zeichen: "chart.xyaxis.line") }.accessibilityIdentifier("ph")
+            NavigationLink(value: Ziel.magnet) { Reihe(titel: "Magnetfeldtester", unter: "Spulen von Magnetventilen und Motoren prüfen", zeichen: "dot.radiowaves.left.and.right") }.accessibilityIdentifier("magnet")
             NavigationLink(value: Ziel.einheiten) { Reihe(titel: "Einheiten umrechnen", unter: "Druck, Leistung, Volumenstrom, Leckrate", zeichen: "arrow.left.arrow.right") }.accessibilityIdentifier("einheiten")
         }
         ForEach(gruppen, id: \.self) { g in Section(g) { ForEach(modell.rechner.filter { $0.gruppe == g && !modell.d.einst.favoriten.contains($0.id) }) { zeile($0) } } }
