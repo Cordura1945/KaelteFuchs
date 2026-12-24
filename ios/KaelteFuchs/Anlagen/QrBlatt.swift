@@ -26,7 +26,7 @@ struct QrBlatt: View {
                     }
                     .padding(24).frame(maxWidth: .infinity).background(.white, in: .rect(cornerRadius: 16))
                     ShareLink(item: bild, preview: SharePreview("QR-Code \(a.name)", image: bild)) { Text("Teilen oder drucken").frame(maxWidth: .infinity) }.buttonStyle(.haupt)
-                    Text("Als Aufkleber an die Anlage kleben. Die Kamera dieses iPhones öffnet damit direkt die Historie. Andere Geräte haben deine Daten nicht.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Als Aufkleber an die Anlage kleben. Die Kamera dieses iPhones öffnet damit direkt die Historie. Andere Geräte haben deine Daten nicht.").font(.subheadline).foregroundStyle(Farbe.leise)
                 }
             }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { zu() } } }

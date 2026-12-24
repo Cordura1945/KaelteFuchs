@@ -73,7 +73,7 @@ struct FotoAnsicht: View {
 
     var body: some View {
         Seite(titel: uebernimm == nil ? "Foto auswerten" : "Typenschild") {
-            if bild == nil { Text(uebernimm == nil ? "Fotografiere ein Typenschild, eine Reglermeldung oder einen Schaltplan. Der Text wird auf dem Gerät gelesen, das Foto verlässt dein Telefon nicht." : "Halte das Telefon gerade vor das Schild. Spiegelung vermeiden, nah genug herangehen.").foregroundStyle(.secondary) }
+            if bild == nil { Text(uebernimm == nil ? "Fotografiere ein Typenschild, eine Reglermeldung oder einen Schaltplan. Der Text wird auf dem Gerät gelesen, das Foto verlässt dein Telefon nicht." : "Halte das Telefon gerade vor das Schild. Spiegelung vermeiden, nah genug herangehen.").foregroundStyle(Farbe.leise) }
             if let b = bild { Image(uiImage: b).resizable().scaledToFit().frame(maxHeight: 260).clipShape(.rect(cornerRadius: 14)).frame(maxWidth: .infinity).accessibilityLabel("Aufgenommenes Foto") }
             BildQuelle { lies($0) }
             if liest { ProgressView("Text wird gelesen").frame(maxWidth: .infinity) } else if bild != nil { ergebnis }
@@ -98,7 +98,7 @@ struct FotoAnsicht: View {
         if z.count >= 2 || uebernimm != nil && !z.isEmpty {
             Ueberschrift("Typenschild")
             Karte { ErgebnisListe(zeilen: z) }
-            Text("Bitte mit dem Schild vergleichen. Unlesbares bleibt leer, geraten wird nichts.").font(.footnote).foregroundStyle(.secondary)
+            Text("Bitte mit dem Schild vergleichen. Unlesbares bleibt leer, geraten wird nichts.").font(.footnote).foregroundStyle(Farbe.leise)
             Button(uebernimm == nil ? "Als neue Anlage anlegen" : "Übernehmen") {
                 if let uebernimm { uebernimm(t) } else {
                     var a = Anlage()
@@ -109,8 +109,8 @@ struct FotoAnsicht: View {
             .buttonStyle(.haupt).accessibilityIdentifier("foto-uebernehmen")
         }
         if uebernimm == nil {
-            if !codes.isEmpty { Ueberschrift("Mögliche Fehlercodes"); Karte { ForEach(codes, id: \.self) { c in VStack(alignment: .leading, spacing: 3) { Text("\(c.code), \(c.hersteller) \(c.modell)").font(.headline); Text(c.text); Text("Quelle: \(c.quelle)").font(.footnote).foregroundStyle(.secondary) } } }; Text("Gilt nur, wenn es genau dieses Gerät ist.").font(.footnote).foregroundStyle(.secondary) }
-            if kz.count >= 3 { Ueberschrift("Bezeichnungen im Schaltplan"); Karte { ForEach(Array(kz.enumerated()), id: \.element.id) { i, k in if i > 0 { Divider() }; HStack(alignment: .firstTextBaseline, spacing: 14) { Text(k.k).font(.ziffer(17)).foregroundStyle(Farbe.akzent).frame(width: 48, alignment: .leading); VStack(alignment: .leading, spacing: 2) { Text(k.neu).font(.subheadline); Text("Alt: \(k.alt)").font(.footnote).foregroundStyle(.secondary) } } } } }
+            if !codes.isEmpty { Ueberschrift("Mögliche Fehlercodes"); Karte { ForEach(codes, id: \.self) { c in VStack(alignment: .leading, spacing: 3) { Text("\(c.code), \(c.hersteller) \(c.modell)").font(.headline); Text(c.text); Text("Quelle: \(c.quelle)").font(.footnote).foregroundStyle(Farbe.leise) } } }; Text("Gilt nur, wenn es genau dieses Gerät ist.").font(.footnote).foregroundStyle(Farbe.leise) }
+            if kz.count >= 3 { Ueberschrift("Bezeichnungen im Schaltplan"); Karte { ForEach(Array(kz.enumerated()), id: \.element.id) { i, k in if i > 0 { Divider() }; HStack(alignment: .firstTextBaseline, spacing: 14) { Text(k.k).font(.ziffer(17)).foregroundStyle(Farbe.akzent).frame(width: 48, alignment: .leading); VStack(alignment: .leading, spacing: 2) { Text(k.neu).font(.subheadline); Text("Alt: \(k.alt)").font(.footnote).foregroundStyle(Farbe.leise) } } } } }
             if !text.isEmpty {
                 Button("Den Fuchs dazu fragen") { modell.anhang = bild; modell.anhangText = text; nav.zu(.fuchs, .chat) }.buttonStyle(.neben)
                 DisclosureGroup("Gelesener Text") { Text(text).font(.footnote.monospaced()).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.font(.subheadline.weight(.semibold))

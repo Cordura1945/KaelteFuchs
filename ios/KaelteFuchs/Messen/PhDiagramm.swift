@@ -39,7 +39,7 @@ struct PhBild: View {
     private func zug(_ m: PhMass, _ q: [[Double]]) -> Path { var p = Path(); p.addLines(q.map(m.punkt)); return p }
 
     private func zeichne(_ c: inout GraphicsContext, _ s: CGSize, _ l: PhLinien) {
-        let m = PhMass(g: l.grenzen, groesse: s), f = m.feld, grau = Color.secondary
+        let m = PhMass(g: l.grenzen, groesse: s), f = m.feld, grau = Farbe.leise
         for p in [0.5, 1, 2, 5, 10, 20, 50, 100] where p > l.grenzen.p0 * 1.05 && p < l.grenzen.p1 {
             var r = Path(); r.move(to: CGPoint(x: f.minX, y: m.y(p))); r.addLine(to: CGPoint(x: f.maxX, y: m.y(p)))
             c.stroke(r, with: .color(grau.opacity(0.3)), lineWidth: 0.6)
@@ -108,7 +108,7 @@ struct PhAnsicht: View {
             .padding(6).background(Farbe.karte, in: .rect(cornerRadius: 18))
             ablesung.frame(minHeight: 62)
             HStack(spacing: 8) { ForEach(PhEbene.allCases, id: \.self) { schalter($0) }; Spacer(minLength: 0) }
-            Text(eigener == nil ? "Trage unter „Messen“ beide Drücke für \(n) ein, dann erscheint hier dein Kreislauf." : "Dein Kreislauf: 1 Sauggas, 2 Heißgas, 3 Flüssigkeit, 4 nach dem Ventil. Grün: verlustfreie Verdichtung.").font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+            Text(eigener == nil ? "Trage unter „Messen“ beide Drücke für \(n) ein, dann erscheint hier dein Kreislauf." : "Dein Kreislauf: 1 Sauggas, 2 Heißgas, 3 Flüssigkeit, 4 nach dem Ventil. Grün: verlustfreie Verdichtung.").font(.footnote).foregroundStyle(Farbe.leise).frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 14).padding(.bottom, 10)
         .background(Color(uiColor: .systemGroupedBackground))
@@ -132,10 +132,10 @@ struct PhAnsicht: View {
                     wert("Enthalpie", "\(zahl(q.h, 0)) kJ/kg")
                     if let x = z.x { wert("Dampfanteil", "\(zahl(x * 100, 0)) %") } else if let x = z.sh { wert("Überhitzung", "\(zahl(x, 0)) K") } else if let x = z.sc { wert("Unterkühlung", "\(zahl(x, 0)) K") } else { wert("Dichte", "\(zahl(z.rho, 0)) kg/m³") }
                 }
-            } else { Text("Hier liegen keine Stoffwerte vor.").foregroundStyle(.secondary) }
-        } else { Text("Finger auflegen und ziehen, um Werte abzulesen.").foregroundStyle(.secondary) }
+            } else { Text("Hier liegen keine Stoffwerte vor.").foregroundStyle(Farbe.leise) }
+        } else { Text("Finger auflegen und ziehen, um Werte abzulesen.").foregroundStyle(Farbe.leise) }
     }
     private func wert(_ a: String, _ b: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) { Text(a).font(.caption).foregroundStyle(.secondary); Text(b).font(.ziffer(15)).foregroundStyle(Farbe.tinte) }.lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
+        VStack(alignment: .leading, spacing: 2) { Text(a).font(.caption).foregroundStyle(Farbe.leise); Text(b).font(.ziffer(15)).foregroundStyle(Farbe.tinte) }.lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
     }
 }

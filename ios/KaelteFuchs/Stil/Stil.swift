@@ -22,6 +22,8 @@ enum Farbe {
     static let fuchs = Color(hex: 0xF5A54C)
     static let eis = Color(hex: 0x74B9D3)
     static let tinte = Color(hell: 0x12293E, dunkel: 0xEFF5F9, sonne: 0x000000)
+    /// Nebentext. Dunkler als das Grau von iOS, damit er auch im Maschinenraum und draußen lesbar bleibt.
+    static let leise = Color(hell: 0x55626E, dunkel: 0xA7B2BC, sonne: 0x26313B)
     static let akzent = Color(hell: 0x9A4F07, dunkel: 0xF5A54C, sonne: 0x6B3400)
     static let saug = Color(hell: 0x1160B8, dunkel: 0x1A67C4, sonne: 0x003A94)
     static let saugTief = Color(hell: 0x0C4688, dunkel: 0x0F4180, sonne: 0x00245E)
@@ -96,7 +98,7 @@ struct Reihe: View {
             if let zeichen { Image(systemName: zeichen).font(.title3).foregroundStyle(Farbe.akzent).frame(width: 30) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(titel).font(.body.weight(.semibold)).foregroundStyle(Farbe.tinte)
-                if !unter.isEmpty { Text(unter).font(.subheadline).foregroundStyle(.secondary) }
+                if !unter.isEmpty { Text(unter).font(.subheadline).foregroundStyle(Farbe.leise) }
             }
             .multilineTextAlignment(.leading)
         }
@@ -158,7 +160,7 @@ struct ErgebnisListe: View {
             }
         }
     }
-    private func beschriftung(_ z: Zeile) -> some View { Text(z.l).font(z.haupt == true ? .body.weight(.semibold) : .subheadline).foregroundStyle(z.haupt == true ? Farbe.tinte : .secondary) }
+    private func beschriftung(_ z: Zeile) -> some View { Text(z.l).font(z.haupt == true ? .body.weight(.semibold) : .subheadline).foregroundStyle(z.haupt == true ? Farbe.tinte : Farbe.leise) }
     private func wert(_ z: Zeile) -> some View {
         let farbe: Color = z.s == "warn" ? Farbe.warnung : z.s == "ok" ? Farbe.gut : Farbe.tinte
         let istText = z.e.isEmpty && z.t.count > 16

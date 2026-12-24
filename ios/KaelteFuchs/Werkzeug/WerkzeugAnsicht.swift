@@ -94,14 +94,14 @@ struct RechnerAnsicht: View {
                         feld(x, f)
                     }
                 }
-                if let h = e.hinweis, !h.isEmpty { Text(h).font(.subheadline).foregroundStyle(.secondary) }
+                if let h = e.hinweis, !h.isEmpty { Text(h).font(.subheadline).foregroundStyle(Farbe.leise) }
                 if ["fgas", "raum", "fuellung"].contains(id), let g = modell.mittel(textWert("n", r)).gefahr, let t = modell.wissen.gefahr[g] { Gefahr(text: t) }
                 if id == "drucktest" || id == "vakuum" { Button { probe = true } label: { Label("Haltezeit mit Erinnerung starten", systemImage: "timer") }.buttonStyle(.haupt).accessibilityIdentifier("probe-start") }
                 HStack(spacing: 10) {
                     Button { nav.geh(.notiz(notiere(r, e, sichtbar))) } label: { Label("Notieren", systemImage: "note.text.badge.plus") }.buttonStyle(.neben).disabled(e.fehler != nil)
                     Button { modell.d.rechner[id] = nil } label: { Label("Zurücksetzen", systemImage: "arrow.counterclockwise") }.buttonStyle(.neben)
                 }
-                Text("Formel: \(r.formel)" + (r.quelle.isEmpty ? "" : "\nQuelle: \(r.quelle)")).font(.footnote).foregroundStyle(.secondary)
+                Text("Formel: \(r.formel)" + (r.quelle.isEmpty ? "" : "\nQuelle: \(r.quelle)")).font(.footnote).foregroundStyle(Farbe.leise)
             }
             .toolbar { ToolbarItem(placement: .topBarTrailing) { favorit } }
             .ziffern($folge)
@@ -129,7 +129,7 @@ struct RechnerAnsicht: View {
                 HStack {
                     Text(x.l).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading)
                     Spacer()
-                    if let v = zahlWert(x) { Text("\(Text(zahlKnapp(v)).font(.ziffer(19)))\(Text(" " + x.e).font(.subheadline))").foregroundStyle(Farbe.akzent) } else { Text(x.leer ? "optional" : "eintragen").font(.subheadline).foregroundStyle(.secondary) }
+                    if let v = zahlWert(x) { Text("\(Text(zahlKnapp(v)).font(.ziffer(19)))\(Text(" " + x.e).font(.subheadline))").foregroundStyle(Farbe.akzent) } else { Text(x.leer ? "optional" : "eintragen").font(.subheadline).foregroundStyle(Farbe.leise) }
                 }
                 .frame(minHeight: 44).contentShape(.rect)
             }
@@ -172,7 +172,7 @@ struct EinheitenAnsicht: View {
         Seite(titel: "Einheiten umrechnen") {
             Auswahl(optionen: g.map { ($0.g, $0.g) }, gewaehlt: gruppe) { x in gruppe = x; einheit = g.first { $0.g == x }?.e.first ?? "" }
             Button { folge = ZifferFolge(felder: [ZifferFeld(id: "u", titel: gruppe, einheit: einheit, wert: wert) { wert = $0 ?? 0 }]) } label: {
-                HStack(alignment: .firstTextBaseline) { Text(zahlKnapp(wert)).font(.ziffer(40, .largeTitle)).lineLimit(1).minimumScaleFactor(0.4); Text(einheit).font(.title3).foregroundStyle(.secondary); Spacer(); Image(systemName: "pencil").foregroundStyle(Farbe.akzent) }.foregroundStyle(Farbe.tinte).frame(minHeight: 60).contentShape(.rect)
+                HStack(alignment: .firstTextBaseline) { Text(zahlKnapp(wert)).font(.ziffer(40, .largeTitle)).lineLimit(1).minimumScaleFactor(0.4); Text(einheit).font(.title3).foregroundStyle(Farbe.leise); Spacer(); Image(systemName: "pencil").foregroundStyle(Farbe.akzent) }.foregroundStyle(Farbe.tinte).frame(minHeight: 60).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityIdentifier("einheit-wert")
             Karte {
@@ -181,7 +181,7 @@ struct EinheitenAnsicht: View {
                     Button { wert = x.v; einheit = x.e } label: { HStack { Text(x.e).foregroundStyle(Farbe.tinte); Spacer(); Text(x.t).font(.ziffer(19)).foregroundStyle(Farbe.tinte) }.frame(minHeight: 42).contentShape(.rect) }.buttonStyle(.plain)
                 }
             }
-            Text(gruppe == "Druck" ? "Tippe auf ein Ergebnis, um von dort weiterzurechnen. Überdruck und Absolutdruck unterscheiden sich zusätzlich um den Luftdruck, etwa 1,013 bar." : "Tippe auf ein Ergebnis, um von dort weiterzurechnen.").font(.footnote).foregroundStyle(.secondary)
+            Text(gruppe == "Druck" ? "Tippe auf ein Ergebnis, um von dort weiterzurechnen. Überdruck und Absolutdruck unterscheiden sich zusätzlich um den Luftdruck, etwa 1,013 bar." : "Tippe auf ein Ergebnis, um von dort weiterzurechnen.").font(.footnote).foregroundStyle(Farbe.leise)
         }
         .ziffern($folge)
     }

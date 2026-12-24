@@ -10,7 +10,7 @@ struct AnlagenAnsicht: View {
                 Section {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Noch keine Anlage").font(.abschnitt).foregroundStyle(Farbe.tinte)
-                        Text("Leg eine an, dann sammelst du hier Messungen, Fotos, Checklisten und Fristen. Daraus wird mit einem Tipp der Arbeitsbericht.").foregroundStyle(.secondary)
+                        Text("Leg eine an, dann sammelst du hier Messungen, Fotos, Checklisten und Fristen. Daraus wird mit einem Tipp der Arbeitsbericht.").foregroundStyle(Farbe.leise)
                         Button("Anlage anlegen") { neu = true }.buttonStyle(.haupt).accessibilityIdentifier("anlage-neu")
                     }
                     .padding(.vertical, 8)
@@ -48,7 +48,7 @@ struct AnlagenZeile: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(a.name).font(.headline).foregroundStyle(Farbe.tinte)
             let w = [a.kunde, a.ort].filter { !$0.isEmpty }.joined(separator: ", ")
-            if !w.isEmpty { Text(w).font(.subheadline).foregroundStyle(.secondary) }
+            if !w.isEmpty { Text(w).font(.subheadline).foregroundStyle(Farbe.leise) }
             if let f, f.monate > 0 { FristText(f: f) }
         }
         .padding(.vertical, 4)
@@ -176,7 +176,7 @@ struct AnlageAnsicht: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(a.name).font(.titel).foregroundStyle(Farbe.tinte)
                     let w = [a.kunde, a.ort].filter { !$0.isEmpty }.joined(separator: ", ")
-                    if !w.isEmpty { Text(w).foregroundStyle(.secondary) }
+                    if !w.isEmpty { Text(w).foregroundStyle(Farbe.leise) }
                 }
                 if let f, f.monate > 0 { FristText(f: f) }
                 if let f, let v = f.verlust, !f.verlustOk { Gefahr(text: "Kältemittelverlust \(zahl(v)) % in 12 Monaten, zulässig \(zahl(f.grenze, 0)) %. Leck suchen und Betreiber informieren (§ 2 ChemKlimaschutzV).") }
@@ -192,10 +192,10 @@ struct AnlageAnsicht: View {
                 Karte { ErgebnisListe(zeilen: zeilen(a, f)); if a.kg == nil { Button("Füllmenge eintragen, dann rechnet die App die Prüffristen") { bearbeiten = true }.font(.subheadline.weight(.semibold)).foregroundStyle(Farbe.akzent).multilineTextAlignment(.leading).frame(minHeight: 44) } }
                 if !a.notiz.isEmpty { Karte { Text(a.notiz) } }
                 Ueberschrift("Verlauf")
-                if e.isEmpty { Text("Noch keine Einträge.").foregroundStyle(.secondary) } else {
+                if e.isEmpty { Text("Noch keine Einträge.").foregroundStyle(Farbe.leise) } else {
                     Karte { ForEach(Array(e.enumerated()), id: \.element.id) { i, x in
                         if i > 0 { Divider() }
-                        NavigationLink(value: Ziel.eintrag(x.id)) { HStack { Reihe(titel: titel(x), unter: "\(Modell.datum(x.datum))\(kurz(x).isEmpty ? "" : ": " + kurz(x))", zeichen: Eintrag.zeichen[x.art]); Spacer(); Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary) }.contentShape(.rect) }.buttonStyle(.plain)
+                        NavigationLink(value: Ziel.eintrag(x.id)) { HStack { Reihe(titel: titel(x), unter: "\(Modell.datum(x.datum))\(kurz(x).isEmpty ? "" : ": " + kurz(x))", zeichen: Eintrag.zeichen[x.art]); Spacer(); Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Farbe.leise) }.contentShape(.rect) }.buttonStyle(.plain)
                     } }
                 }
             }
@@ -281,7 +281,7 @@ struct EintragAnsicht: View {
     var body: some View {
         if let x = modell.d.eintraege.first(where: { $0.id == id }) {
             Seite(titel: Eintrag.namen[x.art] ?? "Eintrag") {
-                Text(Modell.datum(x.datum)).font(.subheadline).foregroundStyle(.secondary)
+                Text(Modell.datum(x.datum)).font(.subheadline).foregroundStyle(Farbe.leise)
                 if let m = x.messung {
                     let w: [[String]] = (try? modell.kern.frage("messwerte", m, modell.luftdruck)) ?? []
                     Text("\(m.n), \(modell.profil(m.profil).name)").font(.titel).foregroundStyle(Farbe.tinte)
@@ -293,7 +293,7 @@ struct EintragAnsicht: View {
                     Text(li.name).font(.titel).foregroundStyle(Farbe.tinte)
                     Karte { ForEach(Array(li.p.enumerated()), id: \.offset) { i, p in
                         let pu = x.punkte?.indices.contains(i) == true ? x.punkte![i] : Punkt()
-                        HStack(alignment: .firstTextBaseline) { AufzaehlungsPunkt(text: p.t, zeichen: pu.ok ? "checkmark" : "minus", farbe: pu.ok ? Farbe.gut : .secondary); if let v = pu.v { Text("\(zahlKnapp(v)) \(p.e ?? "")").font(.ziffer(15)) } }
+                        HStack(alignment: .firstTextBaseline) { AufzaehlungsPunkt(text: p.t, zeichen: pu.ok ? "checkmark" : "minus", farbe: pu.ok ? Farbe.gut : Farbe.leise); if let v = pu.v { Text("\(zahlKnapp(v)) \(p.e ?? "")").font(.ziffer(15)) } }
                     } }
                 }
                 if let k = x.kg { Text("\(zahlKnapp(k)) kg").font(.ziffer(34, .largeTitle)).foregroundStyle(Farbe.tinte) }
@@ -331,7 +331,7 @@ struct ListenStart: View {
     @Environment(Navigation.self) private var nav
     var body: some View {
         List {
-            Section { ForEach(modell.wissen.listen.filter { id == nil || $0.id == id }) { l in Button { nav.geh(.liste(modell.starteListe(l, anlage: nil))) } label: { HStack { Reihe(titel: l.name, unter: "\(l.p.count) Punkte"); Spacer(); Image(systemName: "chevron.right").foregroundStyle(.secondary) }.contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("liste-\(l.id)") } } footer: { Text("Am Ende ordnest du die Liste einer Anlage zu. Messwerte landen automatisch im Arbeitsbericht.") }
+            Section { ForEach(modell.wissen.listen.filter { id == nil || $0.id == id }) { l in Button { nav.geh(.liste(modell.starteListe(l, anlage: nil))) } label: { HStack { Reihe(titel: l.name, unter: "\(l.p.count) Punkte"); Spacer(); Image(systemName: "chevron.right").foregroundStyle(Farbe.leise) }.contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("liste-\(l.id)") } } footer: { Text("Am Ende ordnest du die Liste einer Anlage zu. Messwerte landen automatisch im Arbeitsbericht.") }
             if let id, let l = modell.wissen.listen.first(where: { $0.id == id }) { Section("Punkte") { ForEach(l.p, id: \.self) { Text($0.t) } } }
         }
         .navigationTitle("Checklisten")
@@ -353,7 +353,7 @@ struct ListeAnsicht: View {
             List {
                 Section {
                     if l.id == "brennbar", let t = modell.wissen.gefahr["brennbar"] { Gefahr(text: t).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
-                    VStack(alignment: .leading, spacing: 8) { Text("\(n) von \(l.p.count) erledigt").font(.headline); ProgressView(value: Double(n), total: Double(l.p.count)).tint(Farbe.gut); if let a = modell.anlage(o.anlage) { Text(a.name).font(.subheadline).foregroundStyle(.secondary) } }
+                    VStack(alignment: .leading, spacing: 8) { Text("\(n) von \(l.p.count) erledigt").font(.headline); ProgressView(value: Double(n), total: Double(l.p.count)).tint(Farbe.gut); if let a = modell.anlage(o.anlage) { Text(a.name).font(.subheadline).foregroundStyle(Farbe.leise) } }
                 }
                 Section { ForEach(Array(l.p.enumerated()), id: \.offset) { j, p in punkt(i, j, p) } }
                 Section("Bemerkung") { TextField("Was ist aufgefallen?", text: $modell.d.listen[i].bemerkung, axis: .vertical).lineLimit(2...8); DiktatKnopf(text: $modell.d.listen[i].bemerkung) }
@@ -371,7 +371,7 @@ struct ListeAnsicht: View {
         let w = modell.d.listen[i].punkte.indices.contains(j) ? modell.d.listen[i].punkte[j] : Punkt()
         return HStack(spacing: 12) {
             Button { modell.d.listen[i].punkte[j].ok.toggle() } label: {
-                HStack(spacing: 14) { Image(systemName: w.ok ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(w.ok ? Farbe.gut : .secondary); Text(p.t).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading); Spacer(minLength: 0) }.frame(minHeight: 48).contentShape(.rect)
+                HStack(spacing: 14) { Image(systemName: w.ok ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(w.ok ? Farbe.gut : Farbe.leise); Text(p.t).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading); Spacer(minLength: 0) }.frame(minHeight: 48).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityAddTraits(w.ok ? .isSelected : []).accessibilityIdentifier("punkt-\(j)")
             if let e = p.e {

@@ -89,7 +89,7 @@ struct DatenschutzAnsicht: View {
             Karte {
                 ForEach(["Rechnen, Diagnose, Nachschlagen, Lernen und Berichte laufen ohne Netz.", "Anlagen, Messungen, Fotos und Notizen liegen nur auf diesem iPhone. Es gibt kein Konto, keine Werbung und keine Nutzungsauswertung.", "Texte auf Fotos liest das iPhone selbst. Diktate werden auf dem Gerät erkannt, wenn dein iPhone das für Deutsch unterstützt. Sonst übernimmt Apple die Erkennung.", "Apple Intelligence antwortet auf dem Gerät.", "Nur wenn du einen eigenen KI-Dienst einträgst, gehen deine Fragen, Messwerte und gelesener Fototext an diesen Anbieter."], id: \.self) { AufzaehlungsPunkt(text: $0) }
             }
-            Text("Kundendaten in Berichten: Du bist dafür verantwortlich, wem du ein PDF schickst.").font(.subheadline).foregroundStyle(.secondary)
+            Text("Kundendaten in Berichten: Du bist dafür verantwortlich, wem du ein PDF schickst.").font(.subheadline).foregroundStyle(Farbe.leise)
         }
     }
 }
@@ -99,11 +99,11 @@ struct LizenzenAnsicht: View {
         Seite(titel: "Lizenzen") {
             Ueberschrift("CoolProp")
             Text("Stoffdaten berechnet mit CoolProp 8.2, Copyright © Ian H. Bell und CoolProp-Mitwirkende, MIT-Lizenz.").font(.subheadline)
-            Text("Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.").font(.caption).foregroundStyle(.secondary)
+            Text("Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.").font(.caption).foregroundStyle(Farbe.leise)
             Ueberschrift("Schrift B612")
             Text("Copyright 2012 The B612 Project Authors. SIL Open Font License 1.1.").font(.subheadline)
-            if let u = Bundle.main.url(forResource: "B612-OFL", withExtension: "txt"), let t = try? String(contentsOf: u, encoding: .utf8) { Text(t).font(.caption).foregroundStyle(.secondary) }
-            Text("Marken und Produktnamen gehören ihren Inhabern. KälteFuchs ist mit keinem der genannten Hersteller verbunden.").font(.footnote).foregroundStyle(.secondary)
+            if let u = Bundle.main.url(forResource: "B612-OFL", withExtension: "txt"), let t = try? String(contentsOf: u, encoding: .utf8) { Text(t).font(.caption).foregroundStyle(Farbe.leise) }
+            Text("Marken und Produktnamen gehören ihren Inhabern. KälteFuchs ist mit keinem der genannten Hersteller verbunden.").font(.footnote).foregroundStyle(Farbe.leise)
         }
     }
 }

@@ -91,7 +91,7 @@ struct DiktatMesswerte: View {
     var body: some View {
         NavigationStack {
             Seite(titel: "Messwerte ansagen") {
-                Text("Zum Beispiel: R449A, Saugdruck 1,9, Hochdruck 17,6, Sauggas minus 3 Grad, Flüssigkeit 36 Grad.").foregroundStyle(.secondary)
+                Text("Zum Beispiel: R449A, Saugdruck 1,9, Hochdruck 17,6, Sauggas minus 3 Grad, Flüssigkeit 36 Grad.").foregroundStyle(Farbe.leise)
                 TextField("Sprechen oder tippen", text: $geraet.text, axis: .vertical).lineLimit(3...8).padding(14).background(Farbe.karte, in: .rect(cornerRadius: 14)).accessibilityIdentifier("diktattext")
                 Button { geraet.umschalten() } label: { Label(geraet.laeuft ? "Aufnahme beenden" : "Aufnahme starten", systemImage: geraet.laeuft ? "stop.fill" : "mic.fill") }.buttonStyle(.neben)
                 if let f = geraet.fehler { Text(f).font(.subheadline).foregroundStyle(Farbe.warnung) }
@@ -100,7 +100,7 @@ struct DiktatMesswerte: View {
                     Ueberschrift("Erkannt")
                     ForEach(e, id: \.0) { AufzaehlungsPunkt(text: $0.1, zeichen: "checkmark", farbe: Farbe.gut) }
                     Button("Übernehmen") { uebernimm(e) }.buttonStyle(.haupt).accessibilityIdentifier("uebernehmen")
-                } else if !geraet.text.isEmpty { Text("Noch keine Messwerte erkannt.").foregroundStyle(.secondary) }
+                } else if !geraet.text.isEmpty { Text("Noch keine Messwerte erkannt.").foregroundStyle(Farbe.leise) }
             }
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { zu() } } }
         }

@@ -187,7 +187,7 @@ struct ManometerHaelfte: View {
                     if let temperatur { Text("\(zahl(temperatur)) °C").font(.ziffer(20, .title3)) } else { Label("messen", systemImage: "plus").font(.headline) }
                 }
                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading).padding(.horizontal, 10)
-                .background(.white.opacity(temperatur == nil ? 0.0 : 0.16), in: .rect(cornerRadius: 12))
+                .background(.white.opacity(temperatur == nil ? 0.0 : 0.09), in: .rect(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.65), lineWidth: 1.2)).contentShape(.rect)
             }
             .buttonStyle(.plain).padding(.bottom, eng ? 8 : 14)
@@ -293,7 +293,7 @@ struct ErklaerBlatt: View {
                     Karte {
                         let mess = thema == .ueberhitzung ? modell.m.tS : modell.m.tF
                         Text("\(zahl(w)) K").font(.ziffer(34, .largeTitle)).foregroundStyle(Farbe.tinte)
-                        Text(thema == .ueberhitzung ? "Sauggas \(zahl(mess)) °C minus Taupunkt \(zahl(t)) °C" : "Siedepunkt \(zahl(t)) °C minus Flüssigkeit \(zahl(mess)) °C").font(.subheadline).foregroundStyle(.secondary)
+                        Text(thema == .ueberhitzung ? "Sauggas \(zahl(mess)) °C minus Taupunkt \(zahl(t)) °C" : "Siedepunkt \(zahl(t)) °C minus Flüssigkeit \(zahl(mess)) °C").font(.subheadline).foregroundStyle(Farbe.leise)
                     }
                 }
                 if let th = modell.wissen.themen.first(where: { $0.id == thema.rawValue }) { Text(th.s[modell.stufe - 1]).font(.body).lineSpacing(3) }
@@ -325,7 +325,7 @@ struct MittelWahl: View {
                 }
                 if suche.isEmpty { Section("Zuletzt benutzt") { ForEach(modell.d.einst.zuletzt, id: \.self) { zeile(modell.mittel($0)) } } }
                 Section(suche.isEmpty ? "Alle" : "Treffer") { ForEach(treffer) { zeile($0) } }
-                if treffer.isEmpty { Text("Kein passendes Kältemittel in der Datenbank.").foregroundStyle(.secondary) }
+                if treffer.isEmpty { Text("Kein passendes Kältemittel in der Datenbank.").foregroundStyle(Farbe.leise) }
             }
             .searchable(text: $suche, placement: .navigationBarDrawer(displayMode: .always), prompt: "454, Propan, A2L")
             .navigationTitle("Kältemittel").navigationBarTitleDisplayMode(.inline)
@@ -341,7 +341,7 @@ struct MittelWahl: View {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(x.name.isEmpty ? x.n : "\(x.n) \(x.name)").font(.ziffer(18, .headline)).foregroundStyle(Farbe.tinte)
-                    Text("\(x.sk), GWP \(zahl(x.gwp, x.gwp > 0 && x.gwp < 10 ? 2 : 0))").font(.subheadline).foregroundStyle(.secondary)
+                    Text("\(x.sk), GWP \(zahl(x.gwp, x.gwp > 0 && x.gwp < 10 ? 2 : 0))").font(.subheadline).foregroundStyle(Farbe.leise)
                 }
                 Spacer()
                 if let z = x.warnZeichen { Image(systemName: z).foregroundStyle(Farbe.akzent) }

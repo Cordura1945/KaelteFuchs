@@ -46,18 +46,18 @@ struct ZifferBlatt: View {
                         .accessibilityLabel(psi ? "Einheit psi, auf bar wechseln" : "Einheit bar, auf psi wechseln")
                 }
                 Button { schliessen() } label: { Image(systemName: "xmark").font(.headline).frame(width: 44, height: 36) }
-                    .foregroundStyle(.secondary).accessibilityLabel("Schließen").accessibilityIdentifier("taste-zu")
+                    .foregroundStyle(Farbe.leise).accessibilityLabel("Schließen").accessibilityIdentifier("taste-zu")
             }
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(text.isEmpty ? "0" : text.replacingOccurrences(of: "-", with: "−"))
                     .font(.ziffer(40, .largeTitle)).foregroundStyle(text.isEmpty || frisch ? Farbe.tinte.opacity(0.45) : Farbe.tinte)
                     .lineLimit(1).minimumScaleFactor(0.5)
                     .accessibilityIdentifier("eingabe")
-                Text(psi ? "psi" : feld.einheit).font(.title3).foregroundStyle(.secondary)
+                Text(psi ? "psi" : feld.einheit).font(.title3).foregroundStyle(Farbe.leise)
                 Spacer()
             }
             Text(fehler.isEmpty ? feld.hinweis : fehler)
-                .font(.footnote).foregroundStyle(fehler.isEmpty ? AnyShapeStyle(.secondary) : AnyShapeStyle(Farbe.warnung))
+                .font(.footnote).foregroundStyle(fehler.isEmpty ? AnyShapeStyle(Farbe.leise) : AnyShapeStyle(Farbe.warnung))
                 .frame(maxWidth: .infinity, minHeight: 18, alignment: .leading)
             Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                 GridRow { taste("7"); taste("8"); taste("9"); zeichen("delete.left", "Löschen", "weg") { loesche() } }

@@ -28,10 +28,10 @@ struct BerichtAnsicht: View {
                     DiktatKnopf(text: Binding { modell.d.berichte[id] ?? "" } set: { modell.d.berichte[id] = $0 })
                 } header: { Text("Ausgeführte Arbeiten") }
                 Section {
-                    if e.isEmpty { Text("Noch keine Einträge an dieser Anlage. Der Bericht enthält dann nur deinen Text.").foregroundStyle(.secondary) }
+                    if e.isEmpty { Text("Noch keine Einträge an dieser Anlage. Der Bericht enthält dann nur deinen Text.").foregroundStyle(Farbe.leise) }
                     ForEach(e) { x in
                         Button { var g = gewaehlt; if g.contains(x.id) { g.remove(x.id) } else { g.insert(x.id) }; dabei = g } label: {
-                            HStack { Image(systemName: gewaehlt.contains(x.id) ? "checkmark.circle.fill" : "circle").font(.title3).foregroundStyle(gewaehlt.contains(x.id) ? Farbe.gut : .secondary); Text("\(Eintrag.namen[x.art] ?? "Eintrag") vom \(Modell.datum(x.datum))").foregroundStyle(Farbe.tinte) }.frame(minHeight: 44).contentShape(.rect)
+                            HStack { Image(systemName: gewaehlt.contains(x.id) ? "checkmark.circle.fill" : "circle").font(.title3).foregroundStyle(gewaehlt.contains(x.id) ? Farbe.gut : Farbe.leise); Text("\(Eintrag.namen[x.art] ?? "Eintrag") vom \(Modell.datum(x.datum))").foregroundStyle(Farbe.tinte) }.frame(minHeight: 44).contentShape(.rect)
                         }
                         .buttonStyle(.plain).accessibilityAddTraits(gewaehlt.contains(x.id) ? .isSelected : [])
                     }

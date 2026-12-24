@@ -47,7 +47,7 @@ struct AuswertungAnsicht: View {
     private var fehlende: some View {
         Karte {
             Text("Erst die Drücke").font(.abschnitt).foregroundStyle(Farbe.tinte)
-            Text("Monteurhilfe anschließen, die Anlage 10 bis 15 Minuten laufen lassen, dann beide Drücke eintragen. Danach sagt dir der Fuchs, welche Messung als nächste am meisten bringt.").foregroundStyle(.secondary)
+            Text("Monteurhilfe anschließen, die Anlage 10 bis 15 Minuten laufen lassen, dann beide Drücke eintragen. Danach sagt dir der Fuchs, welche Messung als nächste am meisten bringt.").foregroundStyle(Farbe.leise)
             druckKnopf
         }
     }
@@ -63,7 +63,7 @@ struct AuswertungAnsicht: View {
             }
         }
         Ueberschrift("Vermutung")
-        Text("Deine Werte im Vergleich mit typischen Fehlermustern. Ein Befund ist es erst, wenn ein Test ihn bestätigt.").font(.subheadline).foregroundStyle(.secondary)
+        Text("Deine Werte im Vergleich mit typischen Fehlermustern. Ein Befund ist es erst, wenn ein Test ihn bestätigt.").font(.subheadline).foregroundStyle(Farbe.leise)
         ForEach(Array((a.rang ?? []).prefix(3).enumerated()), id: \.element.id) { i, v in VerdachtKarte(v: v, offen: i == 0 && (a.anzahl ?? 0) >= 3) }
         Button(speicherText) { speichern() }.buttonStyle(.haupt).padding(.top, 6).accessibilityIdentifier("speichern")
         Button("Mit dem Fuchs besprechen") { nav.fragFuchs("Was sagen meine Messwerte, und was soll ich als Nächstes tun?") }.buttonStyle(.neben)
@@ -152,9 +152,9 @@ struct AuswertungAnsicht: View {
                 PhBild(n: modell.m.n, kreis: k, ebenen: [.temperatur]).frame(height: 300).padding(8).background(Farbe.karte, in: .rect(cornerRadius: 18))
             }
             .buttonStyle(.plain).accessibilityLabel("log-p-h-Diagramm öffnen")
-            Text("Tippe auf das Diagramm, um Werte abzulesen.").font(.footnote).foregroundStyle(.secondary)
+            Text("Tippe auf das Diagramm, um Werte abzulesen.").font(.footnote).foregroundStyle(Farbe.leise)
             Karte { ErgebnisListe(zeilen: k.zeilen ?? []) }
-            if let h = k.hinweise, !h.isEmpty { Text(h.joined(separator: ". ") + ".").font(.footnote).foregroundStyle(.secondary) }
+            if let h = k.hinweise, !h.isEmpty { Text(h.joined(separator: ". ") + ".").font(.footnote).foregroundStyle(Farbe.leise) }
             if let s = a.sparen {
                 Karte {
                     Text("Sparpotenzial").font(.abschnitt).foregroundStyle(Farbe.tinte)
@@ -181,12 +181,12 @@ struct VerdachtKarte: View {
         Karte {
             Button { withAnimation(.snappy) { offen.toggle() } } label: {
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack { Text(v.name).font(.headline).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading); Spacer(); Image(systemName: "chevron.down").font(.footnote.weight(.bold)).foregroundStyle(.secondary).rotationEffect(.degrees(offen ? 180 : 0)) }
+                    HStack { Text(v.name).font(.headline).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading); Spacer(); Image(systemName: "chevron.down").font(.footnote.weight(.bold)).foregroundStyle(Farbe.leise).rotationEffect(.degrees(offen ? 180 : 0)) }
                     GeometryReader { g in
                         ZStack(alignment: .leading) { Capsule().fill(Farbe.flaeche); Capsule().fill(Farbe.tinte).frame(width: max(8, g.size.width * v.p)) }
                     }
                     .frame(height: 8).accessibilityHidden(true)
-                    Text(v.wort).font(.subheadline).foregroundStyle(.secondary)
+                    Text(v.wort).font(.subheadline).foregroundStyle(Farbe.leise)
                 }
                 .contentShape(.rect)
             }
@@ -223,7 +223,7 @@ struct BereichsBalken: View {
                 .frame(maxHeight: .infinity)
             }
             .frame(height: 20)
-            Text("Richtwert \(zahlKnapp(lo)) bis \(zahlKnapp(hi)) K").font(.footnote).foregroundStyle(.secondary)
+            Text("Richtwert \(zahlKnapp(lo)) bis \(zahlKnapp(hi)) K").font(.footnote).foregroundStyle(Farbe.leise)
         }
     }
 }
@@ -259,7 +259,7 @@ struct VorgabenAnsicht: View {
         let p = modell.profil(profil)
         Seite(titel: "Richtwerte") {
             Text(p.name).font(.titel).foregroundStyle(Farbe.tinte)
-            Text("Vorgegeben sind Praxisrichtwerte, keine Norm. Trage hier die Werte aus Datenblatt oder Auslegung ein. Differenzen gelten bei Luft gegen den Eintritt, bei Wasser gegen den Austritt.").foregroundStyle(.secondary)
+            Text("Vorgegeben sind Praxisrichtwerte, keine Norm. Trage hier die Werte aus Datenblatt oder Auslegung ein. Differenzen gelten bei Luft gegen den Eintritt, bei Wasser gegen den Austritt.").foregroundStyle(Farbe.leise)
             Karte {
                 ForEach(Array(namen.enumerated()), id: \.element.0) { i, n in
                     if i > 0 { Divider() }
@@ -311,7 +311,7 @@ struct StillstandAnsicht: View {
                         ErgebnisListe(zeilen: [Zeile(l: "Sättigungsdruck", t: zahl(r.soll, 2), e: "bar", haupt: true), Zeile(l: "Abweichung", t: ((r.d ?? 0) > 0 ? "+" : "") + zahl(r.d, 2), e: "bar"),
                                                Zeile(l: "Bewertung", t: ["fremdgas": "Druck zu hoch: Fremdgas wahrscheinlich", "ok": "Druck passt: kein Hinweis auf Fremdgas", "leer": "Druck zu niedrig: keine Flüssigkeit mehr da oder anderes Kältemittel"][r.urteil ?? ""] ?? "", e: "", s: r.urteil == "ok" ? "ok" : "warn")])
                     }
-                    Text("Toleranz: 2 K Unsicherheit bei der Temperatur. Der Test gilt nur, solange noch Flüssigkeit im Verflüssiger oder Sammler steht.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Toleranz: 2 K Unsicherheit bei der Temperatur. Der Test gilt nur, solange noch Flüssigkeit im Verflüssiger oder Sammler steht.").font(.footnote).foregroundStyle(Farbe.leise)
                     if r.urteil != "leer" { Button("In die Auswertung übernehmen") { modell.setzeText("still", r.urteil == "fremdgas" ? "Druck zu hoch" : "Druck passt"); zurueck() }.buttonStyle(.haupt) }
                 }
             }

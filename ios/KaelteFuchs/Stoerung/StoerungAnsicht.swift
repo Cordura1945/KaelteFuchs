@@ -33,7 +33,7 @@ struct PfadAnsicht: View {
             let spur = zip(weg, weg.dropFirst()).compactMap { von, nach in p.k[von]?.o.first { $0.z == nach }?.t }
             Seite(titel: p.titel) {
                 if weg.count == 1 { ForEach(p.g, id: \.self) { if let t = modell.wissen.gefahr[$0] { Gefahr(text: t) } } }
-                if !spur.isEmpty { Text("Bisher: " + spur.joined(separator: ", ")).font(.subheadline).foregroundStyle(.secondary) }
+                if !spur.isEmpty { Text("Bisher: " + spur.joined(separator: ", ")).font(.subheadline).foregroundStyle(Farbe.leise) }
                 if let u = k.u { ergebnis(p, k, u, spur) } else { frage(k) }
                 if weg.count > 1 { Button { withAnimation { _ = weg.removeLast() } } label: { Label("Schritt zurück", systemImage: "arrow.uturn.backward") }.buttonStyle(.neben).padding(.top, 4) }
             }
@@ -49,10 +49,10 @@ struct PfadAnsicht: View {
 
     @ViewBuilder private func frage(_ k: Wissen.Knoten) -> some View {
         Text(k.f ?? "").font(.titel).foregroundStyle(Farbe.tinte)
-        if let h = k.h { Text(h).foregroundStyle(.secondary) }
+        if let h = k.h { Text(h).foregroundStyle(Farbe.leise) }
         ForEach(k.o, id: \.self) { a in
             Button { waehle(a.z) } label: {
-                HStack { Text(a.t).font(.headline).multilineTextAlignment(.leading); Spacer(); Image(systemName: a.z.hasPrefix("@") ? "arrow.triangle.branch" : "chevron.right").foregroundStyle(.secondary) }
+                HStack { Text(a.t).font(.headline).multilineTextAlignment(.leading); Spacer(); Image(systemName: a.z.hasPrefix("@") ? "arrow.triangle.branch" : "chevron.right").foregroundStyle(Farbe.leise) }
                     .foregroundStyle(Farbe.tinte).padding(.horizontal, 18).padding(.vertical, 12).frame(maxWidth: .infinity, minHeight: 64)
                     .background(Farbe.karte, in: .rect(cornerRadius: 16)).contentShape(.rect)
             }
@@ -84,7 +84,7 @@ struct CodesAnsicht: View {
     var body: some View {
         List {
             if suche.isEmpty {
-                Section { Text("Ein Code gilt nur für die genannte Baureihe. Hier stehen ausschließlich Codes aus Originalunterlagen und die, die du selbst einträgst.").font(.subheadline).foregroundStyle(.secondary) }
+                Section { Text("Ein Code gilt nur für die genannte Baureihe. Hier stehen ausschließlich Codes aus Originalunterlagen und die, die du selbst einträgst.").font(.subheadline).foregroundStyle(Farbe.leise) }
                 eigene(modell.d.codes)
                 Section("Aus Originalunterlagen") { ForEach(modell.wissen.codes) { h in
                     DisclosureGroup(isExpanded: Binding { offen.contains(h.id) } set: { if $0 { offen.insert(h.id) } else { offen.remove(h.id) } }) {
@@ -98,8 +98,8 @@ struct CodesAnsicht: View {
                 let t = modell.wissen.codes.flatMap { h in h.c.filter { c in worte.allSatisfy { w in c.c.lowercased().hasPrefix(w) || "\(h.hersteller) \(h.modell)".lowercased().contains(w) || (w.count > 3 && c.t.lowercased().contains(w)) } }.map { (h, $0) } }
                 eigene(modell.d.codes.filter { ($0.code + $0.hersteller + $0.modell).lowercased().replacingOccurrences(of: " ", with: "").contains(q) })
                 Section("Aus Originalunterlagen") {
-                    ForEach(Array(t.enumerated()), id: \.offset) { _, x in VStack(alignment: .leading, spacing: 4) { zeile(x.1.c, x.1.t); Text("\(x.0.hersteller) \(x.0.modell)").font(.footnote).foregroundStyle(.secondary) } }
-                    if t.isEmpty { Text("Kein Treffer in den hinterlegten Unterlagen. Rate nicht nach ähnlichen Geräten, der gleiche Code kann dort etwas anderes heißen.").font(.subheadline).foregroundStyle(.secondary) }
+                    ForEach(Array(t.enumerated()), id: \.offset) { _, x in VStack(alignment: .leading, spacing: 4) { zeile(x.1.c, x.1.t); Text("\(x.0.hersteller) \(x.0.modell)").font(.footnote).foregroundStyle(Farbe.leise) } }
+                    if t.isEmpty { Text("Kein Treffer in den hinterlegten Unterlagen. Rate nicht nach ähnlichen Geräten, der gleiche Code kann dort etwas anderes heißen.").font(.subheadline).foregroundStyle(Farbe.leise) }
                 }
             }
             Section("Nicht dabei?") {
@@ -133,9 +133,9 @@ struct EigenerCodeAnsicht: View {
         if let c = modell.d.codes.first(where: { $0.id == id }) {
             Seite(titel: "Dein Code") {
                 Text(c.code).font(.ziffer(40, .largeTitle)).foregroundStyle(Farbe.tinte)
-                Text("\(c.hersteller) \(c.modell)").font(.headline).foregroundStyle(.secondary)
+                Text("\(c.hersteller) \(c.modell)").font(.headline).foregroundStyle(Farbe.leise)
                 Karte { Text(c.text) }
-                if !c.quelle.isEmpty { Text("Quelle: \(c.quelle)").font(.subheadline).foregroundStyle(.secondary) }
+                if !c.quelle.isEmpty { Text("Quelle: \(c.quelle)").font(.subheadline).foregroundStyle(Farbe.leise) }
                 Button("Bearbeiten") { bearbeiten = true }.buttonStyle(.neben)
                 Button("Löschen", role: .destructive) { modell.d.codes.removeAll { $0.id == id }; zurueck() }.frame(maxWidth: .infinity, minHeight: 44)
             }

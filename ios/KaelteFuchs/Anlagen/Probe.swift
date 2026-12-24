@@ -49,7 +49,7 @@ struct ProbeStart: View {
                 .foregroundStyle(Farbe.tinte)
                 Section("Haltezeit") { Picker("Haltezeit", selection: $minuten) { ForEach(zeiten, id: \.0) { Text($0.1).tag($0.0) } }.pickerStyle(.inline).labelsHidden() }
                 if !modell.d.anlagen.isEmpty { Section { Picker("Anlage", selection: $anlage) { Text("Später zuordnen").tag(String?.none); ForEach(modell.d.anlagen) { Text($0.name).tag(Optional($0.id)) } } } }
-                Section { Text(vak ? "Zielvakuum und Haltezeit gibt der Gerätehersteller vor." : "Prüfdruck nach Typenschild und Herstellerangabe. Nie Sauerstoff oder Druckluft verwenden, Sicherheitsventile beachten.").font(.subheadline).foregroundStyle(.secondary) }
+                Section { Text(vak ? "Zielvakuum und Haltezeit gibt der Gerätehersteller vor." : "Prüfdruck nach Typenschild und Herstellerangabe. Nie Sauerstoff oder Druckluft verwenden, Sicherheitsventile beachten.").font(.subheadline).foregroundStyle(Farbe.leise) }
             }
             .navigationTitle(vak ? "Standprobe" : "Druckprobe").navigationBarTitleDisplayMode(.inline)
             .toolbar {

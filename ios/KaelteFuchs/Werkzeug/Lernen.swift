@@ -8,7 +8,7 @@ struct QuizWahl: View {
         List {
             Section { ForEach(stufen, id: \.0) { s, n, t in
                 let alle = modell.wissen.quiz.filter { $0.s == s }, sicher = alle.filter { (modell.d.lernen.fragen[$0.f] ?? 0) >= 2 }.count
-                NavigationLink(value: Ziel.quiz(s)) { VStack(alignment: .leading, spacing: 8) { Reihe(titel: n, unter: t); ProgressView(value: Double(sicher), total: Double(max(1, alle.count))).tint(Farbe.gut); Text("\(sicher) von \(alle.count) Fragen sitzen").font(.footnote).foregroundStyle(.secondary) }.padding(.vertical, 4) }.accessibilityIdentifier("quiz-\(s)")
+                NavigationLink(value: Ziel.quiz(s)) { VStack(alignment: .leading, spacing: 8) { Reihe(titel: n, unter: t); ProgressView(value: Double(sicher), total: Double(max(1, alle.count))).tint(Farbe.gut); Text("\(sicher) von \(alle.count) Fragen sitzen").font(.footnote).foregroundStyle(Farbe.leise) }.padding(.vertical, 4) }.accessibilityIdentifier("quiz-\(s)")
             } } footer: { Text("Eine Frage sitzt, wenn du sie zweimal nacheinander richtig beantwortest. Falsche kommen früher wieder.") }
         }
         .navigationTitle("Prüfungsfragen")
@@ -41,7 +41,7 @@ struct QuizAnsicht: View {
     }
     @ViewBuilder private func frage(_ x: (frage: Wissen.Frage, folge: [Int])) -> some View {
         ProgressView(value: Double(nr), total: Double(runde.count)).tint(Farbe.akzent)
-        Text(x.frage.th).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+        Text(x.frage.th).font(.subheadline.weight(.semibold)).foregroundStyle(Farbe.leise)
         Text(x.frage.f).font(.titel).foregroundStyle(Farbe.tinte)
         ForEach(x.folge, id: \.self) { i in
             Button { antworte(i, x.frage) } label: {
@@ -89,7 +89,7 @@ struct TrainerAnsicht: View {
             if let a = aufgabe { Seite(titel: a.name) { stelle(a) } } else {
                 let l: [AufgabenArt] = (try? modell.kern.frage("aufgaben")) ?? []
                 List {
-                    ForEach([1, 2, 3], id: \.self) { s in Section(["", "Azubi", "Geselle", "Meister"][s]) { ForEach(l.filter { $0.stufe == s }) { x in Button { art = x; neu() } label: { HStack { Reihe(titel: x.name); Spacer(); Image(systemName: "chevron.right").foregroundStyle(.secondary) }.contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("aufgabe-\(x.id)") } } }
+                    ForEach([1, 2, 3], id: \.self) { s in Section(["", "Azubi", "Geselle", "Meister"][s]) { ForEach(l.filter { $0.stufe == s }) { x in Button { art = x; neu() } label: { HStack { Reihe(titel: x.name); Spacer(); Image(systemName: "chevron.right").foregroundStyle(Farbe.leise) }.contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("aufgabe-\(x.id)") } } }
                     Section {} footer: { Text("Jede Aufgabe bekommt neue Zahlen. Gerechnet wird mit denselben Funktionen wie in den Werkzeugen.") }
                 }
                 .navigationTitle("Rechentrainer")
@@ -141,7 +141,7 @@ struct SimulatorAnsicht: View {
                 Button("Deutlicher Fehler") { neu(false) }.buttonStyle(.haupt).disabled(laedt).accessibilityIdentifier("fall-leicht")
                 Button("Schleichender Fehler") { neu(true) }.buttonStyle(.neben).disabled(laedt)
                 if laedt { ProgressView().frame(maxWidth: .infinity) }
-                Text("Vereinfachtes Modell für stationären Betrieb. Echte Anlagen streuen stärker.").font(.footnote).foregroundStyle(.secondary)
+                Text("Vereinfachtes Modell für stationären Betrieb. Echte Anlagen streuen stärker.").font(.footnote).foregroundStyle(Farbe.leise)
             }
         }
         .id("\(fall?.seed ?? 0) \(tipp != nil)")
@@ -167,7 +167,7 @@ struct SimulatorAnsicht: View {
     @ViewBuilder private func laeuft(_ f: Fall) -> some View {
         Text("\(f.anlage) mit \(f.n)").font(.titel).foregroundStyle(Farbe.tinte)
         Text("„\(f.klage)“").font(.body.italic())
-        Text(offen.isEmpty ? "Tippe auf einen Messpunkt." : offen.count == 1 ? "Eine Messung." : "\(offen.count) Messungen.").font(.subheadline).foregroundStyle(.secondary)
+        Text(offen.isEmpty ? "Tippe auf einen Messpunkt." : offen.count == 1 ? "Eine Messung." : "\(offen.count) Messungen.").font(.subheadline).foregroundStyle(Farbe.leise)
         bild(f, true)
         Umbruch { ForEach(["raum", "still"], id: \.self) { k in
             Button(offen.contains(k) ? "\(f.namen[k] ?? ""): \(f.werte[k] ?? "")" : f.namen[k] ?? "") { if !offen.contains(k) { offen.append(k) } }.font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 44).overlay(Capsule().strokeBorder(Farbe.tinte.opacity(0.4), lineWidth: 1.2)).buttonStyle(.plain).foregroundStyle(Farbe.tinte)

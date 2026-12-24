@@ -26,24 +26,24 @@ struct MittelAnsicht: View {
             Text(m.name.isEmpty ? n : "\(n), \(m.name)").font(.titel).foregroundStyle(Farbe.tinte)
             if let g = m.gefahr, let x = modell.wissen.gefahr[g] { Gefahr(text: x) }
             Karte { ErgebnisListe(zeilen: zeilen(m)) }
-            if m.gleit > 0.4 { Text("Gemisch mit Gleit: Überhitzung mit dem Taupunkt, Unterkühlung mit dem Siedepunkt rechnen. Nur flüssig füllen.").font(.subheadline).foregroundStyle(.secondary) }
+            if m.gleit > 0.4 { Text("Gemisch mit Gleit: Überhitzung mit dem Taupunkt, Unterkühlung mit dem Siedepunkt rechnen. Nur flüssig füllen.").font(.subheadline).foregroundStyle(Farbe.leise) }
             Button("Damit messen") { modell.waehleMittel(n); nav.zu(.messen) }.buttonStyle(.haupt)
             HStack(spacing: 10) {
                 Button("Diagramm") { nav.geh(.ph(n)) }.buttonStyle(.neben)
                 Button("Prüfpflicht") { modell.d.rechner["fgas", default: [:]]["n"] = .text(n); nav.geh(.rechner("fgas")) }.buttonStyle(.neben)
             }
             Ueberschrift("Drucktabelle")
-            Text("Überdruck in bar bei \(zahl(modell.luftdruck * 1000, 0)) mbar Luftdruck.").font(.footnote).foregroundStyle(.secondary)
+            Text("Überdruck in bar bei \(zahl(modell.luftdruck * 1000, 0)) mbar Luftdruck.").font(.footnote).foregroundStyle(Farbe.leise)
             Karte {
                 let gleit = m.gleit > 0.3
                 Grid(alignment: .trailing, horizontalSpacing: 18, verticalSpacing: 8) {
-                    GridRow { Text("°C"); Text(gleit ? "Siede" : "bar").gridColumnAlignment(.trailing); if gleit { Text("Tau") } }.font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    GridRow { Text("°C"); Text(gleit ? "Siede" : "bar").gridColumnAlignment(.trailing); if gleit { Text("Tau") } }.font(.subheadline.weight(.semibold)).foregroundStyle(Farbe.leise)
                     Divider()
-                    ForEach(t) { z in GridRow { Text(zahl(z.t, 0)).foregroundStyle(.secondary); Text(zahl(gleit ? z.siede : z.tau, 2)); if gleit { Text(zahl(z.tau, 2)) } }.font(.ziffer(17)) }
+                    ForEach(t) { z in GridRow { Text(zahl(z.t, 0)).foregroundStyle(Farbe.leise); Text(zahl(gleit ? z.siede : z.tau, 2)); if gleit { Text(zahl(z.tau, 2)) } }.font(.ziffer(17)) }
                 }
                 .frame(maxWidth: .infinity)
             }
-            Text(quelle(m)).font(.footnote).foregroundStyle(.secondary)
+            Text(quelle(m)).font(.footnote).foregroundStyle(Farbe.leise)
         }
     }
     private func zeilen(_ m: Mittel) -> [Zeile] {
@@ -167,7 +167,7 @@ struct BauteilAnsicht: View {
         if let b = modell.wissen.bauteile.first(where: { $0.id == id }) {
             Seite(titel: b.name) {
                 Text(b.name).font(.titel).foregroundStyle(Farbe.tinte)
-                Text(b.ort).font(.subheadline).foregroundStyle(.secondary)
+                Text(b.ort).font(.subheadline).foregroundStyle(Farbe.leise)
                 Text(b.fkt).lineSpacing(2)
                 Karte { Label("Typische Fehler", systemImage: "exclamationmark.triangle").font(.headline).foregroundStyle(Farbe.tinte); ForEach(b.fehler, id: \.self) { AufzaehlungsPunkt(text: $0) } }
                 Karte { Label("So prüfst du", systemImage: "checklist.checked").font(.headline).foregroundStyle(Farbe.tinte); ForEach(b.pruefen, id: \.self) { AufzaehlungsPunkt(text: $0) } }
@@ -175,7 +175,7 @@ struct BauteilAnsicht: View {
                 let p = modell.wissen.pfade.filter { p in p.k.values.contains { k in [k.u, k.w, k.p, k.t].compactMap { $0?.lowercased() }.contains { $0.contains(wort) } } }.prefix(3)
                 if !p.isEmpty {
                     Ueberschrift("Passende Störungssuche")
-                    Karte { ForEach(Array(p.enumerated()), id: \.element.id) { i, x in if i > 0 { Divider() }; NavigationLink(value: Ziel.pfad(x.id)) { HStack { Reihe(titel: x.titel, unter: x.kurz); Spacer(); Image(systemName: "chevron.right").foregroundStyle(.secondary) } }.buttonStyle(.plain) } }
+                    Karte { ForEach(Array(p.enumerated()), id: \.element.id) { i, x in if i > 0 { Divider() }; NavigationLink(value: Ziel.pfad(x.id)) { HStack { Reihe(titel: x.titel, unter: x.kurz); Spacer(); Image(systemName: "chevron.right").foregroundStyle(Farbe.leise) } }.buttonStyle(.plain) } }
                 }
             }
         }
@@ -213,7 +213,7 @@ struct ThemaAnsicht: View {
 struct FormelnAnsicht: View {
     @Environment(Modell.self) private var modell
     var body: some View {
-        List { ForEach(modell.wissen.formeln, id: \.self) { f in NavigationLink(value: Ziel.rechner(f.r)) { VStack(alignment: .leading, spacing: 4) { Text(f.n).font(.headline).foregroundStyle(Farbe.tinte); Text(f.f).font(.body); Text(f.h).font(.subheadline).foregroundStyle(.secondary) }.padding(.vertical, 4) } } }
+        List { ForEach(modell.wissen.formeln, id: \.self) { f in NavigationLink(value: Ziel.rechner(f.r)) { VStack(alignment: .leading, spacing: 4) { Text(f.n).font(.headline).foregroundStyle(Farbe.tinte); Text(f.f).font(.body); Text(f.h).font(.subheadline).foregroundStyle(Farbe.leise) }.padding(.vertical, 4) } } }
             .navigationTitle("Formelsammlung")
     }
 }
@@ -222,11 +222,11 @@ struct KennAnsicht: View {
     @Environment(Modell.self) private var modell
     var body: some View {
         List {
-            Section { Text("Prüfe im Schriftfeld des Plans, welche Norm gilt. Ein F2 kann nach alter Norm ein Druckschalter sein, nach neuer ist es eine Sicherung.").font(.subheadline).foregroundStyle(.secondary) }
+            Section { Text("Prüfe im Schriftfeld des Plans, welche Norm gilt. Ein F2 kann nach alter Norm ein Druckschalter sein, nach neuer ist es eine Sicherung.").font(.subheadline).foregroundStyle(Farbe.leise) }
             ForEach(modell.wissen.kenn, id: \.self) { k in
                 HStack(alignment: .firstTextBaseline, spacing: 16) {
                     Text(k.k).font(.ziffer(24, .title3)).foregroundStyle(Farbe.akzent).frame(width: 30, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 4) { Text(k.neu); Text("Alt: \(k.alt)").font(.subheadline).foregroundStyle(.secondary) }
+                    VStack(alignment: .leading, spacing: 4) { Text(k.neu); Text("Alt: \(k.alt)").font(.subheadline).foregroundStyle(Farbe.leise) }
                 }
                 .padding(.vertical, 2).accessibilityElement(children: .combine)
             }
@@ -254,7 +254,7 @@ struct RechtAnsicht: View {
         if let r = modell.wissen.recht.first(where: { $0.id == id }) {
             Seite(titel: "Vorschrift") {
                 Text(r.titel).font(.titel).foregroundStyle(Farbe.tinte)
-                Text("Stand: \(r.stand)").font(.subheadline).foregroundStyle(.secondary)
+                Text("Stand: \(r.stand)").font(.subheadline).foregroundStyle(Farbe.leise)
                 Karte { ForEach(r.p, id: \.self) { AufzaehlungsPunkt(text: $0) } }
                 if id == "fgas" || id == "verbote" { Button("F-Gase-Check öffnen") { nav.geh(.rechner("fgas")) }.buttonStyle(.haupt) }
                 if id == "chemklima" { Button("Verlust berechnen") { nav.geh(.rechner("verlust")) }.buttonStyle(.haupt) }
@@ -271,15 +271,15 @@ struct DatenAnsicht: View {
             Text("Drücke, Temperaturen, Enthalpien und Dichten stammen aus Referenz-Zustandsgleichungen der Bibliothek CoolProp (Version 8.2, MIT-Lizenz). Für Gemische mit R1234yf und R1234ze(E) nutzt sie die Modelle von Bell (NIST, 2022 bis 2025). Die App enthält daraus vorberechnete Tabellen und rechnet ohne Netz.")
             Text(modell.wissen.test)
             Ueberschrift("Abgleich mit BITZER A-540")
-            Text("Siede- und Taupunkt bei 1013 mbar in °C, jeweils App und Hersteller.").font(.footnote).foregroundStyle(.secondary)
+            Text("Siede- und Taupunkt bei 1013 mbar in °C, jeweils App und Hersteller.").font(.footnote).foregroundStyle(Farbe.leise)
             Karte {
                 Grid(alignment: .trailing, horizontalSpacing: 10, verticalSpacing: 7) {
-                    GridRow { Text("").gridColumnAlignment(.leading); Text("Siede"); Text("BITZER"); Text("Tau"); Text("BITZER") }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                    ForEach(l) { m in GridRow { Text(m.n); Text(zahl(m.siede)); Text(zahl(m.bitzer?[0])).foregroundStyle(.secondary); Text(zahl(m.tau)); Text(zahl(m.bitzer?[1])).foregroundStyle(.secondary) }.font(.footnote.weight(.medium)).monospacedDigit() }
+                    GridRow { Text("").gridColumnAlignment(.leading); Text("Siede"); Text("BITZER"); Text("Tau"); Text("BITZER") }.font(.caption.weight(.semibold)).foregroundStyle(Farbe.leise)
+                    ForEach(l) { m in GridRow { Text(m.n); Text(zahl(m.siede)); Text(zahl(m.bitzer?[0])).foregroundStyle(Farbe.leise); Text(zahl(m.tau)); Text(zahl(m.bitzer?[1])).foregroundStyle(Farbe.leise) }.font(.footnote.weight(.medium)).monospacedDigit() }
                 }
                 .frame(maxWidth: .infinity)
             }
-            Text("Bei R454A und R454C liegt der Taupunkt 0,6 bis 1,1 K über der Honeywell-Tabelle, weil ein neueres Gemischmodell verwendet wird. Die Überhitzung fällt dadurch um denselben Betrag kleiner aus.").font(.subheadline).foregroundStyle(.secondary)
+            Text("Bei R454A und R454C liegt der Taupunkt 0,6 bis 1,1 K über der Honeywell-Tabelle, weil ein neueres Gemischmodell verwendet wird. Die Überhitzung fällt dadurch um denselben Betrag kleiner aus.").font(.subheadline).foregroundStyle(Farbe.leise)
             VStack(alignment: .leading, spacing: 6) {
                 Link("CoolProp", destination: URL(string: "https://github.com/CoolProp/CoolProp")!)
                 Link("Bell 2023, Gemischmodelle", destination: URL(string: "https://doi.org/10.1063/5.0135368")!)
