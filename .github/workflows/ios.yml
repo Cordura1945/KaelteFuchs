@@ -1,0 +1,43 @@
+name: iOS-App
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'kern/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios
+  cancel-in-progress: true
+jobs:
+  bauen:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      ZIEL: "platform=iOS Simulator,name=iPhone 17"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Umgebung
+        run: |
+          mkdir -p "$RUNNER_TEMP/erg"
+          { sw_vers; xcodebuild -version; swift --version; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; which ollama fm xcbeautify; xcrun simctl list devices available | grep -E 'iOS|iPhone'; } 2>&1 | tee "$RUNNER_TEMP/erg/umgebung.txt"
+      - name: Bauen
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { grep -E "error:|warning: unre|ld: |BUILD FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -80; exit 1; }
+      - name: Testen
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/test.xcresult" > "$RUNNER_TEMP/test.log" 2>&1 || { grep -E "error:|failed|FAILED|Terminating|crash" "$RUNNER_TEMP/test.log" | sort -u | head -80; exit 1; }
+      - name: Ergebnis ablegen
+        if: always()
+        env:
+          T: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          grep -hE "error:|warning:|ld: |FAILED|SUCCEEDED" bau.log 2>/dev/null | sort -u | head -300 > erg/bau.txt || true
+          tail -c 20000 bau.log > erg/bau-ende.txt 2>/dev/null || true
+          grep -hE "error:|Test Case|Test Suite|FAILED|SUCCEEDED|KF:|Terminating|crash" test.log 2>/dev/null | tail -500 > erg/test.txt || true
+          [ -d test.xcresult ] && xcrun xcresulttool export attachments --path test.xcresult --output-path erg/bilder || true
+          echo "$GITHUB_SHA $(date -u +%FT%TZ) ${{ job.status }}" > erg/STAND
+          cd erg && git init -q -b ci-ergebnis . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" ci-ergebnis
