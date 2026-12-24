@@ -25,7 +25,7 @@
 ["Kondensationsdruck steigt immer weiter","pfad:hd|ursache:hd"],
 ["Bei 35 Grad draußen fällt die Klima aus","pfad:hd|ursache:hd"],
 ["HP-Störung am Split","pfad:hd"],
-["LP Alarm","pfad:nd"],
+["LP Alarm","pfad:nd|fest:code"],
 ["Saugdruck fällt ab bis ins Vakuum","pfad:nd|ursache:nd"],
 ["Verflüssiger voller Pollen","ursache:hd:e_dreck|bauteil:verfluessiger"],
 ["Ventilator am Verflüssiger steht","ursache:hd:e_luft"],

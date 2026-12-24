@@ -1,0 +1,51 @@
+# KälteFuchs
+
+**Dein digitaler Fachkollege für Kälte und Klima.** Native iPhone-App für Azubis, Gesellen, Kundendienst, Meister und Planer.
+
+> Entwicklungsstand 0.5, noch nicht im App Store. Die App unterstützt Fachkräfte. Sie ersetzt keine Sachkunde, keine Gefährdungsbeurteilung und keine Herstellerunterlage.
+
+## Was sie kann
+
+| Bereich | Inhalt |
+|---|---|
+| **Messen** | Monteurhilfe für 27 Kältemittel: Drücke antippen, ziehen oder ansagen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
+| **Störung** | Zehn geführte Störungssuchen, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
+| **Werkzeug** | 18 Rechner, log-p-h-Diagramm, Einheiten, Bauteile, 21 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
+| **Anlagen** | Historie, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
+| **Fuchs** | Frage tippen oder ansagen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. |
+
+Alles außer einem selbst eingerichteten KI-Dienst läuft ohne Netz und ohne Konto. Daten bleiben auf dem Gerät.
+
+## Woher die Antworten kommen
+
+1. **Rechenkern:** Zahlen stammen aus geprüften Funktionen und Stoffdatentabellen, nie aus einem Sprachmodell.
+2. **Nachschlagewerk:** Der Fuchs setzt seine Antwort aus geprüften Einträgen zusammen. Fehlt ein Beleg, sagt er das. Unbekannte Fehlercodes und Drehmomente rät er nicht.
+3. **Sprachmodell, nur als Helfer:** Es wählt bei unklarer Frage den passenden Eintrag aus und kann die Antwort auf Wunsch erklären. Sätze mit unbelegten Zahlen oder Codes blendet die App aus. Möglich sind Apples Modell auf dem Gerät oder ein eigener Dienst mit OpenAI-kompatibler Schnittstelle.
+
+Schutzeinrichtungen überbrücken und Kältemittel ablassen lehnt der Fuchs ab und zeigt den sicheren Weg.
+
+## Aufbau
+
+```
+kern/     Rechenkern, Diagnose, Wissen, Fuchs, Bericht (JavaScript ohne Oberfläche und ohne Netz)
+kern/tests/   Tests, Fragenkatalog, Prüfstand für Sprachmodelle
+ios/      SwiftUI-App, ruft den Kern über JavaScriptCore auf
+web/      Vorschau im Browser mit demselben Kern
+daten/    Erzeugung und Prüfung der Stoffdaten
+```
+
+Der Kern ist die gemeinsame Grundlage. Eine Android-App braucht nur eine eigene Oberfläche und dieselbe JSON-Schnittstelle (`kern/bruecke.js`).
+
+## Bauen und testen
+
+```sh
+node --test kern/tests/*.test.js          # Kern, ohne weitere Pakete
+open ios/KaelteFuchs.xcodeproj            # Xcode 27, iOS 26 oder neuer
+node kern/tests/ki.mjs http://localhost:11434/v1 granite4:3b   # Sprachmodell prüfen, zum Beispiel mit Ollama
+```
+
+GitHub Actions baut die App bei jeder Änderung und bedient sie im Simulator so, wie Azubi, Geselle und Meister es tun. Für das eigene iPhone in Xcode unter „Signing & Capabilities“ das eigene Team eintragen.
+
+## Quellen und Rechte
+
+Stoffdaten: berechnet mit CoolProp, abgeglichen mit Drucktabellen von Bitzer und Honeywell. Rechtsstand: Dezember 2026, Quellen stehen am jeweiligen Eintrag. Lizenzen und Rechte: [LIZENZEN.md](LIZENZEN.md).

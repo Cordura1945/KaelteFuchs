@@ -94,7 +94,8 @@ struct CodesAnsicht: View {
                 } }
             } else {
                 let q = suche.lowercased().replacingOccurrences(of: " ", with: "")
-                let t = modell.wissen.codes.flatMap { h in h.c.filter { $0.c.lowercased().hasPrefix(q) || h.hersteller.lowercased().contains(q) }.map { (h, $0) } }
+                let worte = suche.lowercased().split(separator: " ").map(String.init)
+                let t = modell.wissen.codes.flatMap { h in h.c.filter { c in worte.allSatisfy { w in c.c.lowercased().hasPrefix(w) || "\(h.hersteller) \(h.modell)".lowercased().contains(w) || (w.count > 3 && c.t.lowercased().contains(w)) } }.map { (h, $0) } }
                 eigene(modell.d.codes.filter { ($0.code + $0.hersteller + $0.modell).lowercased().replacingOccurrences(of: " ", with: "").contains(q) })
                 Section("Aus Originalunterlagen") {
                     ForEach(Array(t.enumerated()), id: \.offset) { _, x in VStack(alignment: .leading, spacing: 4) { zeile(x.1.c, x.1.t); Text("\(x.0.hersteller) \(x.0.modell)").font(.footnote).foregroundStyle(.secondary) } }
@@ -116,7 +117,7 @@ struct CodesAnsicht: View {
         return c?.url
     }
     private func zeile(_ c: String, _ t: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 14) { Text(c).font(.ziffer(18)).foregroundStyle(Farbe.akzent).frame(width: 52, alignment: .leading); Text(t) }.accessibilityElement(children: .combine)
+        HStack(alignment: .firstTextBaseline, spacing: 14) { Text(c).font(.ziffer(18)).foregroundStyle(Farbe.akzent).frame(minWidth: 64, alignment: .leading); Text(t) }.accessibilityElement(children: .combine)
     }
     @ViewBuilder private func eigene(_ l: [EigenerCode]) -> some View {
         if !l.isEmpty { Section("Deine Codes") { ForEach(l) { c in NavigationLink(value: Ziel.eigenerCode(c.id)) { Reihe(titel: "\(c.code), \(c.hersteller) \(c.modell)", unter: c.text) } } } }

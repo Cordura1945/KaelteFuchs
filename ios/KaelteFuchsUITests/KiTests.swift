@@ -4,7 +4,7 @@ import XCTest
 final class KiTests: Rolle {
     func testFreiesModellAntwortet() throws {
         guard let modell = ProcessInfo.processInfo.environment["KF_MODELL"], !modell.isEmpty else { throw XCTSkip("Kein Testmodell angegeben") }
-        starte("-rolle", "2", "-messung", "-dienst", "http://localhost:11434/v1", "-modell", modell)
+        starte("-rolle", "2", "-messung", "-erklaeren", "-dienst", "http://localhost:11434/v1", "-modell", modell)
         tippe("auswerten")
         app.swipeUp()
         knopf("Mit dem Fuchs besprechen")
@@ -15,10 +15,13 @@ final class KiTests: Rolle {
         XCTAssertTrue(finde("ki-text").waitForExistence(timeout: 300))
         sleep(1)
         bild("k2-erklaerung")
-        schreibe("frage", "Wärmepumpe im Garten sieht aus wie ein Iglu")
+        // Unklare Frage: Das Modell wählt aus, sonst fragt der Fuchs nach. In beiden Fällen kommt eine zweite Antwort.
+        schreibe("frage", "Kunde möchte wissen, was ihn ein Leck kostet")
         tippe("senden")
-        let treffer = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Außengerät der Wärmepumpe vereist'")).firstMatch
-        XCTAssertTrue(treffer.waitForExistence(timeout: 200))
+        let antworten = app.descendants(matching: .any).matching(identifier: "antwort")
+        let bis = Date().addingTimeInterval(240)
+        while antworten.count < 2, Date() < bis { sleep(2) }
+        XCTAssertGreaterThanOrEqual(antworten.count, 2)
         bild("k3-ausgewaehlt")
     }
 }

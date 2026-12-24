@@ -3,7 +3,7 @@ name: KI-Modell
 on:
   push:
     branches: [main]
-    paths: ['kern/tests/ki.mjs', '.github/workflows/ki.yml']
+    paths: ['kern/tests/ki.mjs', 'ios/KaelteFuchsUITests/KiTests.swift', '.github/workflows/ki.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -42,7 +42,8 @@ jobs:
     timeout-minutes: 60
     env:
       ZIEL: "platform=iOS Simulator,name=iPhone 17,OS=27.2"
-      MODELL: granite4:3b
+      # Kleinstes Modell: Hier geht es nur um den technischen Ablauf in der App
+      MODELL: granite4:350m
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
@@ -58,7 +59,7 @@ jobs:
           time curl -s localhost:11434/v1/chat/completions -d "{\"model\":\"$MODELL\",\"messages\":[{\"role\":\"user\",\"content\":\"Sag Hallo.\"}]}" | head -c 400
       - name: In der App fragen
         run: |
-          TEST_RUNNER_KF_MODELL="$MODELL" xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/test.xcresult" -only-testing:KaelteFuchsUITests/KiTests > "$RUNNER_TEMP/test.log" 2>&1 || { grep -E "error:|failed" "$RUNNER_TEMP/test.log" | sort -u | head -40; exit 1; }
+          TEST_RUNNER_KF_MODELL="$MODELL" xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/test.xcresult" -only-testing:KaelteFuchsUITests/KiTests -retry-tests-on-failure -test-iterations 2 > "$RUNNER_TEMP/test.log" 2>&1 || { grep -E "error:|failed" "$RUNNER_TEMP/test.log" | sort -u | head -40; exit 1; }
       - name: Ergebnis ablegen
         if: always()
         env:

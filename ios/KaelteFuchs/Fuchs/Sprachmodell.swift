@@ -52,7 +52,7 @@ nonisolated struct AppleModell: Sprachmodell {
     }
     static func warum(_ z: Zustand) -> String {
         switch z {
-        case .bereit: "Antwortet mit Apple Intelligence auf deinem Gerät. Kostenlos und ohne Netz."
+        case .bereit: "Apple Intelligence hilft auf deinem Gerät, kostenlos und ohne Netz."
         case .aus: "Apple Intelligence ist ausgeschaltet. Einschalten kannst du es in den iOS-Einstellungen unter Apple Intelligence und Siri."
         case .laedt: "Apple Intelligence lädt noch das Modell. Versuch es später noch einmal."
         case .sprache: "Apple Intelligence unterstützt auf diesem Gerät noch kein Deutsch."

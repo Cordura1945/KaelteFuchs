@@ -161,7 +161,8 @@ nonisolated struct Auftrag: Codable, Sendable {
 nonisolated struct Beleg: Codable, Hashable, Identifiable, Sendable { let nr: Int; let typ, titel: String; let ziel: Verweis; var id: Int { nr } }
 /// Antwort aus geprüften Sätzen und berechneten Zahlen, ohne Sprachmodell
 nonisolated struct Antwort: Codable, Sendable {
-    struct Folge: Codable, Hashable, Sendable { let t, pfad, knoten: String }
+    /// Antippbar: mit id zeigt der Fuchs den Eintrag als Antwort, sonst führt ziel in die App
+    struct Folge: Codable, Hashable, Sendable { let t, unter, id: String; let ziel: Verweis }
     var art = "nichts", text = "Dazu steht nichts im Nachschlagewerk."
     var quellen: [Beleg] = []
     var fragen: [Folge] = []

@@ -54,8 +54,8 @@ struct ChatAnsicht: View {
                 .padding(16).frame(maxWidth: 720).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
-            .onChange(of: modell.d.chat.count) { withAnimation { roller.scrollTo("ende", anchor: .bottom) } }
-            .onAppear { roller.scrollTo("ende", anchor: .bottom); if let f = nav.frage { nav.frage = nil; gespraech.frage(f, modell) } }
+            .onChange(of: modell.d.chat.count) { zurFrage(roller) }
+            .onAppear { zurFrage(roller); if let f = nav.frage { nav.frage = nil; gespraech.frage(f, modell) } }
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .safeAreaInset(edge: .bottom) { eingabe }
@@ -64,6 +64,12 @@ struct ChatAnsicht: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Mehr", systemImage: "ellipsis") { Toggle("Messwerte mitgeben", isOn: Bindable(modell).d.einst.messwerteMitgeben); Button("Neues Gespräch", systemImage: "square.and.pencil") { gespraech.anhalten(); modell.d.chat = [] }; Button("KI-Einstellungen", systemImage: "gearshape") { nav.geh(.einstellungen) } } } }
         .sheet(isPresented: $fotoWahl) { NavigationStack { Seite(titel: "Foto zur Frage") { Text("Der Text auf dem Foto wird auf dem Gerät gelesen: Typenschild, Reglermeldung oder Schaltplan.").foregroundStyle(.secondary); BildQuelle { u in fotoWahl = false; modell.anhang = u; Task { modell.anhangText = await Texterkennung.lies(u) } } }.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { fotoWahl = false } } } }.presentationDetents([.medium]) }
         .sheet(item: $sichern) { n in AnlagenWahl { a in modell.lege(Eintrag(anlage: a, art: "notiz", datum: modell.heute, text: n.text)); melder.zeige("An der Anlage gespeichert") } }
+    }
+
+    /// Die letzte Frage steht oben, darunter beginnt die Antwort
+    private func zurFrage(_ r: ScrollViewProxy) {
+        guard let id = modell.d.chat.last(where: { $0.rolle == "nutzer" })?.id else { return }
+        Task { try? await Task.sleep(for: .milliseconds(80)); withAnimation { r.scrollTo(id, anchor: .top) } }
     }
 
     @ViewBuilder private func blase(_ n: Nachricht) -> some View {
@@ -75,7 +81,7 @@ struct ChatAnsicht: View {
         default:
             VStack(alignment: .leading, spacing: 12) {
                 AntwortText(text: n.text).accessibilityIdentifier("antwort")
-                if let f = n.fragen { VStack(spacing: 8) { ForEach(f, id: \.self) { x in Button { nav.geh(.ergebnis(x.pfad, x.knoten)) } label: { HStack { Text(x.t).font(.headline).multilineTextAlignment(.leading); Spacer(); Image(systemName: "chevron.right").foregroundStyle(.secondary) }.foregroundStyle(Farbe.tinte).padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 52).background(Farbe.karte, in: .rect(cornerRadius: 14)).contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("folge-\(x.pfad)-\(x.knoten)") } } }
+                if let f = n.fragen { VStack(spacing: 8) { ForEach(f, id: \.self) { x in Button { if x.id.isEmpty { nav.geh(Navigation.ziel(x.ziel, mittel: modell.m.n)) } else { gespraech.nimm(x, modell) } } label: { HStack { VStack(alignment: .leading, spacing: 2) { Text(x.t).font(.headline); if !x.unter.isEmpty { Text(x.unter).font(.footnote).foregroundStyle(.secondary) } }.multilineTextAlignment(.leading); Spacer(); Image(systemName: "chevron.right").foregroundStyle(.secondary) }.foregroundStyle(Farbe.tinte).padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 52).background(Farbe.karte, in: .rect(cornerRadius: 14)).contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("folge-\(x.ziel.id)-\(x.ziel.knoten ?? "")") } } }
                 if let w = n.uebernehmen { Button("Werte in „Messen“ übernehmen", systemImage: "gauge.with.dots.needle.33percent") { uebernimm(w) }.buttonStyle(.neben).accessibilityIdentifier("uebernehmen") }
                 ForEach(n.gefahr ?? [], id: \.self) { if let t = modell.wissen.gefahr[$0] { Gefahr(text: t) } }
                 if !n.belege.isEmpty { Umbruch(abstand: 8) { ForEach(n.belege) { b in Button { nav.geh(Navigation.ziel(b.ziel, mittel: modell.m.n)) } label: { HStack(spacing: 6) { Text("\(b.nr)").font(.ziffer(13)).foregroundStyle(Farbe.akzent); Text(b.titel).font(.subheadline.weight(.medium)).lineLimit(1) }.padding(.horizontal, 12).frame(minHeight: 40).background(Farbe.karte, in: .capsule).contentShape(.capsule) }.buttonStyle(.plain).foregroundStyle(Farbe.tinte) } } }
@@ -98,7 +104,7 @@ struct ChatAnsicht: View {
                     Text("\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(.secondary)
                 }
             }
-        } else if !["schutz", "ablassen", "herstellerwert", "nichts"].contains(n.art ?? ""), Gespraech.modell(modell.d.einst) != nil {
+        } else if modell.d.einst.erklaeren, !["schutz", "ablassen", "herstellerwert", "nichts", "auswahl", "foto"].contains(n.art ?? ""), Gespraech.modell(modell.d.einst) != nil {
             Button("Von der KI erklären lassen", systemImage: "sparkles") { gespraech.erklaere(n.id, modell) }.buttonStyle(.neben).disabled(gespraech.laeuft).accessibilityIdentifier("erklaeren")
         }
     }

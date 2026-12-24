@@ -44,5 +44,10 @@ class Rolle: XCTestCase {
         let e = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
         if !e.waitForExistence(timeout: 6) { bild("FEHLT-\(text)"); XCTFail("Nicht zu sehen: \(text)", line: zeile) }
     }
-    func schreibe(_ id: String, _ text: String) { let e = finde(id); XCTAssertTrue(e.waitForExistence(timeout: 5)); e.tap(); e.typeText(text) }
+    func schreibe(_ id: String, _ text: String) {
+        let e = finde(id)
+        XCTAssertTrue(e.waitForExistence(timeout: 8))
+        for _ in 0..<4 { e.tap(); if app.keyboards.firstMatch.waitForExistence(timeout: 6) { break } }
+        e.typeText(text)
+    }
 }

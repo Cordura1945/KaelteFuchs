@@ -28,9 +28,9 @@ import Observation
         return DienstModell(basis: u, modell: e.dienstModell, schluessel: Schluesselbund.lies())
     }
     static func status(_ e: Einstellungen) -> String {
-        if let m = modell(e) { return m is AppleModell ? AppleModell.warum(.bereit) : "Antworten kommen aus dem Nachschlagewerk, erklären hilft \(m.name)." }
-        if e.ki == "aus" { return "Antworten kommen aus Rechenkern und Nachschlagewerk, ohne KI und ohne Netz." }
-        return "Antworten kommen aus Rechenkern und Nachschlagewerk. " + AppleModell.warum(AppleModell.zustand)
+        let basis = "Antworten kommen aus Rechenkern und Nachschlagewerk."
+        if let m = modell(e) { return basis + " Bei unklaren Fragen sucht \(m.name) den passenden Eintrag heraus." }
+        return e.ki == "aus" ? basis : basis + " " + AppleModell.warum(AppleModell.zustand)
     }
 
     func frage(_ text: String, _ m: Modell) {
@@ -51,6 +51,12 @@ import Observation
             if !Task.isCancelled { zeige(wahl.isEmpty ? a : m.antwort(fr, gewaehlt: wahl), m, wahl: wahl.isEmpty ? nil : modell.name) }
             laeuft = false
         }
+    }
+    /// Der Nutzer hat einen vorgeschlagenen Eintrag angetippt
+    func nimm(_ f: Antwort.Folge, _ m: Modell) {
+        guard !laeuft else { return }
+        m.d.chat.append(Nachricht(rolle: "nutzer", text: f.t))
+        zeige(m.antwort(f.t, gewaehlt: [f.id]), m)
     }
     private func zeige(_ a: Antwort, _ m: Modell, wahl: String? = nil) {
         m.d.chat.append(Nachricht(rolle: "fuchs", text: a.text, belege: a.quellen, modell: wahl.map { "Ausgewählt mit \($0)" } ?? "", art: a.art, fragen: a.fragen.isEmpty ? nil : a.fragen, gefahr: a.gefahr.isEmpty ? nil : a.gefahr, uebernehmen: a.uebernehmen))

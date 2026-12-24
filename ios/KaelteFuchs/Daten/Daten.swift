@@ -100,7 +100,6 @@ nonisolated struct Nachricht: Codable, Identifiable, Equatable, Sendable {
     var rolle: String
     var text: String
     var belege: [Beleg] = []
-    var ungeprueft: [String] = []
     var modell = ""
     var foto = false
     var art: String?
@@ -127,6 +126,8 @@ nonisolated struct Einstellungen: Codable, Equatable, Sendable {
     var vorgaben: [String: [String: [Double]]] = [:]
     var werkzeug = 0
     var messwerteMitgeben = true
+    /// Darf ein Sprachmodell Antworten in eigenen Worten erklären?
+    var erklaeren = false
 }
 
 nonisolated struct Daten: Codable, Sendable {

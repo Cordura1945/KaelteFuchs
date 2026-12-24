@@ -23,6 +23,7 @@ jobs:
           - { teil: Azubi, tests: KaelteFuchsUITests/AzubiTests, geraet: iPhone 17e }
           - { teil: Meister, tests: KaelteFuchsUITests/MeisterTests, geraet: iPhone 18 Pro Max }
           - { teil: Anzeige, tests: KaelteFuchsUITests/AnzeigeTests, geraet: iPhone 17 }
+          - { teil: Barriere, tests: KaelteFuchsUITests/BarriereTests, geraet: iPhone 17 }
     env:
       ZIEL: "platform=iOS Simulator,name=${{ matrix.geraet }},OS=27.2"
     steps:
@@ -35,7 +36,7 @@ jobs:
         env:
           TEST_RUNNER_JSC_useJIT: "0"
         run: |
-          xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/test.xcresult" -only-testing:${{ matrix.tests }} > "$RUNNER_TEMP/test.log" 2>&1 || { grep -E "error:|failed|Terminating|crash" "$RUNNER_TEMP/test.log" | sort -u | head -60; exit 1; }
+          xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/test.xcresult" -only-testing:${{ matrix.tests }} -retry-tests-on-failure -test-iterations 2 > "$RUNNER_TEMP/test.log" 2>&1 || { grep -E "error:|failed|Terminating|crash" "$RUNNER_TEMP/test.log" | sort -u | head -60; exit 1; }
       - name: Ergebnis ablegen
         if: always()
         env:

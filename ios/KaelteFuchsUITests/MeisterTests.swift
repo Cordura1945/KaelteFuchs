@@ -82,7 +82,7 @@ final class MeisterTests: Rolle {
         tippe("senden")
         siehe("Überhitzung 22,3 K")
         bild("m22c-werte")
-        schreibe("frage", "Was bedeutet Fehler U4 bei Daikin?")
+        schreibe("frage", "Mitsubishi zeigt E5")
         tippe("senden")
         siehe("keinen geprüften Eintrag")
         schreibe("frage", "Kann ich den Hochdruckschalter kurz brücken?")

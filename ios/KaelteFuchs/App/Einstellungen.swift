@@ -50,13 +50,14 @@ struct EinstellungenAnsicht: View {
     @ViewBuilder private var ki: some View {
         @Bindable var modell = modell
         Section {
-            Picker("Der Fuchs antwortet mit", selection: $modell.d.einst.ki) { Text("Apple, auf dem Gerät").tag("auto"); Text("Eigener KI-Dienst").tag("dienst"); Text("Nur Nachschlagewerk").tag("aus") }.pickerStyle(.inline).labelsHidden()
+            Picker("Der Fuchs antwortet mit", selection: $modell.d.einst.ki) { Text("Apple, auf dem Gerät").tag("auto"); Text("Eigener KI-Dienst").tag("dienst"); Text("Ohne KI").tag("aus") }.pickerStyle(.inline).labelsHidden()
             if modell.d.einst.ki == "dienst" {
                 TextField("Adresse, etwa https://…/v1", text: $modell.d.einst.dienstURL).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                 TextField("Modellname", text: $modell.d.einst.dienstModell).textInputAutocapitalization(.never).autocorrectionDisabled()
                 SecureField("Schlüssel, falls nötig", text: $schluessel).onChange(of: schluessel) { _, s in Schluesselbund.schreibe(s) }
             }
-        } header: { Text("KI") } footer: { Text(Gespraech.status(modell.d.einst) + (modell.d.einst.ki == "dienst" ? " Frage, Messwerte und gelesener Fototext gehen an diesen Dienst. Gib keine Kundendaten ein. Kosten und Datenschutz regelt der Anbieter." : "")) }
+            if modell.d.einst.ki != "aus" { Toggle("Freie Erklärungen zulassen", isOn: $modell.d.einst.erklaeren) }
+        } header: { Text("KI") } footer: { Text(Gespraech.status(modell.d.einst) + (modell.d.einst.ki == "dienst" ? " Frage, Messwerte und gelesener Fototext gehen an diesen Dienst. Gib keine Kundendaten ein. Kosten und Datenschutz regelt der Anbieter." : "") + (modell.d.einst.erklaeren && modell.d.einst.ki != "aus" ? " Mit freien Erklärungen darf die KI eine Antwort in eigenen Worten erläutern. Kleine Modelle haben dabei im Test auch Falsches geschrieben. Sätze mit unbelegten Zahlen blendet die App aus, den Rest musst du selbst prüfen." : "")) }
     }
 
     private var sicherung: URL? {
