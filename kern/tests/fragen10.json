@@ -1,0 +1,22 @@
+[
+["Säuretest positiv was nun","thema:brandverdichter"],
+["Verdichter durchgebrannt, wie reinige ich die Anlage?","thema:brandverdichter"],
+["Türrahmenheizung Tiefkühlraum defekt","bauteil:druckausgleich"],
+["Druckausgleichsventil vom Tiefkühlraum vereist","bauteil:druckausgleich"],
+["Kommunikationsfehler Innengerät Außengerät","thema:kommunikation"],
+["Kältemittel gewechselt wie kennzeichnen","liste:inbetrieb|recht:fgas"],
+["Rückschlagventil undicht","bauteil:rueckschlag"],
+["Wie prüfe ich einen Heizstab","bauteil:abtauung"],
+["Heizstab 800 W 230 V Widerstand","bauteil:abtauung"],
+["Ölstand im Verdichter zu niedrig","thema:oel|bauteil:oelabscheider"],
+["Scheibe der Kühltheke beschlägt","rechner:tau"],
+["Wie suche ich ein Leck?","thema:leck|liste:dicht"],
+["Öl tritt an der Verschraubung aus","thema:leck|liste:dicht"],
+["Isolationswert Verdichter messen","rechner:wicklung|bauteil:verdichter|ursache:schutz:e_iso"],
+["Magnetventil Spule wird heiß","bauteil:magnetventil"],
+["Expansionsventil pendelt","bauteil:tev|thema:expansion"],
+["CO2 Gaskühler Druck zu hoch","thema:co2trans"],
+["Wie viel darf ich beim Löten ohne Stickstoff","thema:loeten"],
+["Verdichter heiß aber kein Druckunterschied","pfad:heissgas|ursache:heissgas|ursache"],
+["Verbundanlage ein Verdichter läuft nicht mit","pfad:start"]
+]

@@ -16,8 +16,8 @@
 | Bereich | Inhalt |
 |---|---|
 | **Messen** | Monteurhilfe für 112 Kältemittel, auch alte und seltene: Drücke antippen, ziehen, ansagen oder aus testo Smart übernehmen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
-| **Störung** | Zwölf geführte Störungssuchen, auch für Regler und Abtauung, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
-| **Werkzeug** | 18 Rechner, Magnetfeldtester für Magnetventile und Motoren, log-p-h-Diagramm, Einheiten, Bauteile, 22 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
+| **Störung** | Zwölf geführte Störungssuchen, auch für Regler und Abtauung, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest, Notfall und Erste Hilfe |
+| **Werkzeug** | 18 Rechner, Magnetfeldtester für Magnetventile und Motoren, log-p-h-Diagramm, Einheiten, Bauteile, 25 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
 | **Anlagen** | Historie, QR-Code, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
 | **Fuchs** | Frage tippen, ansagen oder über Siri stellen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. Antworten lassen sich vorlesen. |
 
@@ -29,7 +29,7 @@ Messen, Diagnose, Nachschlagen, Lernen und Berichte laufen ohne Netz und ohne Ko
 2. **Nachschlagewerk:** Der Fuchs setzt seine Antwort aus geprüften Einträgen zusammen. Fehlt ein Beleg, sagt er das. Unbekannte Fehlercodes und Drehmomente rät er nicht.
 3. **Sprachmodell, nur als Helfer:** Es wählt bei unklarer Frage den passenden Eintrag aus und kann die Antwort auf Wunsch erklären. Sätze mit unbelegten Zahlen oder Codes blendet die App aus. Möglich sind Apples Modell auf dem Gerät oder ein eigener Dienst mit OpenAI-kompatibler Schnittstelle. Versteht das Modell Bilder, bekommt es das Foto mit. Starke Modelle können auf Wunsch bei jeder Frage mitantworten, getrennt von der geprüften Antwort.
 
-Schutzeinrichtungen überbrücken und Kältemittel ablassen lehnt der Fuchs ab und zeigt den sicheren Weg.
+Schutzeinrichtungen überbrücken und Kältemittel ablassen lehnt der Fuchs ab und zeigt den sicheren Weg. Fragen, die nach einem Unfall klingen, beantwortet er zuerst mit dem Notruf und den Sofortmaßnahmen.
 
 ## Aufbau
 

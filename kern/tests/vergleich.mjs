@@ -27,7 +27,7 @@ const probe = await frage('Antworte nur mit dem Wort ok.', 'Bereit?'); if (probe
   const g = e.filter(x => x.ok).length, s = `Fachwissen: ${g} von ${Q.length} Prüfungsfragen richtig`; sag(s); o.push('## Fachwissen ohne Hilfe der App', '', s + '.', '', ...e.filter(x => !x.ok).map(x => `- ${x.q.f} Antwort: ${x.gab}. Richtig: ${x.q.a[0]}.`), ''); }
 
 /* 2. Zuordnung: Das Modell hilft nur, wenn die Suche unsicher ist, so wie in der App */
-{ const F = ['', 2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => liesJson(`fragen${n}.json`)), S = F.map(([f, z]) => { const r = ruf('antwort', { frage: f, L }); return { f, z, g: richtig(z, r), u: r.unsicher }; }), U = S.filter(x => x.u);
+{ const F = ['', 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap(n => liesJson(`fragen${n}.json`)), S = F.map(([f, z]) => { const r = ruf('antwort', { frage: f, L }); return { f, z, g: richtig(z, r), u: r.unsicher }; }), U = S.filter(x => x.u);
   const e = await alle(U, async x => { const w = ruf('wahlauftrag', { frage: x.f }), a = await frage(w.system, w.prompt), ids = ruf('wahlErgebnis', a.text, w.ids); return { ...x, t: ids.length > 0 && trifft(x.z, ids[0]), id: ids[0] || a.text.slice(0, 40) || a.fehler }; });
   const s = `Zuordnung: ${e.filter(x => x.t).length} von ${U.length} unklaren Fragen, zusammen mit der Suche ${S.filter(x => !x.u && x.g).length + e.filter(x => x.t).length} von ${S.length}`; sag(s); o.push('## Unklare Fragen zuordnen', '', s + '.', '', ...e.filter(x => !x.t).map(x => `- ${x.f} → ${x.id}`), ''); }
 

@@ -157,7 +157,7 @@ final class ZeichenTests: XCTestCase {
     @MainActor func testWannDieKiMitredet() throws {
         let stark = DienstModell(basis: try XCTUnwrap(URL(string: "https://beispiel.de/v1")), modell: "stark", schluessel: "", sieht: true)
         let blind = DienstModell(basis: stark.basis, modell: "blind", schluessel: "", sieht: false), klein = AppleModell()
-        for art in ["schutz", "ablassen", "herstellerwert"] { XCTAssertFalse(Gespraech.darf(art, stark), art); XCTAssertFalse(Gespraech.darf(art, klein), art) }
+        for art in ["schutz", "ablassen", "herstellerwert", "notfall"] { XCTAssertFalse(Gespraech.darf(art, stark), art); XCTAssertFalse(Gespraech.darf(art, klein), art) }
         XCTAssertTrue(Gespraech.darf("wissen", klein))
         XCTAssertTrue(Gespraech.darf("nichts", stark))
         XCTAssertFalse(Gespraech.darf("nichts", klein))

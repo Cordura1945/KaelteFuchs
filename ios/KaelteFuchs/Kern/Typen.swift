@@ -140,6 +140,10 @@ nonisolated struct Wissen: Codable, Sendable {
     let codes: [Codes]
     let formeln: [Formel]
     let kenn: [Kenn]
+    /// Schritte in der Reihenfolge, in der sie zählen
+    struct Notfall: Codable, Identifiable, Hashable, Sendable { let id, titel, kurz: String; let p: [String] }
+    let notfall: [Notfall]
+    let notfalltext: String
     let test: String
 }
 

@@ -13,8 +13,43 @@ struct StoerungAnsicht: View {
                 ForEach(modell.wissen.pfade) { p in NavigationLink(value: Ziel.pfad(p.id)) { Reihe(titel: p.titel, unter: p.kurz, zeichen: zeichen[p.id]) }.accessibilityIdentifier("pfad-\(p.id)") }
             }
             Section { NavigationLink(value: Ziel.stillstand) { Reihe(titel: "Fremdgastest", unter: "Ist Luft oder Stickstoff im Kreislauf?", zeichen: "aqi.medium") } }
+            Section { NavigationLink(value: Ziel.notfall("")) { Reihe(titel: "Notfall und Erste Hilfe", unter: "Stromunfall, Kältemittelaustritt, Brand", zeichen: "cross.case.fill") }.accessibilityIdentifier("notfall") }
         }
         .navigationTitle("Was ist los?")
+    }
+}
+
+/// Notruf mit einem Tipp. Farbe und Größe sind Absicht: Im Ernstfall liest niemand mehr.
+struct Notruf: View {
+    var body: some View {
+        if let u = URL(string: "tel:112") {
+            Link(destination: u) { Label("112 anrufen", systemImage: "phone.fill").font(.title2.weight(.bold)).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 64).background(Farbe.druck, in: .rect(cornerRadius: 16)) }
+                .accessibilityIdentifier("notruf")
+        }
+    }
+}
+
+/// Erst Menschen, dann die Anlage
+struct NotfallAnsicht: View {
+    let id: String
+    @Environment(Modell.self) private var modell
+    var body: some View {
+        Seite(titel: "Notfall") {
+            Notruf()
+            if let n = modell.wissen.notfall.first(where: { $0.id == id }) {
+                Text(n.titel).font(.titel).foregroundStyle(Farbe.tinte)
+                Karte { ForEach(Array(n.p.enumerated()), id: \.offset) { i, t in AufzaehlungsPunkt(text: t, zeichen: "\(i + 1).circle.fill") } }
+            } else {
+                Text("Was ist passiert?").font(.titel).foregroundStyle(Farbe.tinte)
+                Karte {
+                    ForEach(Array(modell.wissen.notfall.enumerated()), id: \.element.id) { i, n in
+                        if i > 0 { Divider() }
+                        NavigationLink(value: Ziel.notfall(n.id)) { HStack { Reihe(titel: n.titel, unter: n.kurz); Spacer(); Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Farbe.leise) }.frame(minHeight: 52).contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("notfall-\(n.id)")
+                    }
+                }
+            }
+            Text(modell.wissen.notfalltext).font(.footnote).foregroundStyle(Farbe.leise)
+        }
     }
 }
 

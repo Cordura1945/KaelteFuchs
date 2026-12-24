@@ -116,4 +116,33 @@ final class GeselleTests: Rolle {
             bild("g5-magnet-\(art)")
         }
     }
+
+    /// Notruf steht oben, die Schritte sofort darunter. Der Fuchs erkennt den Ernstfall an der Frage.
+    func testNotfall() {
+        starte("-rolle", "2")
+        reiter("Störung")
+        tippe("notfall")
+        siehe("112 anrufen")
+        bild("g60-notfall")
+        tippe("notfall-strom")
+        siehe("Strom abschalten")
+        bild("g61-stromunfall")
+        reiter("Fuchs")
+        let s = app.searchFields.firstMatch
+        XCTAssertTrue(s.waitForExistence(timeout: 8)); s.tap(); s.typeText("Kältemittel ins Auge bekommen\n")
+        XCTAssertTrue(finde("notruf").waitForExistence(timeout: 20))
+        siehe("lauwarmem Wasser")
+        bild("g62-fuchs-notfall")
+    }
+    /// Der neue Bereich für Regler: Frage, Antwort, Ergebnis
+    func testRegler() {
+        starte("-rolle", "2")
+        reiter("Störung")
+        tippe("pfad-regler")
+        siehe("Was stimmt am Regler nicht?")
+        bild("g63-regler")
+        tippe("antwort-f"); tippe("antwort-f2"); tippe("antwort-e_typ")
+        siehe("Fühlertyp oder Abgleich")
+        bild("g64-regler-ergebnis")
+    }
 }

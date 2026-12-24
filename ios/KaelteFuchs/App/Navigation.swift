@@ -6,7 +6,7 @@ enum Reiter: String, Hashable, CaseIterable { case messen, stoerung, werkzeug, a
 enum Ziel: Hashable {
     case auswertung, stillstand, magnet, testo, einheiten, mittelliste, bauteile, themen, formeln, vorschriften, kenn, daten, quizwahl, trainer, simulator, chat, einstellungen, lizenzen, datenschutz, typenschild
     case ph(String), rechner(String), mittel(String), bauteil(String), thema(String), recht(String), codes(String), eigenerCode(String), pfad(String), ergebnis(String, String)
-    case quiz(Int), vorgaben(String), anlage(String), eintrag(String), notiz(String), liste(String), bericht(String), probe(String), listenwahl(String?)
+    case quiz(Int), vorgaben(String), anlage(String), eintrag(String), notiz(String), liste(String), bericht(String), probe(String), listenwahl(String?), notfall(String)
 }
 
 @Observable final class Navigation {
@@ -28,6 +28,7 @@ enum Ziel: Hashable {
         case "rechner": .rechner(v.id)
         case "mittel": .mittel(v.id)
         case "mittelliste": .mittelliste
+        case "notfall": .notfall(v.id)
         case "pfad": v.knoten.map { .ergebnis(v.id, $0) } ?? .pfad(v.id)
         case "bauteil": .bauteil(v.id)
         case "thema": .thema(v.id)
@@ -94,6 +95,7 @@ struct ZielAnsicht: View {
         case .listenwahl(let id): ListenStart(id: id)
         case .bericht(let id): BerichtAnsicht(id: id)
         case .probe(let id): ProbeAnsicht(id: id)
+        case .notfall(let id): NotfallAnsicht(id: id)
         }
     }
 }

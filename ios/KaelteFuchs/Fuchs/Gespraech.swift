@@ -65,7 +65,7 @@ import Observation
     /// Kleine Modelle erklären nur, was geprüft dasteht. Starke dürfen auch dann antworten, wenn kein Eintrag passt.
     static func darf(_ art: String, _ ki: any Sprachmodell) -> Bool {
         switch art {
-        case "schutz", "ablassen", "herstellerwert": false
+        case "schutz", "ablassen", "herstellerwert", "notfall": false
         case "foto": ki.sieht
         case "nichts", "auswahl": !ki.klein
         default: true
