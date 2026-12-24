@@ -126,6 +126,8 @@ nonisolated struct Wissen: Codable, Sendable {
         let c, t: String
         /// Einzelne Codes in Kleinschrift, „u1…u5“ ist hier aufgelöst
         let s: [String]
+        /// Frage an den Fuchs, wenn es zu dieser Bedeutung einen nächsten Schritt gibt
+        let f: String?
     }
     struct Codes: Codable, Identifiable, Hashable, Sendable { let id, hersteller, modell, quelle, url: String; let c: [Code] }
     struct Formel: Codable, Hashable, Sendable { let n, f, h, r: String }

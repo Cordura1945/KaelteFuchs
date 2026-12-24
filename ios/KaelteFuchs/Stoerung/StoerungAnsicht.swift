@@ -113,6 +113,7 @@ struct CodesAnsicht: View {
     @State private var offen: Set<String>
     @State private var suche = ""
     @State private var neu = false
+    @Environment(Navigation.self) private var nav
     @Environment(Modell.self) private var modell
     private let parameter = "Parameter: "
     init(offen: String) { _offen = State(initialValue: offen.isEmpty ? [] : [offen]) }
@@ -120,13 +121,13 @@ struct CodesAnsicht: View {
     var body: some View {
         List {
             if suche.isEmpty {
-                Section { Text("Ein Code gilt nur für die genannte Baureihe. Steht ein anderer Markenname auf dem Regler, such auf dem Typenschild nach der Baureihe. Codes, die hier fehlen, trägst du selbst ein.").font(.subheadline).foregroundStyle(Farbe.leise) }
+                Section { Text("Ein Code gilt nur für die genannte Baureihe. Steht ein anderer Markenname auf dem Regler, such auf dem Typenschild nach der Baureihe. Codes, die hier fehlen, trägst du selbst ein. Tipp auf einen Code, dann siehst du, was als Nächstes zu prüfen ist.").font(.subheadline).foregroundStyle(Farbe.leise) }
                 eigene(modell.d.codes)
                 Section("Aus Originalunterlagen") { ForEach(modell.wissen.codes) { h in
                     DisclosureGroup(isExpanded: Binding { offen.contains(h.id) } set: { if $0 { offen.insert(h.id) } else { offen.remove(h.id) } }) {
-                        ForEach(h.c.filter { !$0.t.hasPrefix(parameter) }, id: \.self) { zeile($0.c, $0.t) }
+                        ForEach(h.c.filter { !$0.t.hasPrefix(parameter) }, id: \.self) { zeile($0) }
                         let p = h.c.filter { $0.t.hasPrefix(parameter) }
-                        if !p.isEmpty { Text("Parameter").font(.headline).foregroundStyle(Farbe.tinte).accessibilityAddTraits(.isHeader); ForEach(p, id: \.self) { zeile($0.c, String($0.t.dropFirst(parameter.count))) } }
+                        if !p.isEmpty { Text("Parameter").font(.headline).foregroundStyle(Farbe.tinte).accessibilityAddTraits(.isHeader); ForEach(p, id: \.self) { zeile($0, kurz: true) } }
                         if let u = URL(string: h.url) { Link(destination: u) { Label("Quelle: \(h.quelle)", systemImage: "doc.text").font(.footnote) } }
                     } label: { Reihe(titel: h.hersteller, unter: h.modell) }
                 } }
@@ -136,7 +137,7 @@ struct CodesAnsicht: View {
                 let t = modell.wissen.codes.flatMap { h in h.c.filter { c in worte.allSatisfy { w in c.s.contains { $0.hasPrefix(w) } || "\(h.hersteller) \(h.modell)".lowercased().contains(w) || (w.count > 3 && c.t.lowercased().contains(w)) } }.map { (h, $0) } }
                 eigene(modell.d.codes.filter { ($0.code + $0.hersteller + $0.modell).lowercased().replacingOccurrences(of: " ", with: "").contains(q) })
                 Section("Aus Originalunterlagen") {
-                    ForEach(Array(t.enumerated()), id: \.offset) { _, x in VStack(alignment: .leading, spacing: 4) { zeile(x.1.c, x.1.t); Text("\(x.0.hersteller) \(x.0.modell)").font(.footnote).foregroundStyle(Farbe.leise) } }
+                    ForEach(Array(t.enumerated()), id: \.offset) { _, x in VStack(alignment: .leading, spacing: 4) { zeile(x.1); Text("\(x.0.hersteller) \(x.0.modell)").font(.footnote).foregroundStyle(Farbe.leise) } }
                     if t.isEmpty { Text("Kein Treffer in den hinterlegten Unterlagen. Rate nicht nach ähnlichen Geräten, der gleiche Code kann dort etwas anderes heißen.").font(.subheadline).foregroundStyle(Farbe.leise) }
                 }
             }
@@ -154,8 +155,15 @@ struct CodesAnsicht: View {
         c?.queryItems = [URLQueryItem(name: "q", value: "\(suche) Fehlercode Installationshandbuch Original pdf".trimmingCharacters(in: .whitespaces))]
         return c?.url
     }
-    private func zeile(_ c: String, _ t: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 14) { Text(c).font(.ziffer(18)).foregroundStyle(Farbe.akzent).frame(minWidth: 64, alignment: .leading); Text(t) }.accessibilityElement(children: .combine)
+    /// Ein Tipp auf den Code zeigt, was als Nächstes zu prüfen ist
+    @ViewBuilder private func zeile(_ c: Wissen.Code, kurz: Bool = false) -> some View {
+        let inhalt = HStack(alignment: .firstTextBaseline, spacing: 14) {
+            Text(c.c).font(.ziffer(18)).foregroundStyle(Farbe.akzent).frame(minWidth: 64, alignment: .leading)
+            Text(kurz ? c.t.replacingOccurrences(of: parameter, with: "") : c.t).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        if let f = c.f {
+            Button { nav.fragFuchs(f) } label: { HStack { inhalt; Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Farbe.leise).accessibilityHidden(true) }.frame(minHeight: 44).contentShape(.rect) }.buttonStyle(.plain).accessibilityHint("Zeigt den nächsten Schritt").accessibilityIdentifier("code-\(c.c)")
+        } else { inhalt.frame(minHeight: 44).accessibilityElement(children: .combine) }
     }
     @ViewBuilder private func eigene(_ l: [EigenerCode]) -> some View {
         if !l.isEmpty { Section("Deine Codes") { ForEach(l) { c in NavigationLink(value: Ziel.eigenerCode(c.id)) { Reihe(titel: "\(c.code), \(c.hersteller) \(c.modell)", unter: c.text) } } } }

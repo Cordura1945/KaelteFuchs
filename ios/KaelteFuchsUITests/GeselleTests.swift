@@ -66,6 +66,9 @@ final class GeselleTests: Rolle {
         XCTAssertTrue(s.waitForExistence(timeout: 5)); s.tap(); s.typeText("E27")
         siehe("Abtaufühler")
         bild("g23-codes")
+        tippe("code-E27")
+        siehe("Widerstand messen")
+        bild("g24-naechster-schritt")
     }
 
     func testDiktatUndFremdgas() {
@@ -144,6 +147,20 @@ final class GeselleTests: Rolle {
         tippe("antwort-f"); tippe("antwort-f2"); tippe("antwort-e_typ")
         siehe("Fühlertyp oder Abgleich")
         bild("g64-regler-ergebnis")
+    }
+    /// Ohne Gerät fragt der Fuchs nach, ein Tipp führt zur Bedeutung und zum nächsten Schritt
+    func testCodeOhneGeraet() {
+        starte("-rolle", "2")
+        reiter("Fuchs")
+        let s = app.searchFields.firstMatch
+        XCTAssertTrue(s.waitForExistence(timeout: 8)); s.tap(); s.typeText("Fehler E1")
+        tippe("fuchs-fragen")
+        siehe("Welches Gerät ist es?")
+        bild("g67-welches-geraet")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Carel MPXPRO E1")).firstMatch.tap()
+        siehe("Fühler S1 gestört.")
+        siehe("Widerstand messen")
+        bild("g68-code-mit-geraet")
     }
     /// Der Fuchs erklärt einen Parameter und führt zur Liste der Baureihe, dort stehen Parameter unter den Codes
     func testReglerparameter() {
