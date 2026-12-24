@@ -1,0 +1,43 @@
+2026-12-24 17:12:42.050930+0000 KaelteFuchs[4268:18862] -canOpenURL: failed for URL: "testosmartprobes://start?bundleid=de.kaeltefuchs.app&userinfo=messen" - error: "Der Vorgang konnte nicht abgeschlossen werden. (OSStatus-Fehler -10814.)"
+Test Case '-[KaelteFuchsTests.AblageTests testAlteSicherung]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.AblageTests testAlteSicherung]' passed (0.019 seconds).
+Test Case '-[KaelteFuchsTests.AblageTests testGedankenWerdenEntfernt]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.AblageTests testGedankenWerdenEntfernt]' passed (0.001 seconds).
+Test Case '-[KaelteFuchsTests.AblageTests testSicherungHinUndZurueck]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.AblageTests testSicherungHinUndZurueck]' passed (0.007 seconds).
+Test Case '-[KaelteFuchsTests.AblageTests testZahlen]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.AblageTests testZahlen]' passed (0.001 seconds).
+Test Case '-[KaelteFuchsTests.KernTests testGeschwindigkeit]' started (Iteration 1 of 2).
+KF: Zeiten je Aufruf: Instrument 6.525625e-05 seconds, Auswertung 0.0090360375 seconds, Diagramm 0.080252833 seconds, Übungsfall 0.036802708 seconds
+Test Case '-[KaelteFuchsTests.KernTests testGeschwindigkeit]' passed (0.278 seconds).
+Test Case '-[KaelteFuchsTests.KernTests testPruefpunkte]' started (Iteration 1 of 2).
+KF: 324 Prüfpunkte, größte Abweichung 0.001539129752018198 K und 0.004307950191617671 %
+Test Case '-[KaelteFuchsTests.KernTests testPruefpunkte]' passed (0.027 seconds).
+Test Case '-[KaelteFuchsTests.KernTests testRechnerGebenErgebnisse]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.KernTests testRechnerGebenErgebnisse]' passed (0.015 seconds).
+Test Case '-[KaelteFuchsTests.KernTests testSaettigungGegenReferenz]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.KernTests testSaettigungGegenReferenz]' passed (0.001 seconds).
+Test Case '-[KaelteFuchsTests.TestoTests testExportAlsDatei]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.TestoTests testExportAlsDatei]' passed (0.018 seconds).
+Test Case '-[KaelteFuchsTests.TestoTests testRueckgabeVonTestoSmart]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.TestoTests testRueckgabeVonTestoSmart]' passed (0.001 seconds).
+Test Case '-[KaelteFuchsTests.TextTests testTypenschildLesen]' started (Iteration 1 of 2).
+KF: Gelesen: DAIKIN | MODEL RXM35R5V1B | R32 Refrigerant charge 0.76 kg | PS HIGH 4.17 MPa | WEIGHT 32 kg
+Test Case '-[KaelteFuchsTests.TextTests testTypenschildLesen]' passed (2.663 seconds).
+Test Case '-[KaelteFuchsTests.ZeichenTests testAntwortstueckeLesen]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.ZeichenTests testAntwortstueckeLesen]' passed (0.012 seconds).
+Test Case '-[KaelteFuchsTests.ZeichenTests testQrCode]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.ZeichenTests testQrCode]' passed (0.387 seconds).
+Test Case '-[KaelteFuchsTests.ZeichenTests testSchriftGeladen]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.ZeichenTests testSchriftGeladen]' passed (0.023 seconds).
+Test Case '-[KaelteFuchsTests.ZeichenTests testSymboleVorhanden]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.ZeichenTests testSymboleVorhanden]' passed (0.952 seconds).
+Test Case '-[KaelteFuchsTests.ZeichenTests testVorlesen]' started (Iteration 1 of 2).
+KF: Kiste geht immer auf Hochdruck → Hochdruckstörung. Erste Frage: Ist der Hochdruck beim Abschalten wirklich hoch? Monteurhilfe anschließen oder Verlauf im Regler ansehen. Mit dem Abschaltwert am Druckschalter oder Typenschild vergleichen.
+KF: Kann ich den Hochdruckschalter kurz brücken? → Nein, auch nicht kurz. Schutzeinrichtungen werden nicht überbrückt. Fällt der Druckschutz weg, können Leitungen und Verdichter bersten. So prüfst du den Schalter, ohne ihn zu umgehen: Druck mit der Monteurhilfe messen und mit dem Schaltpunkt aus der Anlagenunterlage vergleichen. Anlage freischalten, Spannungsfreiheit feststellen und den Kontakt durchmessen.
+KF: Was bedeutet U4 bei Daikin? → U4-00, Daikin Altherma 3 H HT F (EPRA14 bis 18D, ETVZ16). Kommunikation zwischen Innen- und Außengerät gestört. So geht es weiter: Hat der andere Teilnehmer Spannung? Dann Busleitung prüfen: Klemmen, vertauschte Adern, Adresse. Belegt nur für diese Baureihe. Bei einem anderen Gerät in dessen Unterlage nachsehen.
+KF: Wie wird das Wetter? → Dazu habe ich nichts Geprüftes. Versuch es mit einem anderen Stichwort.
+Test Case '-[KaelteFuchsTests.ZeichenTests testVorlesen]' passed (0.150 seconds).
+Test Case '-[KaelteFuchsTests.ZeichenTests testWannDieKiMitredet]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsTests.ZeichenTests testWannDieKiMitredet]' passed (0.001 seconds).
+** TEST EXECUTE SUCCEEDED **
