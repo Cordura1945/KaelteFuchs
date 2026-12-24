@@ -9,12 +9,13 @@ const [, , basis, modell, ziel] = process.argv, L = 1.01325; if (!basis || !mode
 const o = [`# Vergleich: ${modell}`, '', `Stand ${new Date().toISOString().slice(0, 16)} UTC`, ''], sag = t => { console.log(t); }, tokens = { hinein: 0, heraus: 0, fragen: 0 };
 let ohneVorgaben = false;
 /* Manche starken Modelle lehnen Temperatur und Längengrenze ab. Dann fragt der Prüfstand ohne sie, genau wie die App. */
-const frage = async (system, user, bild, versuch = 0) => { const t0 = Date.now(), inhalt = bild ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${fs.readFileSync(hier + 'bilder/' + bild).toString('base64')}` } }] : user;
-  const body = { model: modell, messages: [{ role: 'system', content: system }, { role: 'user', content: inhalt }], ...(ohneVorgaben ? {} : { temperature: 0.2, max_tokens: 3000 }) };
+const frage = async (system, user, bild, versuch = 0, ohne = ohneVorgaben) => { const t0 = Date.now(), inhalt = bild ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${fs.readFileSync(hier + 'bilder/' + bild).toString('base64')}` } }] : user;
+  const body = { model: modell, messages: [{ role: 'system', content: system }, { role: 'user', content: inhalt }], ...(ohne ? {} : { temperature: 0.2, max_tokens: 3000 }) };
   try { const r = await fetch(basis.replace(/\/$/, '') + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(process.env.KI_SCHLUESSEL ? { Authorization: 'Bearer ' + process.env.KI_SCHLUESSEL } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(300000) });
-    if (r.status === 400 && !ohneVorgaben) { ohneVorgaben = true; return frage(system, user, bild, versuch); }
-    if ((r.status === 429 || r.status >= 500) && versuch < 4) { await new Promise(f => setTimeout(f, 2000 * 3 ** versuch)); return frage(system, user, bild, versuch + 1); }
+    if (r.status === 400 && !ohne) { ohneVorgaben = true; return frage(system, user, bild, versuch); }
+    if ((r.status === 429 || r.status >= 500) && versuch < 4) { await new Promise(f => setTimeout(f, 2000 * 3 ** versuch)); return frage(system, user, bild, versuch + 1, ohne); }
     const j = await r.json(), inh = j.choices?.[0]?.message?.content || '', text = (Array.isArray(inh) ? inh.filter(x => x.type === 'text').map(x => x.text).join('') : inh).replace(/<think>[\s\S]*?<\/think>/, '').trim(); tokens.hinein += j.usage?.prompt_tokens || 0; tokens.heraus += j.usage?.completion_tokens || 0; tokens.fragen++;
+    if (!text && !ohne && r.ok) return frage(system, user, bild, versuch, true); /* nur nachgedacht, dann war die Grenze erreicht */
     return { text, s: (Date.now() - t0) / 1000, fehler: text ? '' : `HTTP ${r.status} ${JSON.stringify(j).slice(0, 200)}` }; } catch (e) { return { text: '', s: (Date.now() - t0) / 1000, fehler: String(e) }; } };
 /* Vier Fragen gleichzeitig */
 const alle = async (l, f) => { const e = Array(l.length); let n = 0; await Promise.all(Array.from({ length: 4 }, async () => { while (n < l.length) { const i = n++; e[i] = await f(l[i], i); } })); return e; };

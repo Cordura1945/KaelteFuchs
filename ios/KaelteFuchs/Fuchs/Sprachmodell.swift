@@ -98,7 +98,7 @@ nonisolated struct DienstModell: Sprachmodell {
         func encode(to e: any Encoder) throws { var c = e.singleValueContainer(); switch self { case .text(let t): try c.encode(t); case .teile(let t): try c.encode(t) } }
     }
     private nonisolated struct Nachricht: Encodable { let role: String; let content: Inhalt }
-    /// Die Obergrenze stoppt Modelle, die sich in Wiederholungen verlieren. Manche starke Modelle lehnen beide Vorgaben ab, dann geht die Frage ohne sie noch einmal hinaus.
+    /// Die Obergrenze stoppt Modelle, die sich in Wiederholungen verlieren. Manche starken Modelle lehnen beide Vorgaben ab oder kommen damit zu keiner Antwort, dann geht die Frage ohne sie noch einmal hinaus.
     private nonisolated struct Anfrage: Encodable { let model: String; let messages: [Nachricht]; let stream = true; var temperature: Double?; var max_tokens: Int? }
     /// Für die üblichen Modelle reichen rund 1500 Bildpunkte an der langen Seite
     private static func bildLink(_ b: CGImage) -> String? {
@@ -134,19 +134,20 @@ nonisolated struct DienstModell: Sprachmodell {
                     r.httpMethod = "POST"
                     r.setValue("application/json", forHTTPHeaderField: "Content-Type")
                     if !schluessel.isEmpty { r.setValue("Bearer \(schluessel)", forHTTPHeaderField: "Authorization") }
-                    r.httpBody = try JSONEncoder().encode(Anfrage(model: modell, messages: fragen, temperature: 0.2, max_tokens: 3000))
-                    var (bytes, antwort) = try await URLSession.shared.bytes(for: r)
-                    if (antwort as? HTTPURLResponse)?.statusCode == 400 {
-                        r.httpBody = try JSONEncoder().encode(Anfrage(model: modell, messages: fragen))
-                        (bytes, antwort) = try await URLSession.shared.bytes(for: r)
-                    }
-                    let code = (antwort as? HTTPURLResponse)?.statusCode ?? 0
-                    guard code == 200 else { throw KiFehler(text: [400: teile.count > 1 ? "Der Dienst hat die Frage abgelehnt. Vielleicht versteht das Modell keine Bilder." : "Der Dienst hat die Frage abgelehnt.", 401: "Der Dienst hat den Schlüssel abgelehnt.", 403: "Der Dienst hat den Schlüssel abgelehnt.", 404: "Adresse oder Modellname stimmt nicht.", 429: "Das Kontingent des Dienstes ist gerade erschöpft."][code] ?? "Der KI-Dienst meldet Fehler \(code).") }
-                    var text = ""
-                    for try await z in bytes.lines where z.hasPrefix("data:") {
-                        let d = z.dropFirst(5).trimmingCharacters(in: .whitespaces)
-                        if d == "[DONE]" { break }
-                        if let c = Stueck.lies(d), !c.isEmpty { text += c; fort.yield(Self.ohneGedanken(text)) }
+                    var ohne = false, text = ""
+                    while true {
+                        r.httpBody = try JSONEncoder().encode(ohne ? Anfrage(model: modell, messages: fragen) : Anfrage(model: modell, messages: fragen, temperature: 0.2, max_tokens: 3000))
+                        let (bytes, antwort) = try await URLSession.shared.bytes(for: r), code = (antwort as? HTTPURLResponse)?.statusCode ?? 0
+                        if code == 400, !ohne { ohne = true; continue }
+                        guard code == 200 else { throw KiFehler(text: [400: teile.count > 1 ? "Der Dienst hat die Frage abgelehnt. Vielleicht versteht das Modell keine Bilder." : "Der Dienst hat die Frage abgelehnt.", 401: "Der Dienst hat den Schlüssel abgelehnt.", 403: "Der Dienst hat den Schlüssel abgelehnt.", 404: "Adresse oder Modellname stimmt nicht.", 429: "Das Kontingent des Dienstes ist gerade erschöpft."][code] ?? "Der KI-Dienst meldet Fehler \(code).") }
+                        for try await z in bytes.lines where z.hasPrefix("data:") {
+                            let d = z.dropFirst(5).trimmingCharacters(in: .whitespaces)
+                            if d == "[DONE]" { break }
+                            if let c = Stueck.lies(d), !c.isEmpty { text += c; fort.yield(Self.ohneGedanken(text)) }
+                        }
+                        // Ein Modell, das lange nachdenkt, verbraucht die Obergrenze, bevor die Antwort beginnt
+                        if Self.ohneGedanken(text).isEmpty, !ohne { ohne = true; text = ""; continue }
+                        break
                     }
                     if Self.ohneGedanken(text).isEmpty { throw KiFehler(text: "Der KI-Dienst hat leer geantwortet.") }
                     fort.finish()
