@@ -1,0 +1,396 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "600F3AA4-1878-4E83-A6AE-A66FF56B7DFA.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g68-code-mit-geraet_0_DA3FE61C-2294-449B-81A8-C2B4F8A14563.png",
+        "timestamp" : 1798132710.059
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "BC4592EA-8190-47B6-9D7F-E89A73FB5CE5.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g67-welches-geraet_0_F022F906-6525-4873-AD0C-51F383440E47.png",
+        "timestamp" : 1798132706.031
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testCodeOhneGeraet()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testCodeOhneGeraet"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "DE8EE32E-E73C-4A0B-9E2B-CE5F58D75A4C.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g32-fremdgas_0_4931626E-9E52-4A3B-9B23-34709F3C4981.png",
+        "timestamp" : 1798132811.191
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "D7BAEE80-114B-4F73-AD57-131DBCB2A701.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g31b-mittelwahl_0_1A679AD7-3C82-4DE4-9412-2BF94B968327.png",
+        "timestamp" : 1798132780.888
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "9C6C9D54-FC20-4D31-B51A-FF913323E159.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g31-nach-diktat_0_15853E16-3DCF-48F2-AE37-DC94BA37A144.png",
+        "timestamp" : 1798132772.76
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "814F7DBD-DD65-4C73-A6A3-DEF2E0F29AD6.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g30-diktat_0_B3EF2D1A-5957-4DAB-8ED0-84E9FC8FC0DC.png",
+        "timestamp" : 1798132752.803
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testDiktatUndFremdgas()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testDiktatUndFremdgas"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "3EA82605-8FEF-4C0A-83EF-BF19227DD27D.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g5-magnet-nichts_0_777475B8-327D-4FAE-BA56-DA8D7DD57957.png",
+        "timestamp" : 1798132912.387
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "03C36840-BA9E-4315-9941-1EC8DD7762B6.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g5-magnet-gleich_0_111E96F0-C55B-4431-A29B-2AF5C5FA3E80.png",
+        "timestamp" : 1798132882.234
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "03DC3F6F-6A68-4CF9-8B53-4AB37C6F8AC8.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g5-magnet-wechsel_0_C2029600-D472-4A38-8F06-0BD7CEDDAB15.png",
+        "timestamp" : 1798132843.919
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testMagnetfeld()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testMagnetfeld"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "8D9C9A23-0F00-482C-97BD-F3F17CBEF9DE.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g11-pdf_0_B5522756-26B1-4E67-99F1-75B7E6ACE2FD.png",
+        "timestamp" : 1798133074.848
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "AF1CD8B5-D2F0-4A39-927A-DC99ABC63909.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g10-bericht_0_0C13151E-D2DB-4094-BE80-D5AB6DC154E2.png",
+        "timestamp" : 1798133050.958
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "0F657F37-6686-43E4-8E33-1FC0506C4AA4.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g09-anlage_0_BA66AFC2-ECA6-45FD-BB78-315840E454D6.png",
+        "timestamp" : 1798133034.454
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "C389E0C9-8793-4F38-B365-167296D23E81.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g08-anlagen_0_0CA49455-07F3-4923-B689-A5990DAB4131.png",
+        "timestamp" : 1798133032.968
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "8529E304-A1FD-4684-A8C2-1CB8E6AE92F6.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g07-kreislauf_0_0FACE38A-3A54-4E55-AF34-BBA5760BC87C.png",
+        "timestamp" : 1798132990.113
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "82E10C97-BACE-4C6D-8C9B-F5A50B088479.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g06-werte_0_041C2FD5-C2F4-4C0D-B79C-457B5038759A.png",
+        "timestamp" : 1798132984.028
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "5121F435-1CD5-44EF-BB60-B5AB03DCA1EB.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g05-diagnose-unten_0_D3EF8750-E0AE-45DD-91F1-767DD4703A67.png",
+        "timestamp" : 1798132979.225
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "B100F348-6D99-49D4-BC2E-83B672A0E428.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g04-diagnose_0_6929C311-D512-4A41-B637-0117651F0DB0.png",
+        "timestamp" : 1798132977.594
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "3A4DF851-6595-497B-A210-6AE4404A46FF.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g03-start-werte_0_B2FBAA21-396E-4C9F-AB67-DDC943A038B7.png",
+        "timestamp" : 1798132966.353
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "79A81508-3DCD-462B-9A7F-0A52F9A1AAE9.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g02-tastatur_0_D6D44C96-BABE-47EF-B876-8F1188048CCE.png",
+        "timestamp" : 1798132945.07
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "7E263C97-D9E1-46B7-9707-66421D379FC6.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g01-start-leer_0_23C1BD8C-E2E9-463A-AF80-DF1A7DF0B929.png",
+        "timestamp" : 1798132938.43
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testMessenBisBericht()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testMessenBisBericht"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "6CA551A8-9568-49AE-8DF7-FABAB8E60080.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g41-testo-uebernommen_0_417DE1AF-1E3B-4B2D-8646-ACEB43C3B669.png",
+        "timestamp" : 1798133100.466
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "AD7FD454-0F93-4154-8DA0-1F983A7EC11E.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g40-testo_0_80999351-32CE-4A36-B42D-B6BDB4E38BBE.png",
+        "timestamp" : 1798133091.217
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testMesswerteVonTesto()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testMesswerteVonTesto"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "33EB1D65-25F5-4323-A748-11524CDA0AEE.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g62-fuchs-notfall_0_F8375ACD-CD10-4637-B269-4440C949C3AC.png",
+        "timestamp" : 1798133184.681
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "D27A5464-3B64-4518-92EA-0D4EB63FA45D.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g61-stromunfall_0_66B918C6-9D06-478C-A25E-D2F6D1E054DC.png",
+        "timestamp" : 1798133173.007
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "A713B425-7281-4276-B6DB-C426316C363A.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g60-notfall_0_28F853F1-3003-47E9-9D35-3147DA5E65A1.png",
+        "timestamp" : 1798133164.523
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testNotfall()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testNotfall"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "25980184-7AB3-4CDA-8EBB-D8B667E2FC12.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g64-regler-ergebnis_0_551F2207-98D7-4C9A-A1A7-5DB874C574C3.png",
+        "timestamp" : 1798133241.707
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "0AAC0E68-8B4F-45D5-A550-26461AF5FA9B.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g63-regler_0_3D962D3A-ABD4-459E-859B-F3001967B3C6.png",
+        "timestamp" : 1798133218.944
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testRegler()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testRegler"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "C00C92B3-FC39-4465-8E49-DDDAC215C05D.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g66-parameterliste_0_A43EAD2E-52A6-47FA-9E94-423F88091000.png",
+        "timestamp" : 1798133314.787
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "79443862-3241-43BB-942C-D11C11C792FF.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g65-parameter_0_03503528-5131-4945-948B-88514D351454.png",
+        "timestamp" : 1798133282.566
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testReglerparameter()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testReglerparameter"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "F8181684-2443-4774-875C-093EAA2A605E.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g24-naechster-schritt_0_BA09457D-59C4-4892-A196-74874D01775B.png",
+        "timestamp" : 1798133415.049
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "CE3D6B8F-C5FB-4F2E-B297-0BEF1D8282F5.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g23-codes_0_77FF004F-8C65-41CB-9FD7-C80E7EF21F68.png",
+        "timestamp" : 1798133395.476
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "C9D9B6A0-E066-4A54-AA9A-FE8CFDFF8B1F.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g22-pfad-ergebnis_0_02C4EA3D-0B1D-4667-BF58-0F6A2583A820.png",
+        "timestamp" : 1798133368.059
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "50F694B1-7FC2-4CF5-9675-3236C439BC44.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g21-pfad-frage_0_4D04743B-426A-4F9F-B7C0-18EDF63AE5FA.png",
+        "timestamp" : 1798133343.531
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "4253D050-B758-4D8F-92E7-14153527602B.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "g20-stoerung_0_61A3A7DC-BC12-451C-86FB-A603B23D5CD1.png",
+        "timestamp" : 1798133332.187
+      }
+    ],
+    "testIdentifier" : "GeselleTests/testStoerungUndCode()",
+    "testIdentifierURL" : "test://com.apple.xcode/KaelteFuchs/KaelteFuchsUITests/GeselleTests/testStoerungUndCode"
+  }
+]
