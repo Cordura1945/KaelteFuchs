@@ -69,7 +69,7 @@ struct FotoAnsicht: View {
     @State private var liest = false
     @State private var formular: Anlage?
 
-    private struct CodeKern: Encodable { let code, hersteller, modell, text, quelle: String }
+    private nonisolated struct CodeKern: Encodable { let code, hersteller, modell, text, quelle: String }
 
     var body: some View {
         Seite(titel: uebernimm == nil ? "Foto auswerten" : "Typenschild") {

@@ -91,8 +91,8 @@ import Observation
     func anlage(_ id: String?) -> Anlage? { d.anlagen.first { $0.id == id } }
     func eintraege(_ id: String) -> [Eintrag] { d.eintraege.filter { $0.anlage == id }.sorted { ($0.datum, $0.zeit) > ($1.datum, $1.zeit) } }
 
-    private struct AnlageKern: Encodable { let n, profil, bau, les, alter: String; let kg: Double?; let kontrolle: String? }
-    private struct EintragKern: Encodable { let art, datum: String; let kg: Double? }
+    private nonisolated struct AnlageKern: Encodable { let n, profil, bau, les, alter: String; let kg: Double?; let kontrolle: String? }
+    private nonisolated struct EintragKern: Encodable { let art, datum: String; let kg: Double? }
     func frist(_ a: Anlage) -> Frist? {
         let e = d.eintraege.filter { $0.anlage == a.id && ($0.art == "dicht" || $0.art == "nach") }.map { EintragKern(art: $0.art, datum: $0.datum, kg: $0.kg) }
         return try? kern.frage("stand", AnlageKern(n: a.n, profil: a.profil, bau: a.bau, les: a.les, alter: a.alter, kg: a.kg, kontrolle: a.kontrolle), e, heute)
@@ -120,7 +120,7 @@ import Observation
     }
 
     // MARK: Suche
-    private struct Eigen: Encodable { let id, typ, titel, text, tags: String; let ziel: Verweis }
+    private nonisolated struct Eigen: Encodable { let id, typ, titel, text, tags: String; let ziel: Verweis }
     private var eigene: [Eigen] {
         d.anlagen.map { Eigen(id: $0.id, typ: "Anlage", titel: $0.name, text: [$0.kunde, $0.ort, $0.hersteller, $0.modell, $0.n, $0.notiz].filter { !$0.isEmpty }.joined(separator: ", "), tags: "", ziel: Verweis(art: "anlage", id: $0.id)) }
         + d.notizen.map { Eigen(id: $0.id, typ: "Notiz", titel: $0.titel.isEmpty ? "Notiz" : $0.titel, text: $0.text, tags: "", ziel: Verweis(art: "notiz", id: $0.id)) }
@@ -128,7 +128,7 @@ import Observation
     }
     func suche(_ q: String) -> [Treffer] { q.trimmingCharacters(in: .whitespaces).isEmpty ? [] : (try? kern.frage("suche", q, eigene, 30)) ?? [] }
 
-    private struct AuftragKern: Encodable { let frage: String; let verlauf: [Auftrag.Teil]; let stufe: Int; let m: Messung?; let vorgabe: [String: [Double]]?; let L: Double; let eigene: [Eigen]; let klein: Bool; let foto: String }
+    private nonisolated struct AuftragKern: Encodable { let frage: String; let verlauf: [Auftrag.Teil]; let stufe: Int; let m: Messung?; let vorgabe: [String: [Double]]?; let L: Double; let eigene: [Eigen]; let klein: Bool; let foto: String }
     private func auftragKern(_ f: String, klein: Bool, foto: String) -> AuftragKern {
         let mit = d.einst.messwerteMitgeben && m.p0u != nil && m.pcu != nil
         return AuftragKern(frage: f, verlauf: d.chat.dropLast().filter { $0.rolle != "hinweis" }.map { .init(rolle: $0.rolle, text: $0.text) }, stufe: stufe, m: mit ? m : nil, vorgabe: vorgabe(m.profil), L: luftdruck, eigene: eigene, klein: klein, foto: foto)

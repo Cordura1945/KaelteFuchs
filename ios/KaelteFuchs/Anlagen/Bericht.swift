@@ -12,10 +12,10 @@ struct BerichtAnsicht: View {
     @State private var pdf: BerichtDatei?
     @State private var arbeitet = false
 
-    private struct Bild: Encodable, Sendable { let b, h: Int; let jpeg: String }
-    private struct EintragKern: Encodable, Sendable { let art, datum: String; let text: String?; let kg: Double?; let messung: Messung?; let vermutung: [String]?; let liste: String?; let punkte: [Punkt]?; let bilder: [Bild]? }
-    private struct Auftrag: Encodable, Sendable { let L: Double; let heute, betrieb, techniker, text: String; let anlage: Anlage; let eintraege, alle: [EintragKern]; let unterschrift: [[[Double]]] }
-    private struct Ergebnis: Decodable, Sendable { let pdf, text: String }
+    private nonisolated struct Bild: Encodable, Sendable { let b, h: Int; let jpeg: String }
+    private nonisolated struct EintragKern: Encodable, Sendable { let art, datum: String; let text: String?; let kg: Double?; let messung: Messung?; let vermutung: [String]?; let liste: String?; let punkte: [Punkt]?; let bilder: [Bild]? }
+    private nonisolated struct Auftrag: Encodable, Sendable { let L: Double; let heute, betrieb, techniker, text: String; let anlage: Anlage; let eintraege, alle: [EintragKern]; let unterschrift: [[[Double]]] }
+    private nonisolated struct Ergebnis: Decodable, Sendable { let pdf, text: String }
 
     var body: some View {
         if let a = modell.anlage(id) {
