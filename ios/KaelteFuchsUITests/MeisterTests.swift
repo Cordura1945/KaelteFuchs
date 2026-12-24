@@ -67,6 +67,19 @@ final class MeisterTests: Rolle {
         bild("m14-abgeschlossen")
     }
 
+    /// Löschen, während die Ansicht noch offen ist, darf die App nicht beenden
+    func testNotizAnlegenUndLoeschen() {
+        starte("-rolle", "3")
+        reiter("Anlagen")
+        knopf("Neue Notiz")
+        let t = app.textFields["Titel"].firstMatch
+        XCTAssertTrue(t.waitForExistence(timeout: 8)); t.tap(); t.typeText("Ersatzteile")
+        bild("m15-notiz")
+        knopf("Notiz löschen")
+        siehe("Neue Notiz")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
     func testFuchsOhneNetzUndFoto() {
         starte("-rolle", "3", "-messung", "-foto", "schild")
         reiter("Fuchs")

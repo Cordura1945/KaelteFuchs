@@ -18,7 +18,7 @@ jobs:
   pruefen:
     name: iOS 26
     runs-on: macos-26
-    timeout-minutes: 80
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
@@ -27,5 +27,5 @@ jobs:
         env:
           TEST_RUNNER_JSC_useJIT: "0"
           T: ${{ github.token }}
-          TEILE: 'Kern26:KaelteFuchsTests:iPhone 17|Geselle26:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister26:KaelteFuchsUITests/MeisterTests:iPhone 17|Barriere26:KaelteFuchsUITests/BarriereTests:iPhone 17'
+          TEILE: 'Kern26:KaelteFuchsTests:iPhone 17|Geselle26:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister26:KaelteFuchsUITests/MeisterTests:iPhone 17|Azubi26:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige26:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere26:KaelteFuchsUITests/BarriereTests:iPhone 17'
         run: bash .github/app-test.sh testen

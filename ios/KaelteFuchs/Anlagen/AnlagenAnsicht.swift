@@ -310,13 +310,17 @@ struct NotizAnsicht: View {
     let id: String
     @Environment(Modell.self) private var modell
     @Environment(\.dismiss) private var zurueck
+    // Zugriff immer über die Kennung: Die Felder lesen beim Löschen noch einmal, ein fester Platz in der Liste wäre dann leer und die App stürzte ab.
+    private var notiz: Notiz? { modell.d.notizen.first { $0.id == id } }
+    private func aendere(_ f: (inout Notiz) -> Void) { if let i = modell.d.notizen.firstIndex(where: { $0.id == id }) { f(&modell.d.notizen[i]) } }
     var body: some View {
-        if let i = modell.d.notizen.firstIndex(where: { $0.id == id }) {
-            @Bindable var modell = modell
+        if let o = notiz {
+            let titel = Binding { notiz?.titel ?? "" } set: { t in aendere { $0.titel = t } }
+            let text = Binding { notiz?.text ?? "" } set: { t in aendere { $0.text = t } }
             Form {
-                TextField("Titel", text: $modell.d.notizen[i].titel).font(.headline)
-                Section { TextField("Text", text: $modell.d.notizen[i].text, axis: .vertical).lineLimit(8...40); DiktatKnopf(text: $modell.d.notizen[i].text) }
-                Section { ShareLink(item: "\(modell.d.notizen[i].titel)\n\n\(modell.d.notizen[i].text)") { Label("Teilen", systemImage: "square.and.arrow.up") }; Button("Notiz löschen", systemImage: "trash", role: .destructive) { zurueck(); modell.d.notizen.removeAll { $0.id == id } } }
+                TextField("Titel", text: titel).font(.headline)
+                Section { TextField("Text", text: text, axis: .vertical).lineLimit(8...40); DiktatKnopf(text: text) }
+                Section { ShareLink(item: "\(o.titel)\n\n\(o.text)") { Label("Teilen", systemImage: "square.and.arrow.up") }; Button("Notiz löschen", systemImage: "trash", role: .destructive) { zurueck(); modell.d.notizen.removeAll { $0.id == id } } }
             }
             .navigationTitle("Notiz").navigationBarTitleDisplayMode(.inline)
             .onDisappear { modell.d.notizen.removeAll { $0.id == id && $0.titel.isEmpty && $0.text.isEmpty } }
@@ -346,17 +350,20 @@ struct ListeAnsicht: View {
     @Environment(\.dismiss) private var zurueck
     @State private var folge: ZifferFolge?
     @State private var wahl = false
+    // Zugriff immer über die Kennung: Beim Abschließen verschwindet die Liste, während die Zeilen noch einmal gezeichnet werden.
+    private var offene: OffeneListe? { modell.d.listen.first { $0.id == id } }
+    private func aendere(_ f: (inout OffeneListe) -> Void) { if let i = modell.d.listen.firstIndex(where: { $0.id == id }) { f(&modell.d.listen[i]) } }
     var body: some View {
-        if let i = modell.d.listen.firstIndex(where: { $0.id == id }), let l = modell.wissen.listen.first(where: { $0.id == modell.d.listen[i].liste }) {
-            @Bindable var modell = modell
-            let o = modell.d.listen[i], n = o.punkte.filter(\.ok).count
+        if let o = offene, let l = modell.wissen.listen.first(where: { $0.id == o.liste }) {
+            let n = o.punkte.filter(\.ok).count
+            let bemerkung = Binding { offene?.bemerkung ?? "" } set: { t in aendere { $0.bemerkung = t } }
             List {
                 Section {
                     if l.id == "brennbar", let t = modell.wissen.gefahr["brennbar"] { Gefahr(text: t).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
                     VStack(alignment: .leading, spacing: 8) { Text("\(n) von \(l.p.count) erledigt").font(.headline); ProgressView(value: Double(n), total: Double(l.p.count)).tint(Farbe.gut); if let a = modell.anlage(o.anlage) { Text(a.name).font(.subheadline).foregroundStyle(Farbe.leise) } }
                 }
-                Section { ForEach(Array(l.p.enumerated()), id: \.offset) { j, p in punkt(i, j, p) } }
-                Section("Bemerkung") { TextField("Was ist aufgefallen?", text: $modell.d.listen[i].bemerkung, axis: .vertical).lineLimit(2...8); DiktatKnopf(text: $modell.d.listen[i].bemerkung) }
+                Section { ForEach(Array(l.p.enumerated()), id: \.offset) { j, p in punkt(j, p) } }
+                Section("Bemerkung") { TextField("Was ist aufgefallen?", text: bemerkung, axis: .vertical).lineLimit(2...8); DiktatKnopf(text: bemerkung) }
                 Section {
                     Button("Abschließen") { if let a = o.anlage, modell.anlage(a) != nil { fertig(a) } else { wahl = true } }.buttonStyle(.haupt).disabled(n == 0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear).accessibilityIdentifier("abschliessen")
                     Button("Verwerfen", role: .destructive) { zurueck(); modell.d.listen.removeAll { $0.id == id } }.frame(maxWidth: .infinity)
@@ -367,15 +374,15 @@ struct ListeAnsicht: View {
             .sheet(isPresented: $wahl) { AnlagenWahl { fertig($0) } }
         }
     }
-    private func punkt(_ i: Int, _ j: Int, _ p: Wissen.Punkt) -> some View {
-        let w = modell.d.listen[i].punkte.indices.contains(j) ? modell.d.listen[i].punkte[j] : Punkt()
+    private func punkt(_ j: Int, _ p: Wissen.Punkt) -> some View {
+        let alle = offene?.punkte ?? [], w = alle.indices.contains(j) ? alle[j] : Punkt()
         return HStack(spacing: 12) {
-            Button { modell.d.listen[i].punkte[j].ok.toggle() } label: {
+            Button { aendere { if $0.punkte.indices.contains(j) { $0.punkte[j].ok.toggle() } } } label: {
                 HStack(spacing: 14) { Image(systemName: w.ok ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(w.ok ? Farbe.gut : Farbe.leise); Text(p.t).foregroundStyle(Farbe.tinte).multilineTextAlignment(.leading); Spacer(minLength: 0) }.frame(minHeight: 48).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityAddTraits(w.ok ? .isSelected : []).accessibilityIdentifier("punkt-\(j)")
             if let e = p.e {
-                Button { folge = ZifferFolge(felder: [ZifferFeld(id: "w\(j)", titel: p.t, einheit: e, wert: w.v) { v in modell.d.listen[i].punkte[j].v = v; if v != nil { modell.d.listen[i].punkte[j].ok = true } }]) } label: { Text(w.v.map { "\(zahlKnapp($0)) \(e)" } ?? e).font(w.v == nil ? .subheadline : .ziffer(16)).padding(.horizontal, 12).frame(minWidth: 64, minHeight: 44).overlay(Capsule().strokeBorder(Farbe.akzent.opacity(0.6))) }.buttonStyle(.plain).foregroundStyle(Farbe.akzent)
+                Button { folge = ZifferFolge(felder: [ZifferFeld(id: "w\(j)", titel: p.t, einheit: e, wert: w.v) { v in aendere { if $0.punkte.indices.contains(j) { $0.punkte[j].v = v; if v != nil { $0.punkte[j].ok = true } } } }]) } label: { Text(w.v.map { "\(zahlKnapp($0)) \(e)" } ?? e).font(w.v == nil ? .subheadline : .ziffer(16)).padding(.horizontal, 12).frame(minWidth: 64, minHeight: 44).overlay(Capsule().strokeBorder(Farbe.akzent.opacity(0.6))) }.buttonStyle(.plain).foregroundStyle(Farbe.akzent)
             }
         }
     }
