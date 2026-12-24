@@ -46,6 +46,13 @@ final class KiTests: Rolle {
         frageFuchs("Was macht ein Sammler?")
         pruefeErklaerung("Sieh zuerst ins Schauglas")
         bild("k4-von-selbst")
+        reiter("Messen")
+        tippe("einstellungen")
+        siehe("Eigener KI-Dienst")
+        bild("k6-einstellungen")
+        app.swipeUp(velocity: 500)
+        siehe("Bei jeder Frage mitantworten")
+        bild("k7-einstellungen-ki")
     }
     /// Zur Frage gehört ein Foto: Das Modell bekommt das Bild, Abgelesenes bleibt stehen, Erfundenes nicht
     func testFrageMitFoto() throws {

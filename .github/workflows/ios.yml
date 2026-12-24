@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad', echt: 'ja' }
-          - { name: 'Azubi, Anzeige, Barriere', teile: 'Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17|KI:KaelteFuchsUITests/KiTests:iPhone 17', modell: 'attrappe' }
+          - { name: 'Azubi, Anzeige, Barriere', teile: 'KI:KaelteFuchsUITests/KiTests:iPhone 17|Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17', modell: 'attrappe' }
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
