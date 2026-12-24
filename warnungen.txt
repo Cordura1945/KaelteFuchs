@@ -1,0 +1,3 @@
+/Users/runner/work/KaelteFuchs/KaelteFuchs/ios/KaelteFuchs/App/Kurzbefehle.swift:9:9: warning: 'nonisolated' cannot be applied to mutable stored properties; this is an error in the Swift 6 language mode
+2026-12-24 20:16:01.368 appintentsmetadataprocessor[2380:10566] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+warning: KF Siri: ['FragFuchs', 'MessungStarten'] ['Frag ${applicationName}', '${applicationName} fragen', 'Frage an ${applicationName}', 'Messen mit ${applicationName}', '${applicationName} Messung starten']

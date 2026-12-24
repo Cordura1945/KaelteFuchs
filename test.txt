@@ -1,0 +1,10 @@
+objc[42166]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108354310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1088b0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[KaelteFuchsUITests.MeisterTests testFristenUndRechner]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.MeisterTests testFristenUndRechner]' passed (175.279 seconds).
+Test Case '-[KaelteFuchsUITests.MeisterTests testFuchsOhneNetzUndFoto]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.MeisterTests testFuchsOhneNetzUndFoto]' passed (117.943 seconds).
+Test Case '-[KaelteFuchsUITests.MeisterTests testNotizAnlegenUndLoeschen]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.MeisterTests testNotizAnlegenUndLoeschen]' passed (23.211 seconds).
+Test Case '-[KaelteFuchsUITests.MeisterTests testVakuumprobeUndListe]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.MeisterTests testVakuumprobeUndListe]' passed (139.707 seconds).
+** TEST EXECUTE SUCCEEDED **
