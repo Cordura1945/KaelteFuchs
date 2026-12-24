@@ -3,22 +3,29 @@ name: iPhone-Datei
 # Ergebnis: KaelteFuchs.ipa im Branch ci-Geraet. Läuft von Hand unter „Actions“.
 on:
   workflow_dispatch:
+    inputs:
+      xcode:
+        description: Xcode-Fassung. Mit 26 ist schneller ein Rechner frei, dafür versteht Apples Modell in der App keine Fotos.
+        type: choice
+        options: ['27', '26']
   workflow_call:
 permissions:
   contents: write
 jobs:
   geraet:
     name: iPhone-Datei
-    runs-on: xcode-27
+    runs-on: ${{ inputs.xcode == '26' && 'macos-26' || 'xcode-27' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Bauen und packen
         env:
           T: ${{ github.token }}
+          XC: ${{ inputs.xcode }}
         run: |
+          mehr=(); Z=ci-Geraet; if [ "$XC" = 26 ]; then sudo xcode-select -s /Applications/Xcode_26.6.app; mehr=("OTHER_SWIFT_FLAGS=-D SDK26"); Z=ci-Geraet26; fi; xcodebuild -version
           erg="$RUNNER_TEMP/erg-Geraet"; mkdir -p "$erg"; stand=success; P="$RUNNER_TEMP/KaelteFuchs.xcarchive"
-          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$(date -u +%y%m%d.%H%M) > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
+          xcodebuild archive "${mehr[@]}" -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$(date -u +%y%m%d.%H%M) > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
           grep -hE "error:|FAILED|SUCCEEDED|warning:" "$RUNNER_TEMP/geraet.log" | sort -u | head -80 > "$erg/bau.txt" || true
           A="$P/Products/Applications/KaelteFuchs.app"
           for d in kern.js diagnose.js wissen.js fuchs.js bericht.js messgeraet.js bruecke.js stoffdaten.json PrivacyInfo.xcprivacy Assets.car B612-Regular.ttf Metadata.appintents; do [ -e "$A/$d" ] || { echo "fehlt im Paket: $d" >> "$erg/bau.txt"; stand=failure; }; done
@@ -29,5 +36,5 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ipa/Payload" && ditto "$A" "$RUNNER_TEMP/ipa/Payload/KaelteFuchs.app" && (cd "$RUNNER_TEMP/ipa" && zip -qry -9 "$erg/KaelteFuchs.ipa" Payload) || stand=failure
           ls -l "$erg/KaelteFuchs.ipa" >> "$erg/paket.txt" || true; (cd "$erg" && shasum -a 256 KaelteFuchs.ipa >> paket.txt) || true
           echo "$GITHUB_SHA Geraet $stand" > "$erg/STAND"; cat "$erg/bau.txt"
-          (cd "$erg" && git init -q -b ci-Geraet . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis Geraet zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" ci-Geraet)
+          (cd "$erg" && git init -q -b $Z . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis Geraet zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" $Z)
           [ $stand = success ]

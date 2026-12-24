@@ -41,7 +41,12 @@ nonisolated struct AppleModell: Sprachmodell {
     enum Zustand: Equatable { case bereit, geraet, aus, laedt, sprache }
     let name = "Apple Intelligence, auf dem Gerät"
     let klein = true
+    // Bilder versteht Apples Modell ab iOS 27. SDK26 setzt der Testlauf mit Xcode 26, dort gibt es die Schnittstelle noch nicht.
+    #if SDK26
+    let sieht = false
+    #else
     var sieht: Bool { if #available(iOS 27.0, *) { true } else { false } }
+    #endif
 
     static var zustand: Zustand {
         switch SystemLanguageModel.default.availability {
@@ -67,12 +72,15 @@ nonisolated struct AppleModell: Sprachmodell {
                 do {
                     let sitzung = LanguageModelSession(instructions: a.system)
                     let o = GenerationOptions(temperature: 0.2, maximumResponseTokens: 900)
+                    #if !SDK26
                     if #available(iOS 27.0, *), let bild {
                         let p = Prompt { a.gespraech; Attachment(bild) }
                         for try await t in sitzung.streamResponse(to: p, options: o) { fort.yield(t.content) }
-                    } else {
-                        for try await t in sitzung.streamResponse(to: a.gespraech, options: o) { fort.yield(t.content) }
+                        fort.finish()
+                        return
                     }
+                    #endif
+                    for try await t in sitzung.streamResponse(to: a.gespraech, options: o) { fort.yield(t.content) }
                     fort.finish()
                 } catch is CancellationError { fort.finish(throwing: CancellationError()) } catch { fort.finish(throwing: KiFehler(text: "Das Modell auf dem Gerät konnte diese Frage nicht beantworten.")) }
             }

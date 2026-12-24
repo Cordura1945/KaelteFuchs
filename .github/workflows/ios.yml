@@ -13,7 +13,7 @@ concurrency:
 jobs:
   pruefen:
     name: ${{ matrix.name }}
-    runs-on: xcode-27
+    runs-on: ${{ matrix.rechner || 'xcode-27' }}
     timeout-minutes: 80
     strategy:
       fail-fast: false
@@ -21,11 +21,19 @@ jobs:
         include:
           - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad' }
           - { name: 'Azubi, Anzeige, Barriere', teile: 'KI:KaelteFuchsUITests/KiTests:iPhone 17|Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17', modell: 'attrappe' }
+          # Älteste unterstützte Fassung: Xcode 26 mit iOS 26
+          - { name: 'iOS 26', rechner: 'macos-26', xcode: '26.6', os: '26.5', schalter: 'OTHER_SWIFT_FLAGS=-D SDK26', teile: 'Kern26:KaelteFuchsTests:iPhone 17|Geselle26:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister26:KaelteFuchsUITests/MeisterTests:iPhone 17|Barriere26:KaelteFuchsUITests/BarriereTests:iPhone 17' }
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
+        env:
+          XC: ${{ matrix.xcode }}
+          OSV: ${{ matrix.os || '27.2' }}
+          SCHALTER: ${{ matrix.schalter }}
         run: |
-          xcodebuild build-for-testing -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,name=iPhone 17,OS=27.2" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { echo FEHLER > "$RUNNER_TEMP/bau.kaputt"; grep -E "error:|ld: |BUILD FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -60; }
+          if [ -n "$XC" ]; then sudo xcode-select -s "/Applications/Xcode_$XC.app"; fi; xcodebuild -version
+          mehr=(); if [ -n "$SCHALTER" ]; then mehr=("$SCHALTER"); fi
+          xcodebuild build-for-testing "${mehr[@]}" -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,name=iPhone 17,OS=$OSV" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { echo FEHLER > "$RUNNER_TEMP/bau.kaputt"; grep -E "error:|ld: |BUILD FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -60; }
           # Kennt das System die Siri-Befehle?
           M=$(find "$RUNNER_TEMP/dd/Build/Products" -path "*KaelteFuchs.app/Metadata.appintents/extract.actionsdata" | head -1); if [ -n "$M" ]; then echo "warning: KF Siri: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(list(d.get('actions',{}).keys()),[p.get('key') for s in d.get('autoShortcuts',[]) for p in s.get('phraseTemplates',[])])" "$M" 2>&1 | tail -1)" >> "$RUNNER_TEMP/bau.log"; else echo "warning: KF Siri: keine Befehle im Paket" >> "$RUNNER_TEMP/bau.log"; fi
       - name: KI-Dienst nachstellen
@@ -39,11 +47,12 @@ jobs:
           TEST_RUNNER_JSC_useJIT: "0"
           T: ${{ github.token }}
           TEILE: ${{ matrix.teile }}
+          OSV: ${{ matrix.os || '27.2' }}
           TEST_RUNNER_KF_MODELL: ${{ matrix.modell }}
         run: |
           cd "$GITHUB_WORKSPACE"; schlecht=0
-          # Kennung eines Simulators mit iOS 27.2, für „iPad“ ein passendes Modell
-          kennung() { xcrun simctl list devices available -j | python3 -c "import json,sys;w=sys.argv[1];l=[(x['name'],x['udid']) for k,v in json.load(sys.stdin)['devices'].items() if '27-2' in k for x in v];p=[u for n,u in l if n==w] or [u for n,u in l if n.startswith(w) and ('A16' in n or 'Air 11' in n)] or [u for n,u in l if n.startswith(w)];print(p[0] if p else '')" "$1"; }
+          # Kennung eines Simulators mit der gewünschten iOS-Fassung, für „iPad“ ein passendes Modell
+          kennung() { xcrun simctl list devices available -j | python3 -c "import json,sys;w=sys.argv[1];o=sys.argv[2].replace('.','-');l=[(x['name'],x['udid']) for k,v in json.load(sys.stdin)['devices'].items() if o in k for x in v];p=[u for n,u in l if n==w] or [u for n,u in l if n.startswith(w) and ('A16' in n or 'Air 11' in n)] or [u for n,u in l if n.startswith(w)];print(p[0] if p else '')" "$1" "$OSV"; }
           while IFS=: read -r teil tests geraet; do
             erg="$RUNNER_TEMP/erg-$teil"; mkdir -p "$erg"; stand=success
             grep -hE "error:|ld: |FAILED|SUCCEEDED" "$RUNNER_TEMP/bau.log" | sort -u | head -200 > "$erg/bau.txt" || true
