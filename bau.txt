@@ -1,0 +1,2 @@
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+** TEST BUILD SUCCEEDED **
