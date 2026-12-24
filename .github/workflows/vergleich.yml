@@ -1,0 +1,47 @@
+name: KI-Vergleich
+# Prüft ein starkes Bezahlmodell mit unseren Fragen und Bildern. Nur von Hand, kostet beim Anbieter ungefähr 1 bis 5 US-Dollar je Lauf.
+# Vorher unter Settings, Secrets and variables, Actions den Schlüssel des Anbieters eintragen.
+on:
+  workflow_dispatch:
+    inputs:
+      anbieter:
+        description: Anbieter
+        type: choice
+        options: [Claude Sonnet 5.6, GPT-6.2 Sol, Mistral Large, Gemini Flash]
+      modell:
+        description: Anderer Modellname, sonst leer lassen
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: vergleich
+jobs:
+  vergleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fragen stellen
+        env:
+          ANBIETER: ${{ inputs.anbieter }}
+          MODELL: ${{ inputs.modell }}
+          S1: ${{ secrets.ANTHROPIC_API_KEY }}
+          S2: ${{ secrets.OPENAI_API_KEY }}
+          S3: ${{ secrets.MISTRAL_API_KEY }}
+          S4: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          case "$ANBIETER" in
+            Claude*) U=https://api.anthropic.com/v1 M=claude-sonnet-5-6 K="$S1" N=ANTHROPIC_API_KEY;;
+            GPT*) U=https://api.openai.com/v1 M=gpt-6.2-sol K="$S2" N=OPENAI_API_KEY;;
+            Mistral*) U=https://api.mistral.ai/v1 M=mistral-large-latest K="$S3" N=MISTRAL_API_KEY;;
+            *) U=https://generativelanguage.googleapis.com/v1beta/openai M=gemini-3.8-flash K="$S4" N=GEMINI_API_KEY;;
+          esac
+          [ -n "$K" ] || { echo "::error::Das Geheimnis $N fehlt"; exit 1; }
+          M="${MODELL:-$M}"; mkdir -p "$RUNNER_TEMP/erg"; echo "$M" > "$RUNNER_TEMP/modell"
+          KI_SCHLUESSEL="$K" node kern/tests/vergleich.mjs "$U" "$M" "$RUNNER_TEMP/erg/bericht.md" 2>&1 | tee "$RUNNER_TEMP/erg/protokoll.txt"
+          cat "$RUNNER_TEMP/erg/protokoll.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Bericht ablegen
+        env:
+          T: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/erg"; N=$(tr -c 'a-zA-Z0-9\n' '-' < "$RUNNER_TEMP/modell"); git init -q -b "ki-$N" . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Bericht $N" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" "ki-$N"

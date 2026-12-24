@@ -4,6 +4,13 @@
 
 > Entwicklungsstand 0.5, noch nicht im App Store. Die App unterstützt Fachkräfte. Sie ersetzt keine Sachkunde, keine Gefährdungsbeurteilung und keine Herstellerunterlage.
 
+<p>
+  <img src="docs/messen.webp" width="180" alt="Startseite mit Saug- und Druckseite, Überhitzung und Unterkühlung">
+  <img src="docs/auswertung.webp" width="180" alt="Auswertung mit nächster Messung und Vermutungen">
+  <img src="docs/stoerung.webp" width="180" alt="Ergebnis einer Störungssuche">
+  <img src="docs/magnetfeld.webp" width="180" alt="Magnetfeldtester">
+</p>
+
 ## Was sie kann
 
 | Bereich | Inhalt |
@@ -41,8 +48,11 @@ Der Kern ist die gemeinsame Grundlage. Eine Android-App braucht nur eine eigene 
 ```sh
 node --test kern/tests/*.test.js          # Kern, ohne weitere Pakete
 open ios/KaelteFuchs.xcodeproj            # Xcode 27, iOS 26 oder neuer
-node kern/tests/ki.mjs http://localhost:11434/v1 granite4:3b   # Sprachmodell prüfen, zum Beispiel mit Ollama
+node kern/tests/ki.mjs http://localhost:11434/v1 granite4:3b   # kleines Sprachmodell prüfen, zum Beispiel mit Ollama
+KI_SCHLUESSEL=… node kern/tests/vergleich.mjs https://api.anbieter.de/v1 modell bericht.md   # starkes Modell: Fachwissen, Bilder, Erklärungen
 ```
+
+Den Vergleich starker Modelle startet auch der Ablauf „KI-Vergleich“ unter „Actions“, sobald der Schlüssel des Anbieters als Geheimnis eingetragen ist.
 
 GitHub Actions baut die App bei jeder Änderung und bedient sie im Simulator so, wie Azubi, Geselle und Meister es tun.
 

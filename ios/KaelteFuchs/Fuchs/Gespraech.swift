@@ -102,8 +102,8 @@ import Observation
                 let a = try m.auftrag(fr, klein: modell.klein, foto: foto?.text ?? "", hatFoto: m.d.chat[i - 1].foto, sieht: modell.sieht && foto?.bild != nil, vor: vor)
                 var roh = ""
                 for try await teil in modell.antworte(a, bild: modell.sieht ? foto?.bild : nil) { roh = teil; laufend = teil }
-                let b: Bereinigt = try m.kern.frage("bereinige", roh, a.grundlage)
-                setze { $0.ki = b.text.isEmpty ? "Die Erklärung enthielt nur Angaben ohne Beleg und ist deshalb ausgeblendet." : b.text; $0.weg = b.weg.isEmpty ? nil : b.weg; $0.modell = modell.name }
+                let b: Bereinigt = try m.kern.frage("bereinige", roh, a.grundlage, modell.sieht && foto?.bild != nil, m.luftdruck)
+                setze { $0.ki = b.text.isEmpty ? "Die Erklärung enthielt nur Angaben ohne Beleg und ist deshalb ausgeblendet." : b.text; $0.weg = b.weg.isEmpty ? nil : b.weg; $0.gerechnet = b.fakten.isEmpty ? nil : b.fakten; $0.modell = modell.name }
             } catch is CancellationError {} catch { setze { $0.ki = error.localizedDescription } }
             laufend = ""
             erklaert = nil

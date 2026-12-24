@@ -106,8 +106,9 @@ struct ChatAnsicht: View {
                 Label(entsteht ? "Die KI erklärt" : "Erklärung der KI", systemImage: "sparkles").font(.headline).foregroundStyle(Farbe.tinte)
                 if entsteht { if !gespraech.laufend.isEmpty { AntwortText(text: gespraech.laufend) }; ProgressView().accessibilityIdentifier("laeuft") } else {
                     AntwortText(text: n.ki ?? "").accessibilityIdentifier("ki-text")
+                    if let g = n.gerechnet { Label(g.joined(separator: "\n"), systemImage: "checkmark.seal").font(.subheadline.weight(.medium)).foregroundStyle(Farbe.tinte) }
                     if let w = n.weg { Text("Ausgeblendet, weil ohne Beleg: \(w.joined(separator: ", "))").font(.footnote.weight(.medium)).foregroundStyle(Farbe.warnung) }
-                    Text(n.art == "nichts" ? "\(n.modell). Kann Fehler enthalten, geprüfte Einträge gab es dazu nicht." : "\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(Farbe.leise)
+                    Text(n.art == "foto" ? "\(n.modell). Kann Fehler enthalten. Vergleich Abgelesenes mit dem Original." : n.art == "nichts" ? "\(n.modell). Kann Fehler enthalten, geprüfte Einträge gab es dazu nicht." : "\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(Farbe.leise)
                 }
             }
         } else if modell.d.einst.erklaeren, let ki = Gespraech.modell(modell.d.einst), Gespraech.darf(n.art ?? "", ki) {

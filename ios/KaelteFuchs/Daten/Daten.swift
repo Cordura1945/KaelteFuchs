@@ -110,6 +110,8 @@ nonisolated struct Nachricht: Codable, Identifiable, Equatable, Sendable {
     var ki: String?
     /// Angaben, die das Modell ohne Beleg gemacht hat. Die Sätze sind ausgeblendet.
     var weg: [String]?
+    /// Vom Rechenkern ergänzt, wenn das Modell einen Druck vom Foto abgelesen hat
+    var gerechnet: [String]?
     static func == (a: Nachricht, b: Nachricht) -> Bool { a.id == b.id && a.text == b.text && a.ki == b.ki }
 }
 

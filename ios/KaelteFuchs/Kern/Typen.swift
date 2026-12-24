@@ -16,7 +16,7 @@ nonisolated struct Mittel: Codable, Identifiable, Hashable, Sendable {
     var id: String { n }
     var gleit: Double { (tau ?? 0) - (siede ?? 0) }
     /// Name oder Handelsname, Sicherheitsgruppe, GWP
-    var kurzinfo: String { [handel, sk, "GWP \(zahl(gwp, gwp > 0 && gwp < 10 ? 2 : 0))"].filter { !$0.isEmpty }.joined(separator: ", ") }
+    @MainActor var kurzinfo: String { [handel, sk, "GWP \(zahl(gwp, gwp > 0 && gwp < 10 ? 2 : 0))"].filter { !$0.isEmpty }.joined(separator: ", ") }
     func passt(_ suche: String) -> Bool {
         let q = suche.lowercased().replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "-", with: "")
         return q.isEmpty || "\(n) \(name) \(handel) \(sk) \(n == "R744" ? "co2" : "")".lowercased().replacingOccurrences(of: " ", with: "").contains(q)
@@ -188,7 +188,8 @@ nonisolated struct Antwort: Codable, Sendable {
     var uebernehmen: Messung?
 }
 nonisolated struct Wahlauftrag: Codable, Sendable { let ids: [String]; let system, prompt: String }
-nonisolated struct Bereinigt: Codable, Sendable { let text: String; let weg: [String] }
+/// Antwort eines Modells nach der Prüfung. `fakten`: vom Rechenkern ergänzt, wenn das Modell einen Druck vom Foto abgelesen hat
+nonisolated struct Bereinigt: Codable, Sendable { let text: String; let weg: [String]; let fakten: [String] }
 
 nonisolated struct Typenschild: Codable, Equatable, Sendable {
     var hersteller, n, modell, serie, baujahr, spannung: String?
