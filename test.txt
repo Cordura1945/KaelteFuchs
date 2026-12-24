@@ -1,0 +1,20 @@
+objc[15958]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108428310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1084d0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[KaelteFuchsUITests.GeselleTests testCodeOhneGeraet]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testCodeOhneGeraet]' passed (80.291 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testDiktatUndFremdgas]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testDiktatUndFremdgas]' passed (80.303 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testMagnetfeld]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testMagnetfeld]' passed (75.871 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testMessenBisBericht]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testMessenBisBericht]' passed (144.880 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testMesswerteVonTesto]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testMesswerteVonTesto]' passed (26.138 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testNotfall]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testNotfall]' passed (58.318 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testRegler]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testRegler]' passed (50.243 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testReglerparameter]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testReglerparameter]' passed (60.105 seconds).
+Test Case '-[KaelteFuchsUITests.GeselleTests testStoerungUndCode]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.GeselleTests testStoerungUndCode]' passed (88.440 seconds).
+** TEST EXECUTE SUCCEEDED **
