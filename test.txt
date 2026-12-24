@@ -1,0 +1,8 @@
+Test Case '-[KaelteFuchsUITests.MeisterTests testFristenUndRechner]' started (Iteration 1 of 2).
+objc[29649]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.rcXaNS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106ec0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.rcXaNS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106ef4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[KaelteFuchsUITests.MeisterTests testFristenUndRechner]' passed (274.828 seconds).
+Test Case '-[KaelteFuchsUITests.MeisterTests testFuchsOhneNetzUndFoto]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.MeisterTests testFuchsOhneNetzUndFoto]' passed (208.290 seconds).
+Test Case '-[KaelteFuchsUITests.MeisterTests testVakuumprobeUndListe]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.MeisterTests testVakuumprobeUndListe]' passed (181.314 seconds).
+** TEST EXECUTE SUCCEEDED **
