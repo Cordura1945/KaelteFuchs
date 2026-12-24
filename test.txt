@@ -1,0 +1,11 @@
+Test Case '-[KaelteFuchsUITests.KiTests testAntwortetVonSelbstMit]' started (Iteration 1 of 2).
+objc[4000]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LTn0zU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106850310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LTn0zU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106884398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[KaelteFuchsUITests.KiTests testAntwortetVonSelbstMit]' passed (168.612 seconds).
+Test Case '-[KaelteFuchsUITests.KiTests testErklaerungAufKnopfdruck]' started (Iteration 1 of 2).
+/Users/runner/work/KaelteFuchs/KaelteFuchs/ios/KaelteFuchsUITests/Helfer.swift:26: error: -[KaelteFuchsUITests.KiTests testErklaerungAufKnopfdruck] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[KaelteFuchsUITests.KiTests testErklaerungAufKnopfdruck]' failed (243.161 seconds).
+Test Case '-[KaelteFuchsUITests.KiTests testErklaerungAufKnopfdruck]' started (Iteration 2 of 2).
+Test Case '-[KaelteFuchsUITests.KiTests testErklaerungAufKnopfdruck]' passed (97.061 seconds).
+Test Case '-[KaelteFuchsUITests.KiTests testFrageMitFoto]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.KiTests testFrageMitFoto]' passed (61.661 seconds).
+** TEST EXECUTE SUCCEEDED **
