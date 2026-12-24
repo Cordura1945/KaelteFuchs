@@ -14,7 +14,7 @@ const frage = async (system, user, bild, versuch = 0) => { const t0 = Date.now()
   try { const r = await fetch(basis.replace(/\/$/, '') + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(process.env.KI_SCHLUESSEL ? { Authorization: 'Bearer ' + process.env.KI_SCHLUESSEL } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(300000) });
     if (r.status === 400 && !ohneVorgaben) { ohneVorgaben = true; return frage(system, user, bild, versuch); }
     if ((r.status === 429 || r.status >= 500) && versuch < 4) { await new Promise(f => setTimeout(f, 2000 * 3 ** versuch)); return frage(system, user, bild, versuch + 1); }
-    const j = await r.json(), text = (j.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/, '').trim(); tokens.hinein += j.usage?.prompt_tokens || 0; tokens.heraus += j.usage?.completion_tokens || 0; tokens.fragen++;
+    const j = await r.json(), inh = j.choices?.[0]?.message?.content || '', text = (Array.isArray(inh) ? inh.filter(x => x.type === 'text').map(x => x.text).join('') : inh).replace(/<think>[\s\S]*?<\/think>/, '').trim(); tokens.hinein += j.usage?.prompt_tokens || 0; tokens.heraus += j.usage?.completion_tokens || 0; tokens.fragen++;
     return { text, s: (Date.now() - t0) / 1000, fehler: text ? '' : `HTTP ${r.status} ${JSON.stringify(j).slice(0, 200)}` }; } catch (e) { return { text: '', s: (Date.now() - t0) / 1000, fehler: String(e) }; } };
 /* Vier Fragen gleichzeitig */
 const alle = async (l, f) => { const e = Array(l.length); let n = 0; await Promise.all(Array.from({ length: 4 }, async () => { while (n < l.length) { const i = n++; e[i] = await f(l[i], i); } })); return e; };

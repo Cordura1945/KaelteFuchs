@@ -46,6 +46,7 @@ final class KiTests: Rolle {
         frageFuchs("Was macht ein Sammler?")
         pruefeErklaerung("Sieh zuerst ins Schauglas")
         bild("k4-von-selbst")
+        zurueck()
         reiter("Messen")
         tippe("einstellungen")
         siehe("Eigener KI-Dienst")

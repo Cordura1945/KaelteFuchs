@@ -18,8 +18,10 @@ class Dienst(BaseHTTPRequestHandler):
         elif bild: a = 'Auf dem Foto steht ein Typenschild mit 0,76 kg R32. Der Betriebsdruck beträgt 99 bar. Vergleich die Angaben mit dem Original.'
         else: a = 'Zu wenig Kältemittel lässt den Verdampfer hungern. Der Betriebsdruck beträgt 99 bar. Sieh zuerst ins Schauglas.'
         self.send_response(200); self.send_header('Content-Type', 'text/event-stream'); self.end_headers()
-        for w in a.split(' '):
-            self.wfile.write(('data: ' + json.dumps({'choices': [{'delta': {'content': w + ' '}}]}) + '\n\n').encode()); self.wfile.flush(); time.sleep(0.05)
+        def sende(c): self.wfile.write(('data: ' + json.dumps({'choices': [{'delta': {'content': c}}]}) + '\n\n').encode()); self.wfile.flush(); time.sleep(0.05)
+        # Mal als Text, mal in Teilen mit Gedanken davor: beides kommt bei echten Anbietern vor
+        if bild: sende([{'type': 'thinking', 'thinking': [{'type': 'text', 'text': 'Das gehört nicht in die Antwort.'}]}])
+        for w in a.split(' '): sende([{'type': 'text', 'text': w + ' '}] if bild else w + ' ')
         self.wfile.write(b'data: [DONE]\n\n')
 
 if __name__ == '__main__': ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1]) if len(sys.argv) > 1 else 11434), Dienst).serve_forever()

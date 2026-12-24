@@ -153,6 +153,13 @@ final class ZeichenTests: XCTestCase {
         XCTAssertEqual(gelesen, ["kaeltefuchs://anlage/4711-ab"])
         XCTAssertEqual(URL(string: gelesen?.first ?? "")?.lastPathComponent, "4711-ab")
     }
+    /// Antworten kommen je nach Anbieter als Text oder in Teilen. Gedanken des Modells gehören nicht in die Antwort.
+    func testAntwortstueckeLesen() {
+        XCTAssertEqual(DienstModell.Stueck.lies(#"{"choices":[{"delta":{"content":"Hallo "}}]}"#), "Hallo ")
+        XCTAssertEqual(DienstModell.Stueck.lies(#"{"choices":[{"delta":{"content":[{"type":"thinking","thinking":[{"type":"text","text":"grübel"}]},{"type":"text","text":"Antwort"}]}}]}"#), "Antwort")
+        XCTAssertEqual(DienstModell.Stueck.lies(#"{"choices":[{"delta":{"content":[{"type":"thinking","thinking":[{"type":"text","text":"grübel"}]}]}}]}"#), "")
+        XCTAssertNil(DienstModell.Stueck.lies(#"{"choices":[{"delta":{"role":"assistant"}}]}"#))
+    }
     /// Starke Modelle dürfen auch ohne passenden Eintrag antworten, kleine nicht. Bei Schutzeinrichtungen schweigen beide.
     @MainActor func testWannDieKiMitredet() throws {
         let stark = DienstModell(basis: try XCTUnwrap(URL(string: "https://beispiel.de/v1")), modell: "stark", schluessel: "", sieht: true)

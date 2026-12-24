@@ -107,7 +107,21 @@ nonisolated struct DienstModell: Sprachmodell {
         let j = UIGraphicsImageRenderer(size: g, format: f).jpegData(withCompressionQuality: 0.8) { _ in UIImage(cgImage: b).draw(in: CGRect(origin: .zero, size: g)) }
         return "data:image/jpeg;base64," + j.base64EncodedString()
     }
-    private struct Stueck: Decodable { struct Wahl: Decodable { struct Delta: Decodable { let content: String? }; let delta: Delta? }; let choices: [Wahl]? }
+    /// Ein Textstück der Antwort. Modelle, die vorher nachdenken, schicken es in Teilen: Davon zählt nur, was als Text gekennzeichnet ist.
+    nonisolated struct Stueck: Decodable {
+        struct Wahl: Decodable { let delta: Delta? }
+        struct Teil: Decodable { let type: String?; let text: String? }
+        struct Delta: Decodable {
+            let text: String?
+            private enum Feld: CodingKey { case content }
+            init(from d: any Decoder) throws {
+                let c = try d.container(keyedBy: Feld.self)
+                if let t = try? c.decode(String.self, forKey: .content) { text = t } else { text = (try? c.decode([Teil].self, forKey: .content))?.filter { $0.type == nil || $0.type == "text" }.compactMap(\.text).joined() }
+            }
+        }
+        let choices: [Wahl]?
+        static func lies(_ zeile: String) -> String? { (try? JSONDecoder().decode(Stueck.self, from: Data(zeile.utf8)))?.choices?.first?.delta?.text }
+    }
 
     func antworte(_ a: Auftrag, bild: CGImage?) -> AsyncThrowingStream<String, any Error> {
         AsyncThrowingStream { fort in
@@ -132,7 +146,7 @@ nonisolated struct DienstModell: Sprachmodell {
                     for try await z in bytes.lines where z.hasPrefix("data:") {
                         let d = z.dropFirst(5).trimmingCharacters(in: .whitespaces)
                         if d == "[DONE]" { break }
-                        if let s = try? JSONDecoder().decode(Stueck.self, from: Data(d.utf8)), let c = s.choices?.first?.delta?.content { text += c; fort.yield(Self.ohneGedanken(text)) }
+                        if let c = Stueck.lies(d), !c.isEmpty { text += c; fort.yield(Self.ohneGedanken(text)) }
                     }
                     if Self.ohneGedanken(text).isEmpty { throw KiFehler(text: "Der KI-Dienst hat leer geantwortet.") }
                     fort.finish()

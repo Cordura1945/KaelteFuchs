@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad', echt: 'ja' }
+          - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad' }
           - { name: 'Azubi, Anzeige, Barriere', teile: 'KI:KaelteFuchsUITests/KiTests:iPhone 17|Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17', modell: 'attrappe' }
     steps:
       - uses: actions/checkout@v4
@@ -70,18 +70,28 @@ jobs:
             (cd "$erg" && git init -q -b "ci-$teil" . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis $teil zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" "ci-$teil")
           done <<< "$(echo "$TEILE" | tr '|' '\n')"
           exit $schlecht
-      - name: Für echte Geräte bauen
-        # Auslieferungsfassung ohne Signatur: zeigt, ob die App auch außerhalb des Simulators baut und was im Paket liegt
-        if: ${{ !cancelled() && matrix.echt }}
+  geraet:
+    # Auslieferungsfassung für echte iPhones, nicht signiert. Wer ein eigenes Zertifikat hat, signiert die Datei selbst, zum Beispiel mit Feather.
+    name: iPhone-Datei
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen und packen
         env:
           T: ${{ github.token }}
         run: |
           erg="$RUNNER_TEMP/erg-Geraet"; mkdir -p "$erg"; stand=success; P="$RUNNER_TEMP/KaelteFuchs.xcarchive"
-          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
+          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
           grep -hE "error:|FAILED|SUCCEEDED|warning:" "$RUNNER_TEMP/geraet.log" | sort -u | head -80 > "$erg/bau.txt" || true
           A="$P/Products/Applications/KaelteFuchs.app"
           for d in kern.js diagnose.js wissen.js fuchs.js bericht.js messgeraet.js bruecke.js stoffdaten.json PrivacyInfo.xcprivacy Assets.car B612-Regular.ttf Metadata.appintents; do [ -e "$A/$d" ] || { echo "fehlt im Paket: $d" >> "$erg/bau.txt"; stand=failure; }; done
           { du -sh "$A"; ls "$A"; lipo -info "$A/KaelteFuchs"; plutil -p "$A/Info.plist"; } > "$erg/paket.txt" 2>&1 || true
+          # Platzhalter-Signatur ohne Zertifikat, damit Signierprogramme den Platz dafür schon vorfinden
+          codesign --force --sign - --timestamp=none "$A" >> "$erg/paket.txt" 2>&1 || stand=failure
+          codesign -dv "$A" >> "$erg/paket.txt" 2>&1 || true
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" && ditto "$A" "$RUNNER_TEMP/ipa/Payload/KaelteFuchs.app" && (cd "$RUNNER_TEMP/ipa" && zip -qry -9 "$erg/KaelteFuchs.ipa" Payload) || stand=failure
+          ls -l "$erg/KaelteFuchs.ipa" >> "$erg/paket.txt" || true; (cd "$erg" && shasum -a 256 KaelteFuchs.ipa >> paket.txt) || true
           echo "$GITHUB_SHA Geraet $stand" > "$erg/STAND"; cat "$erg/bau.txt"
           (cd "$erg" && git init -q -b ci-Geraet . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis Geraet zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" ci-Geraet)
           [ $stand = success ]

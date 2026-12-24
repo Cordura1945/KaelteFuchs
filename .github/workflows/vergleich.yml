@@ -7,7 +7,7 @@ on:
       anbieter:
         description: Anbieter
         type: choice
-        options: [Claude Sonnet 5.6, GPT-6.2 Sol, Mistral Large, Gemini Flash]
+        options: [Mistral Large 4, Claude Sonnet 5.6, GPT-6.2 Sol, Gemini Flash]
       modell:
         description: Anderer Modellname, sonst leer lassen
         required: false
@@ -33,7 +33,7 @@ jobs:
           case "$ANBIETER" in
             Claude*) U=https://api.anthropic.com/v1 M=claude-sonnet-5-6 K="$S1" N=ANTHROPIC_API_KEY;;
             GPT*) U=https://api.openai.com/v1 M=gpt-6.2-sol K="$S2" N=OPENAI_API_KEY;;
-            Mistral*) U=https://api.mistral.ai/v1 M=mistral-large-latest K="$S3" N=MISTRAL_API_KEY;;
+            Mistral*) U=https://api.mistral.ai/v1 M=mistral-large-4 K="$S3" N=MISTRAL_API_KEY;;
             *) U=https://generativelanguage.googleapis.com/v1beta/openai M=gemini-3.8-flash K="$S4" N=GEMINI_API_KEY;;
           esac
           [ -n "$K" ] || { echo "::error::Das Geheimnis $N fehlt"; exit 1; }

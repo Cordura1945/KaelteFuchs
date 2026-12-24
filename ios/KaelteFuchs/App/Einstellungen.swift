@@ -51,7 +51,7 @@ struct EinstellungenAnsicht: View {
     }
 
     /// Adressen der OpenAI-kompatiblen Schnittstellen. Alle vier Modelle verstehen Bilder.
-    private let anbieter = [("Claude Sonnet, Anthropic", "https://api.anthropic.com/v1", "claude-sonnet-5-6"), ("GPT Sol, OpenAI", "https://api.openai.com/v1", "gpt-6.2-sol"), ("Mistral Large, Europa", "https://api.mistral.ai/v1", "mistral-large-latest"), ("Gemini Flash, Google", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-3.8-flash")]
+    private let anbieter = [("Mistral Large 4, Europa", "https://api.mistral.ai/v1", "mistral-large-4"), ("Claude Sonnet, Anthropic", "https://api.anthropic.com/v1", "claude-sonnet-5-6"), ("GPT Sol, OpenAI", "https://api.openai.com/v1", "gpt-6.2-sol"), ("Gemini Flash, Google", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-3.8-flash")]
 
     @ViewBuilder private var ki: some View {
         @Bindable var modell = modell
