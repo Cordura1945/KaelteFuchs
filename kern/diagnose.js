@@ -6,12 +6,16 @@ const sig = x => 1 / (1 + Math.exp(-x));
 
 /* Orientierungsbereiche je Anlagenart: Praxisrichtwerte, keine Norm. In der App veränderbar; Herstellerwerte gehen vor. */
 K.PROFILE = {
-  nk: { name: 'Normalkühlung', q: 'luft', s: 'luft', dtE: [6, 12], sh: [5, 12], dtC: [8, 16], sc: [2, 8], dAe: [2, 6], dAc: [4, 10] },
-  tk: { name: 'Tiefkühlung', q: 'luft', s: 'luft', dtE: [5, 10], sh: [4, 10], dtC: [8, 15], sc: [2, 8], dAe: [2, 5], dAc: [4, 10] },
-  klima: { name: 'Klimagerät, Split oder VRF (Kühlen)', q: 'luft', s: 'luft', dtE: [12, 24], sh: [3, 10], dtC: [8, 20], sc: [3, 10], dAe: [7, 14], dAc: [5, 12] },
-  wpl: { name: 'Wärmepumpe Luft/Wasser (Heizen)', heiz: 1, q: 'luft', s: 'wasser', dtE: [5, 12], sh: [3, 10], dtC: [0, 5], sc: [2, 10], dAe: [2, 6], dAc: [4, 10] },
-  wps: { name: 'Wärmepumpe Sole oder Wasser (Heizen)', heiz: 1, q: 'wasser', s: 'wasser', dtE: [2, 7], sh: [3, 10], dtC: [0, 5], sc: [2, 10], dAe: [2, 5], dAc: [4, 10] },
-  kws: { name: 'Kaltwassersatz, luftgekühlt', q: 'wasser', s: 'luft', dtE: [3, 8], sh: [4, 9], dtC: [8, 16], sc: [3, 10], dAe: [4, 7], dAc: [5, 12] } };
+  nk: { name: 'Normalkühlung', kurz: 'Normalkühlung', q: 'luft', s: 'luft', dtE: [6, 12], sh: [5, 12], dtC: [8, 16], sc: [2, 8], dAe: [2, 6], dAc: [4, 10] },
+  tk: { name: 'Tiefkühlung', kurz: 'Tiefkühlung', q: 'luft', s: 'luft', dtE: [5, 10], sh: [4, 10], dtC: [8, 15], sc: [2, 8], dAe: [2, 5], dAc: [4, 10] },
+  klima: { name: 'Klimagerät, Split oder VRF (Kühlen)', kurz: 'Klimagerät', q: 'luft', s: 'luft', dtE: [12, 24], sh: [3, 10], dtC: [8, 20], sc: [3, 10], dAe: [7, 14], dAc: [5, 12] },
+  wpl: { name: 'Wärmepumpe Luft/Wasser (Heizen)', kurz: 'Wärmepumpe Luft', heiz: 1, q: 'luft', s: 'wasser', dtE: [5, 12], sh: [3, 10], dtC: [0, 5], sc: [2, 10], dAe: [2, 6], dAc: [4, 10] },
+  wps: { name: 'Wärmepumpe Sole oder Wasser (Heizen)', kurz: 'Wärmepumpe Sole', heiz: 1, q: 'wasser', s: 'wasser', dtE: [2, 7], sh: [3, 10], dtC: [0, 5], sc: [2, 10], dAe: [2, 5], dAc: [4, 10] },
+  kws: { name: 'Kaltwassersatz, luftgekühlt', kurz: 'Kaltwassersatz', q: 'wasser', s: 'luft', dtE: [3, 8], sh: [4, 9], dtC: [8, 16], sc: [3, 10], dAe: [4, 7], dAc: [5, 12] } };
+/* Anlagenarten, in denen ein Kältemittel üblich ist, die häufigste zuerst. Nur Vorauswahl, jederzeit änderbar. */
+const UEBLICH = { R32: 'klima wpl wps kws', R410A: 'klima wpl wps kws', R452B: 'klima kws wpl wps', R454B: 'klima wpl wps kws', R407C: 'klima wpl wps kws nk', R404A: 'nk tk', R407A: 'nk tk', R407F: 'nk tk', R448A: 'nk tk', R449A: 'nk tk', R452A: 'nk tk', R454A: 'nk tk', R455A: 'nk tk', R507A: 'nk tk', R600a: 'nk tk', R454C: 'nk tk wpl wps', R744: 'nk tk wpl wps', R717: 'nk tk kws', R134a: 'nk kws wpl wps klima', R513A: 'nk kws wpl wps', R450A: 'nk kws', R1234yf: 'nk klima', 'R1234ze(E)': 'kws wps nk' };
+/* Neues Kältemittel gewählt: Passt die bisherige Anlagenart dazu, bleibt sie. Sonst gilt die übliche samt Expansionsorgan. */
+K.anlageZu = (n, profil = 'nk', ventil = 'tev') => { const l = UEBLICH[n]?.split(' '), p = !l || l.includes(profil) ? profil : l[0]; return { profil: p, ventil: n === 'R600a' ? 'kap' : p === profil ? ventil : /^[nt]k$/.test(p) ? 'tev' : 'eev' }; };
 /* Merkmale: wie sie heißen, was dafür gemessen werden muss, Aufwand für die Messung */
 const MK = {
   sh: { name: 'Überhitzung', e: 'K', wie: 'Sauggastemperatur am Verdampferausgang messen (Fühler isoliert anklemmen)', auf: 1 },

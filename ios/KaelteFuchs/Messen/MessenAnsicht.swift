@@ -32,7 +32,7 @@ struct MessenAnsicht: View {
         .toolbarBackground(Farbe.nacht, for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .ziffern($folge)
-        .sheet(isPresented: $mittelWahl) { MittelWahl(gewaehlt: modell.m.n) { modell.waehleMittel($0) } }
+        .sheet(isPresented: $mittelWahl) { MittelWahl(gewaehlt: modell.m.n, mitAnlagenart: true) { modell.waehleMittel($0) } }
         .sheet(isPresented: $diktat) { DiktatMesswerte() }
         .sheet(item: $erklaert) { ErklaerBlatt(thema: $0) }
     }
@@ -40,14 +40,20 @@ struct MessenAnsicht: View {
     private var mittelKnopf: some View {
         let x = modell.mittel(modell.m.n)
         return Button { mittelWahl = true } label: {
-            HStack(spacing: 7) {
-                Text(x.n).font(.ziffer(20, .headline))
-                if let z = x.warnZeichen { Image(systemName: z).foregroundStyle(Farbe.gefahr).font(.subheadline) }
+            HStack(spacing: 9) {
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 6) {
+                        Text(x.n).font(.ziffer(18, .headline))
+                        if let z = x.warnZeichen { Image(systemName: z).foregroundStyle(Farbe.gefahr).font(.footnote) }
+                    }
+                    // Nach der Anlagenart richtet sich, was „hoch“ und „niedrig“ heißt
+                    Text(modell.profil(modell.m.profil).kurz).font(.caption2)
+                }
                 Image(systemName: "chevron.down").font(.footnote.weight(.bold))
             }
             .fixedSize()
         }
-        .accessibilityLabel("Kältemittel \(x.n), Sicherheitsgruppe \(x.sk). Ändern")
+        .accessibilityLabel("Kältemittel \(x.n), Sicherheitsgruppe \(x.sk), \(modell.profil(modell.m.profil).kurz). Ändern")
         .accessibilityIdentifier("mittel")
     }
 
@@ -304,13 +310,19 @@ struct ErklaerBlatt: View {
 /// Kältemittel wählen: zuletzt benutzte zuerst
 struct MittelWahl: View {
     let gewaehlt: String
+    /// Auf der Startseite lässt sich hier auch die Anlagenart ändern
+    var mitAnlagenart = false
     let nimm: (String) -> Void
     @Environment(Modell.self) private var modell
     @Environment(\.dismiss) private var zu
     @State private var suche = ""
     var body: some View {
+        @Bindable var modell = modell
         NavigationStack {
             List {
+                if mitAnlagenart, suche.isEmpty {
+                    Section { Picker("Anlagenart", selection: $modell.m.profil) { ForEach(modell.profile) { Text($0.name).tag($0.id) } }.accessibilityIdentifier("anlagenart") } footer: { Text("Danach richtet sich, welche Werte als üblich gelten.") }
+                }
                 if suche.isEmpty { Section("Zuletzt benutzt") { ForEach(modell.d.einst.zuletzt, id: \.self) { zeile(modell.mittel($0)) } } }
                 Section(suche.isEmpty ? "Alle" : "Treffer") { ForEach(treffer) { zeile($0) } }
                 if treffer.isEmpty { Text("Kein passendes Kältemittel in der Datenbank.").foregroundStyle(.secondary) }

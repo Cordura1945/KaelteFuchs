@@ -77,7 +77,13 @@ final class GeselleTests: Rolle {
         if app.keyboards.firstMatch.exists { app.swipeUp() }
         tippe("uebernehmen")
         siehe("R32")
+        siehe("Klimagerät")
+        siehe("üblich 3 bis 10 K")
         bild("g31-nach-diktat")
+        tippe("mittel")
+        siehe("Anlagenart")
+        bild("g31b-mittelwahl")
+        app.buttons["Schließen"].firstMatch.tap()
         reiter("Störung")
         app.swipeUp()
         knopf("Fremdgastest, Ist Luft oder Stickstoff im Kreislauf?")

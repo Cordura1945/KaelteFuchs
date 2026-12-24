@@ -13,3 +13,14 @@ test('Fakten zur Frage: Zahlen kommen aus dem Kern', () => { const q = f => ruf(
 test('Antwortprüfung findet erfundene Zahlen, Codes und Kältemittel', () => { const g = ruf('auftrag', { frage: 'Was sagen die Werte?', m: { ...M, glas: 'Blasen' }, L }).grundlage; a.deepEqual(ruf('pruefe', 'Die Überhitzung ist 22,3 K, üblich sind 5 bis 12 K. Unterkühlung 0,5 K.', g), []); const f = ruf('pruefe', 'Stelle das Ventil auf 7 K ein. Bei 45 °C steht Code U4. Nimm R499B, GWP 1396.', g); a.deepEqual(f, ['7 K', '45 °C', 'Code U4', 'GWP 1396', 'R499B']); });
 test('Typenschild: Felder ohne Raten', () => { const t = ruf('typenschild', 'Viessmann Kühlsysteme GmbH\nTyp: TO2-CM 1230\nHerstell-Nr.: 7734567\nBaujahr 2016\nKältemittel R449A\nFüllmenge 8,5 kg\nPS HD 28 bar  PS ND 19 bar\nGewicht 120 kg'); a.equal(t.n, 'R449A'); a.equal(t.kg, 8.5); a.equal(t.psHD, 28); a.equal(t.serie, '7734567'); const l = ruf('typenschild', 'Nur ein Aufkleber\nGewicht 45 kg'); a.equal(l.kg, undefined); a.equal(l.n, undefined); a.equal(ruf('typenschild', 'R32\nCharge 760 g').kg, 0.76); });
 test('Fachinhalte: jede Verzweigung und jeder Verweis führt ans Ziel', () => { const w = ruf('wissen'), ids = new Set(w.pfade.map(p => p.id)), re = new Set(ruf('rechner').map(r => r.id)); for (const p of w.pfade) { const er = new Set(['a']); const lauf = [...er]; while (lauf.length) { for (const { z } of p.k[lauf.pop()].o) { if (z[0] === '@') a.ok(ids.has(z.slice(1)), z); else if (z[0] !== '#') { a.ok(p.k[z], `${p.id} ${z}`); if (!er.has(z)) { er.add(z); lauf.push(z); } } } } a.deepEqual(Object.keys(p.k).filter(k => !er.has(k)), [], p.id + ' unerreichbar'); } for (const f of w.formeln) a.ok(re.has(f.r), f.r); for (const q of w.quiz) a.equal(new Set(q.a).size, 3); for (const t of w.themen) a.equal(t.s.length, 3); });
+test('Anlagenart folgt dem Kältemittel, aber nur wenn die bisherige nicht passt', () => {
+  const z = (n, p, v) => ruf('anlageZu', n, p, v);
+  a.deepEqual(z('R32', 'nk', 'tev'), { profil: 'klima', ventil: 'eev' });
+  a.deepEqual(z('R32', 'wpl', 'eev'), { profil: 'wpl', ventil: 'eev' });
+  a.deepEqual(z('R449A', 'klima', 'eev'), { profil: 'nk', ventil: 'tev' });
+  a.deepEqual(z('R449A', 'tk', 'eev'), { profil: 'tk', ventil: 'eev' });
+  a.deepEqual(z('R290', 'nk', 'tev'), { profil: 'nk', ventil: 'tev' });
+  a.equal(z('R600a', 'nk', 'tev').ventil, 'kap');
+  const arten = ruf('profile').map(p => p.id); a.ok(ruf('profile').every(p => p.kurz && p.kurz.length < 17));
+  for (const x of ruf('mittel')) for (const p of arten) a.ok(arten.includes(z(x.n, p, 'tev').profil), x.n);
+});

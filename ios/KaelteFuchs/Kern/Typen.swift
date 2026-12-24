@@ -17,10 +17,13 @@ nonisolated struct Mittel: Codable, Identifiable, Hashable, Sendable {
 nonisolated struct DruckZeile: Codable, Identifiable, Sendable { let t, siede, tau: Double; var id: Double { t } }
 
 nonisolated struct Profil: Codable, Identifiable, Hashable, Sendable {
-    let id, name: String
+    let id, name, kurz: String
     let heizen, quelleLuft, senkeLuft: Bool
     let bereiche: [String: [Double]]
 }
+
+/// Übliche Anlagenart zu einem Kältemittel
+nonisolated struct AnlageZu: Codable, Sendable { let profil, ventil: String }
 
 nonisolated struct MessFeld: Codable, Identifiable, Hashable, Sendable {
     let id, name, kurz, e, hinweis: String

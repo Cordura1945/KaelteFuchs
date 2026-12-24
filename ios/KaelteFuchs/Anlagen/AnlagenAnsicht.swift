@@ -133,7 +133,7 @@ struct AnlageFormular: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { zu() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Sichern") { modell.sichere(a); zu(); fertig(a) }.disabled(a.name.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("sichern") }
             }
-            .sheet(isPresented: $mittel) { MittelWahl(gewaehlt: a.n) { a.n = $0 } }
+            .sheet(isPresented: $mittel) { MittelWahl(gewaehlt: a.n) { n in if n != a.n { let z = modell.anlageZu(n, a.profil, a.ventil); a.n = n; a.profil = z.profil; a.ventil = z.ventil } } }
             .sheet(isPresented: $foto) { NavigationStack { FotoAnsicht { uebernimm($0) } } }
             .ziffern($folge)
         }

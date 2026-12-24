@@ -64,8 +64,15 @@ import Observation
         x.befund = nil
         m = x
     }
+    /// Anlagenart und Expansionsorgan, die zum Kältemittel passen. Was schon passt, bleibt.
+    func anlageZu(_ n: String, _ profil: String, _ ventil: String) -> AnlageZu { (try? kern.frage("anlageZu", n, profil, ventil)) ?? AnlageZu(profil: profil, ventil: ventil) }
     func waehleMittel(_ n: String) {
-        m.n = n
+        if n != m.n {
+            let z = anlageZu(n, m.profil, m.ventil)
+            var x = m
+            x.n = n; x.profil = z.profil; x.ventil = z.ventil; x.befund = nil
+            m = x
+        }
         var z = d.einst.zuletzt.filter { $0 != n }
         z.insert(n, at: 0)
         d.einst.zuletzt = Array(z.prefix(6))
