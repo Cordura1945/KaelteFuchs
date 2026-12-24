@@ -108,7 +108,7 @@ extension Mittel {
     var warnZeichen: String? {
         switch gefahr {
         case "brennbar": "flame.fill"
-        case "nh3": "exclamationmark.triangle.fill"
+        case "nh3", "giftig": "exclamationmark.triangle.fill"
         case "co2": "gauge.with.dots.needle.100percent"
         default: nil
         }
@@ -336,24 +336,26 @@ struct MittelWahl: View {
                     Section { Picker("Anlagenart", selection: $modell.anlagenart) { ForEach(modell.profile) { Text($0.kurz).tag($0.id) } }.accessibilityIdentifier("anlagenart") } footer: { Text("Danach richtet sich, welche Werte als üblich gelten.") }
                 }
                 if suche.isEmpty { Section("Zuletzt benutzt") { ForEach(modell.d.einst.zuletzt, id: \.self) { zeile(modell.mittel($0)) } } }
-                Section(suche.isEmpty ? "Alle" : "Treffer") { ForEach(treffer) { zeile($0) } }
+                if suche.isEmpty {
+                    Section("Häufig") { ForEach(modell.mittel.filter { !$0.selten }) { zeile($0) } }
+                    Section("Selten und alt") { ForEach(modell.mittel.filter(\.selten)) { zeile($0) } }
+                } else { Section("Treffer") { ForEach(treffer) { zeile($0) } } }
                 if treffer.isEmpty { Text("Kein passendes Kältemittel in der Datenbank.").foregroundStyle(Farbe.leise) }
             }
-            .searchable(text: $suche, placement: .navigationBarDrawer(displayMode: .always), prompt: "454, Propan, A2L")
+            .searchable(text: $suche, placement: .navigationBarDrawer(displayMode: .always), prompt: "454, Propan, MP39")
             .navigationTitle("Kältemittel").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Schließen") { zu() } } }
         }
     }
     private var treffer: [Mittel] {
-        let q = suche.lowercased().trimmingCharacters(in: .whitespaces)
-        return q.isEmpty ? modell.mittel : modell.mittel.filter { "\($0.n) \($0.name) \($0.sk) \($0.n == "R744" ? "co2" : "")".lowercased().contains(q) }
+        modell.mittel.filter { $0.passt(suche) }
     }
     private func zeile(_ x: Mittel) -> some View {
         Button { nimm(x.n); zu() } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(x.name.isEmpty ? x.n : "\(x.n) \(x.name)").font(.ziffer(18, .headline)).foregroundStyle(Farbe.tinte)
-                    Text("\(x.sk), GWP \(zahl(x.gwp, x.gwp > 0 && x.gwp < 10 ? 2 : 0))").font(.subheadline).foregroundStyle(Farbe.leise)
+                    Text(x.kurzinfo).font(.subheadline).foregroundStyle(Farbe.leise)
                 }
                 Spacer()
                 if let z = x.warnZeichen { Image(systemName: z).foregroundStyle(Farbe.akzent) }

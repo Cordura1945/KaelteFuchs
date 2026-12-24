@@ -17,8 +17,8 @@ const DRUCK = { bar: 1, mbar: 1e-3, hpa: 1e-3, kpa: 1e-2, mpa: 10, psi: 0.068947
 const letzter = w => { for (let i = (w || []).length - 1; i >= 0; i--) { const v = w[i], z = typeof v.value === 'string' ? parseFloat(v.value) : v.value; if (/invalid|overrange|underrange|empty/i.test(v.status || '') || /^\s*[-–—]+\s*$/.test(v.description || '') || !ok(z) || Math.abs(z) > 1e6 || (z !== 0 && Math.abs(z) < 1e-30)) continue; return z; } return null; };
 const namenVon = k => [k.type?.name, k.type?.description, ...[...(k.additionalData || []), ...((k.values || [])[0]?.additionalData || [])].flatMap(a => [a?.description, a?.value, a?.name])].filter(x => typeof x === 'string').map(klar);
 const eigenschaft = (d, re) => { for (const p of [...(d.properties || []), ...(d.additionalMeasurementInformation || [])]) if (re.test(p.name || '')) { const v = (p.values || [])[0]; return klar(v?.value ?? v?.description ?? p.value ?? p.description); } return ''; };
-const knapp = s => s.toUpperCase().replace(/\(E\)$/, '').replace(/[^A-Z0-9]/g, '');
-X.mittelAus = s => { const q = knapp(String(s).replace(/\((?![EZ]\))[^)]*\)/gi, '')).replace(/^(CO2|KOHLENDIOXID)$/, 'R744').replace(/^(NH3|AMMONIAK)$/, 'R717').replace(/^PROPAN$/, 'R290'); return K.namen().find(n => knapp(n) === q) || null; };
+const knapp = s => s.toUpperCase().replace(/\([EZ]\)$/, '').replace(/[^A-Z0-9]/g, '');
+X.mittelAus = s => { const q = knapp(String(s).replace(/\((?![EZ]\))[^)]*\)/gi, '')).replace(/^(CO2|KOHLENDIOXID)$/, 'R744').replace(/^(NH3|AMMONIAK)$/, 'R717').replace(/^PROPAN$/, 'R290'); return K.namen().find(n => n.toUpperCase() === String(s).trim().toUpperCase()) || (q === 'R1336MZZ' ? 'R1336mzz(Z)' : null) || K.namen().find(n => knapp(n) === q) || null; };
 
 /** Liest einen TJF-Export und liefert Messwerte in den Feldern der App: Drücke als Überdruck in bar, Temperaturen in °C */
 X.testo = (roh, L = 1.01325) => {

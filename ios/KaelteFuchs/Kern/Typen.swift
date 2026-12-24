@@ -4,14 +4,23 @@ import Foundation
 
 nonisolated struct Mittel: Codable, Identifiable, Hashable, Sendable {
     struct Anteil: Codable, Hashable, Sendable { let s: String; let a: Double }
-    let n, name, sk, oel: String
-    let gwp, hfc, hfo, pg, Tmin, Tmax: Double
+    let n, name, handel, sk, oel, oz, ersatz, hinweis: String
+    let selten: Bool
+    let gwp, hfc, hfo, Tmin, Tmax: Double
+    /// Praktischer Grenzwert, nur wo ein Beleg vorliegt
+    let pg: Double?
     let zus: [Anteil]
     let Tc, pc, siede, tau: Double?
     let gefahr: String?
     let bitzer, honeywell: [Double]?
     var id: String { n }
     var gleit: Double { (tau ?? 0) - (siede ?? 0) }
+    /// Name oder Handelsname, Sicherheitsgruppe, GWP
+    var kurzinfo: String { [handel, sk, "GWP \(zahl(gwp, gwp > 0 && gwp < 10 ? 2 : 0))"].filter { !$0.isEmpty }.joined(separator: ", ") }
+    func passt(_ suche: String) -> Bool {
+        let q = suche.lowercased().replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "-", with: "")
+        return q.isEmpty || "\(n) \(name) \(handel) \(sk) \(n == "R744" ? "co2" : "")".lowercased().replacingOccurrences(of: " ", with: "").contains(q)
+    }
 }
 
 nonisolated struct DruckZeile: Codable, Identifiable, Sendable { let t, siede, tau: Double; var id: Double { t } }

@@ -28,7 +28,7 @@ json.dump([[t,rf,HA('H','T',t+273.15,'P',101325,'R',rf/100)/1000,HA('W','T',t+27
 uni=list(range(0x20,0x7f))+list(range(0xa0,0x100))+[0x2013,0x2014,0x201e,0x201c,0x2212,0x2026,0x2080,0x2082,0x20ac,0x2264,0x2265,0x0394,0x03b7,0x03c0,0x2248]
 out={}
 for w in('Regular','Bold'):
-    f=TTFont(f'/home/claude/ext/gf/ofl/b612/B612-{w}.ttf'); o=subset.Options(); o.layout_features=['kern','tnum','lnum']; o.hinting=False; o.name_IDs=['*']; s=subset.Subsetter(o); s.populate(unicodes=uni); s.subset(f); f.flavor='woff'; b=io.BytesIO(); f.save(b); open(f'b612-{w.lower()}.woff','wb').write(b.getvalue()); print(w,len(b.getvalue()))
+    f=TTFont(os.environ.get('B612','b612')+f'/B612-{w}.ttf'); o=subset.Options(); o.layout_features=['kern','tnum','lnum']; o.hinting=False; o.name_IDs=['*']; s=subset.Subsetter(o); s.populate(unicodes=uni); s.subset(f); f.flavor='woff'; b=io.BytesIO(); f.save(b); open(f'b612-{w.lower()}.woff','wb').write(b.getvalue()); print(w,len(b.getvalue()))
 # 3) Helvetica-Breiten (metrisch gleich: Liberation Sans)
 import glob
 for w,pat in(('n','LiberationSans-Regular.ttf'),('b','LiberationSans-Bold.ttf')):

@@ -1,5 +1,5 @@
 import ctypes as C, os
-L=C.CDLL('/home/claude/ext/build/libCoolProp.so')
+L=C.CDLL(os.environ.get('COOLPROP_LIB','./libCoolProp.so'))
 L.PropsSI.restype=C.c_double; L.PropsSI.argtypes=[C.c_char_p,C.c_char_p,C.c_double,C.c_char_p,C.c_double,C.c_char_p]
 L.HAPropsSI.restype=C.c_double; L.HAPropsSI.argtypes=[C.c_char_p]+[C.c_char_p,C.c_double]*3
 def P(o,a,x,b,y,f): return L.PropsSI(o.encode(),a.encode(),x,b.encode(),y,f.encode())

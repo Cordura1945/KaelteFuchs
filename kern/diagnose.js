@@ -110,9 +110,35 @@ K.zufall = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; 
 
 /* ---------- Diktat: gesprochene Messwerte lokal erkennen ---------- */
 const WORT = { pc: 'hochdruck|verfl(?:ü|ue)ssigungsdruck|druckseite|\\bhd\\b', p0: 'saugdruck|niederdruck|verdampfungsdruck|saugseite|\\bnd\\b', tH: 'hei(?:ß|ss)gas\\w*|druckgas\\w*|druckrohr\\w*', tS: 'sauggas\\w*|saugrohr\\w*|saugleitung\\w*', tF: 'fl(?:ü|ue)ssig\\w*', vl: 'vorlauf\\w*', rl: 'r(?:ü|ue)cklauf\\w*', se: 'au(?:ß|ss)en\\w*|umgebung\\w*', qe: 'raum\\w*|zelle\\w*', qa: 'ausblas\\w*|zuluft\\w*' };
+/* Kältemittel in Texten finden: Nummer, Name, Handelsname auf der Flasche. Das R darf nur bei Nummern mit Buchstaben fehlen. */
+K.STOFFNAMEN = { R290: 'Propan', R600a: 'Isobutan', R600: 'Butan', R717: 'Ammoniak', R744: 'Kohlendioxid', R1270: 'Propen', R170: 'Ethan', R1150: 'Ethylen', RE170: 'Dimethylether' };
+K.HANDEL = { R401A: 'MP39', R401B: 'MP66', R402A: 'HP80', R402B: 'HP81', R403B: 'Isceon 69L', R404A: 'HP62, FX70', R407F: 'Performax LT', R408A: 'FX10', R409A: 'FX56', R409B: 'FX57', R410A: 'AZ20', R413A: 'Isceon MO49', R417A: 'Isceon MO59', R422A: 'Isceon MO79', R422D: 'Isceon MO29', R424A: 'RS44', R426A: 'RS24', R427A: 'FX100', R428A: 'RS52', R434A: 'RS45', R437A: 'Isceon MO49 Plus', R438A: 'Isceon MO99', R442A: 'RS50', R448A: 'Solstice N40', R449A: 'Opteon XP40', R450A: 'Solstice N13', R452A: 'Opteon XP44', R452B: 'Opteon XL55', R453A: 'RS70', R454A: 'Opteon XL40', R454B: 'Opteon XL41', R454C: 'Opteon XL20', R455A: 'Solstice L40X', R463A: 'Opteon XP41', R466A: 'Solstice N41', R469A: 'WT69', R471A: 'Solstice N71', R507A: 'AZ50', R508B: 'Suva 95', R513A: 'Opteon XP10', R514A: 'Opteon XP30', R515B: 'Solstice N15', R516A: 'ARM42' };
+/* Wofür Gemische gedacht sind. Orientierung aus Herstellerangaben, keine Freigabe. */
+K.ERSATZ = { R401A: 'R12', R401B: 'R12, R500', R402A: 'R502', R402B: 'R502', R403B: 'R502', R408A: 'R502', R409A: 'R12', R409B: 'R12, R500', R413A: 'R12', R426A: 'R12', R437A: 'R12',
+  R417A: 'R22', R422B: 'R22', R422D: 'R22', R424A: 'R22', R427A: 'R22', R434A: 'R22', R438A: 'R22', R453A: 'R22', R421A: 'R22', R422A: 'R502, R404A', R428A: 'R502, R404A, R507A',
+  R407A: 'R404A, R507A', R407F: 'R404A, R507A', R407H: 'R404A, R507A', R442A: 'R404A, R507A', R448A: 'R404A, R507A', R449A: 'R404A, R507A', R452A: 'R404A, R507A', R460B: 'R404A, R507A',
+  R450A: 'R134a', R513A: 'R134a', R456A: 'R134a', R508B: 'R13, R503, R23', R508A: 'R13, R503, R23', R514A: 'R123' };
+/* Nur für Neuanlagen, weil brennbar oder mit anderen Drücken */
+K.NEUBAU = { R454C: 'R404A, R507A, R22', R455A: 'R404A, R507A', R454A: 'R404A, R507A', R457A: 'R404A, R507A', R465A: 'R404A, R507A', R516A: 'R134a', 'R1234yf': 'R134a', 'R1234ze(E)': 'R134a', R515B: 'R134a', R32: 'R410A', R452B: 'R410A', R454B: 'R410A', R459A: 'R410A', R447A: 'R410A', R466A: 'R410A', R463A: 'R410A', 'R1233zd(E)': 'R123', R469A: 'R23', R472A: 'R23' };
+K.HINWEIS = { R413A: 'A2, weil sich der brennbare Anteil R600a bei einem Leck anreichern kann.', R503: 'In ASHRAE 34 nicht eingestuft. Beide Bestandteile sind A1.' };
+const DB_ = n => K.mittel(n);
+K.ersatzText = n => { const fuer = t => Object.keys(t).filter(x => t[x].split(', ').includes(n)), um = fuer(K.ERSATZ), neu = fuer(K.NEUBAU), selbst = K.ERSATZ[n] || K.NEUBAU[n], o = [];
+  if (selbst) o.push(`${n} ist gedacht als Ersatz für ${selbst}${K.ERSATZ[n] ? '' : ', nur in dafür gebauten Anlagen'}.`); const geht = um.filter(x => !DB_(x).oz && (DB_(x).gwp < 2500 || DB_(x).sb < -70)), weg = um.filter(x => !geht.includes(x)); if (geht.length) o.push(`Gemische zum Umrüsten von ${n}-Anlagen: ${geht.join(', ')}.`); if (weg.length) o.push(`Früher üblich, heute nicht mehr als Neuware nachfüllbar: ${weg.join(', ')}.`); if (neu.length) o.push(`Nachfolger in Neuanlagen: ${neu.join(', ')}.`);
+  return o.length ? o.join(' ') + ' Vor dem Umrüsten Freigabe des Verdichterherstellers, Öl, Expansionsventil, Druckfestigkeit und Verbote prüfen.' : ''; };
+const kahl = n => n.toLowerCase().replace(/\((e|z)\)/, ''); let muster = null;
+const stoffmuster = () => muster ||= K.namen().map(n => { const iso = (n.match(/\((E|Z)\)/) || [])[1], k = kahl(n).slice(1), zahl = /^\d+$/.test(k), iz = iso ? iso.toLowerCase() : '';
+  /* Ohne Zusatz ist bei R1336mzz die übliche Form (Z) gemeint, sonst die einzige in der Liste */
+  return [n, new RegExp(`(^|[^a-zäöüß0-9])${zahl || /^e/.test(k) ? 'r[\\s-]?' : '(?:r[\\s-]?)?'}${k}${iz ? `(?:\\s?\\(${iz}\\)${n === 'R1336mzz(E)' ? '' : '|(?!\\s?\\([ez]\\))'})` : ''}(?![a-zäöüß0-9])`)]; });
+const handelsmuster = Object.entries(K.HANDEL).flatMap(([n, w]) => w.split(', ').map(x => [n, x])).sort((a, b) => b[1].length - a[1].length).map(([n, x]) => [n, new RegExp(`(^|[^a-zäöüß0-9])${x.toLowerCase().replace(/^(isceon|opteon|solstice|suva|performax) (?=[a-z]+\d|lt)/, '(?:$1 )?').replace(/([a-z])(\d)/g, '$1[\\s-]?$2')}(?![a-zäöüß0-9])`)]);
+K.stoffeIn = t => { let s = ' ' + t.toLowerCase().replace(/[\s-]?(\d{2,4})\s([a-h]|yf|ze|zd|mzz|ea|fa)(?![a-zäöüß])/g, ' $1$2') + ' '; const o = [];
+  for (const [n, re] of stoffmuster()) { const m = s.match(re); if (m) o.push([m.index, n]); }
+  for (const [n, w] of Object.entries(K.STOFFNAMEN)) { const m = s.match(new RegExp(`(^|[^a-zäöüß])${w.toLowerCase()}`)); if (m) o.push([m.index, n]); }
+  for (const [n, re] of handelsmuster) { const m = s.match(re); if (m) { o.push([m.index, n]); s = s.slice(0, m.index) + ' '.repeat(m[0].length) + s.slice(m.index + m[0].length); } }
+  if (/\bco2\b|co₂/.test(s) && !/äquivalent|äq/.test(s)) o.push([s.search(/co2|co₂/), 'R744']);
+  return [...new Set(o.sort((a, b) => a[0] - b[0]).map(x => x[1]))]; };
 K.diktat = txt => { let s = ' ' + txt.toLowerCase().replace(/(\d)\s*(?:komma|punkt)\s*(\d)/g, '$1,$2').replace(/(minus|−|–)\s*(?=\d)/g, '-').replace(/\bnull\b/g, '0') + ' '; const o = {};
-  const syn = { propan: 'R290', isobutan: 'R600a', ammoniak: 'R717', kohlendioxid: 'R744', co2: 'R744', propen: 'R1270' }; for (const k in syn) if (s.includes(k)) { o.n = syn[k]; s = s.replace(k, ' '); }
-  s = s.replace(/(^|[\s,;.(])r[\s-]?(\d{2,4})\s?(yf|ze(?:\s?\(e\))?|[a-f](?![a-zäöüß]))?(?!\d)/g, (m, v, z, b) => { const w = 'R' + z + (b || '').replace(/\s|\(e\)/g, ''), n = K.namen().find(x => x.toLowerCase().replace('(e)', '') === w.toLowerCase()); if (n) o.n = n; return n ? v + ' ' : m; });
+  const syn = { propan: 'R290', isobutan: 'R600a', ammoniak: 'R717', kohlendioxid: 'R744', co2: 'R744', propen: 'R1270', ethylen: 'R1150' }; for (const k in syn) if (s.includes(k)) { o.n = syn[k]; s = s.replace(k, ' '); }
+  s = s.replace(/(^|[\s,;.(])r[\s-]?(\d{2,4})\s?((?:yf|ze|zd|mzz|ea|fa)(?:\s?\([ez]\))?|[a-h](?![a-zäöüß]))?(?!\d)/g, (m, v, z, b) => { const w = ('r' + z + (b || '')).replace(/\s/g, ''), l = K.namen(), n = l.find(x => x.toLowerCase() === w) || (w === 'r1336mzz' ? 'R1336mzz(Z)' : l.find(x => kahl(x) === kahl(w))); if (n) o.n = n; return n ? v + ' ' : m; });
   for (const k in WORT) { const m = s.match(new RegExp('(?:' + WORT[k] + ')[^\\d-]{0,24}?(-?\\d+(?:[.,]\\d+)?)')); if (m) { o[k] = parseFloat(m[1].replace(',', '.')); s = s.slice(0, m.index) + ' | ' + s.slice(m.index + m[0].length); } } if (/blasen/.test(s)) o.glas = 'Blasen'; else if (/schauglas[^|]{0,12}klar/.test(s)) o.glas = 'klar'; return o; };
 
 /* ---------- Rechentrainer: Aufgaben mit Lösungsweg, gerechnet mit dem Kern ---------- */

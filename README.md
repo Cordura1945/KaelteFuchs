@@ -8,11 +8,11 @@
 
 | Bereich | Inhalt |
 |---|---|
-| **Messen** | Monteurhilfe für 27 Kältemittel: Drücke antippen, ziehen oder ansagen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
+| **Messen** | Monteurhilfe für 113 Kältemittel, auch alte und seltene: Drücke antippen, ziehen, ansagen oder aus testo Smart übernehmen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
 | **Störung** | Elf geführte Störungssuchen, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest |
-| **Werkzeug** | 18 Rechner, log-p-h-Diagramm, Einheiten, Bauteile, 21 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
+| **Werkzeug** | 18 Rechner, Magnetfeldtester für Magnetventile und Motoren, log-p-h-Diagramm, Einheiten, Bauteile, 21 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
 | **Anlagen** | Historie, QR-Code, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
-| **Fuchs** | Frage tippen, ansagen oder über Siri stellen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. |
+| **Fuchs** | Frage tippen, ansagen oder über Siri stellen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. Antworten lassen sich vorlesen. |
 
 Messen, Diagnose, Nachschlagen, Lernen und Berichte laufen ohne Netz und ohne Konto. Daten bleiben auf dem Gerät.
 
@@ -20,7 +20,7 @@ Messen, Diagnose, Nachschlagen, Lernen und Berichte laufen ohne Netz und ohne Ko
 
 1. **Rechenkern:** Zahlen stammen aus geprüften Funktionen und Stoffdatentabellen, nie aus einem Sprachmodell.
 2. **Nachschlagewerk:** Der Fuchs setzt seine Antwort aus geprüften Einträgen zusammen. Fehlt ein Beleg, sagt er das. Unbekannte Fehlercodes und Drehmomente rät er nicht.
-3. **Sprachmodell, nur als Helfer:** Es wählt bei unklarer Frage den passenden Eintrag aus und kann die Antwort auf Wunsch erklären. Sätze mit unbelegten Zahlen oder Codes blendet die App aus. Möglich sind Apples Modell auf dem Gerät oder ein eigener Dienst mit OpenAI-kompatibler Schnittstelle.
+3. **Sprachmodell, nur als Helfer:** Es wählt bei unklarer Frage den passenden Eintrag aus und kann die Antwort auf Wunsch erklären. Sätze mit unbelegten Zahlen oder Codes blendet die App aus. Möglich sind Apples Modell auf dem Gerät oder ein eigener Dienst mit OpenAI-kompatibler Schnittstelle. Versteht das Modell Bilder, bekommt es das Foto mit.
 
 Schutzeinrichtungen überbrücken und Kältemittel ablassen lehnt der Fuchs ab und zeigt den sicheren Weg.
 
@@ -61,4 +61,4 @@ Der Bau für echte Geräte wird bei jeder Änderung geprüft. Signieren und Hoch
 
 ## Quellen und Rechte
 
-Stoffdaten: berechnet mit CoolProp, abgeglichen mit Drucktabellen von Bitzer und Honeywell. Rechtsstand: Dezember 2026, Quellen stehen am jeweiligen Eintrag. Lizenzen und Rechte: [LIZENZEN.md](LIZENZEN.md).
+Stoffdaten: berechnet mit CoolProp, abgeglichen mit Angaben von Bitzer, Honeywell und Arkema. Zusammensetzung und Sicherheitsgruppen nach ASHRAE 34. Wie die Tabellen entstehen, steht in [daten](daten/README.md). Rechtsstand: Dezember 2026, Quellen stehen am jeweiligen Eintrag. Lizenzen und Rechte: [LIZENZEN.md](LIZENZEN.md).

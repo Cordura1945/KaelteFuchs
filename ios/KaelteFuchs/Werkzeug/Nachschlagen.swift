@@ -4,14 +4,23 @@ import SwiftUI
 struct MittelListe: View {
     @Environment(Modell.self) private var modell
     @State private var filter = "alle"
+    @State private var suche = ""
+    private var liste: [Mittel] { modell.mittel.filter { (filter == "alle" || (filter == "g" ? $0.gwp < 150 && $0.oz.isEmpty : $0.sk == filter)) && $0.passt(suche) } }
     var body: some View {
         List {
             Section { Auswahl(optionen: [("alle", "Alle"), ("A1", "A1"), ("A2L", "A2L"), ("A3", "A3"), ("g", "GWP unter 150")], gewaehlt: filter) { filter = $0 }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
-            ForEach(modell.mittel.filter { filter == "alle" || (filter == "g" ? $0.gwp < 150 && $0.n != "R22" : $0.sk == filter) }) { m in
-                NavigationLink(value: Ziel.mittel(m.n)) { HStack { Reihe(titel: m.name.isEmpty ? m.n : "\(m.n), \(m.name)", unter: "\(m.sk), GWP \(zahl(m.gwp, m.gwp > 0 && m.gwp < 10 ? 2 : 0))"); Spacer(); if let z = m.warnZeichen { Image(systemName: z).foregroundStyle(Farbe.akzent) } } }
-            }
+            gruppe("Häufig", liste.filter { !$0.selten })
+            gruppe("Selten und alt", liste.filter(\.selten))
+            if liste.isEmpty { Text("Kein passendes Kältemittel in der Datenbank.").foregroundStyle(Farbe.leise) }
         }
+        .searchable(text: $suche, placement: .navigationBarDrawer(displayMode: .always), prompt: "Nummer, Name oder Handelsname")
+        .autocorrectionDisabled()
         .navigationTitle("Kältemittel")
+    }
+    @ViewBuilder private func gruppe(_ titel: String, _ l: [Mittel]) -> some View {
+        if !l.isEmpty { Section(titel) { ForEach(l) { m in
+            NavigationLink(value: Ziel.mittel(m.n)) { HStack { Reihe(titel: m.name.isEmpty ? m.n : "\(m.n), \(m.name)", unter: m.kurzinfo); Spacer(); if let z = m.warnZeichen { Image(systemName: z).foregroundStyle(Farbe.akzent) } } }
+        } } }
     }
 }
 
@@ -25,7 +34,10 @@ struct MittelAnsicht: View {
         Seite(titel: n) {
             Text(m.name.isEmpty ? n : "\(n), \(m.name)").font(.titel).foregroundStyle(Farbe.tinte)
             if let g = m.gefahr, let x = modell.wissen.gefahr[g] { Gefahr(text: x) }
+            if !m.oz.isEmpty { Gefahr(text: m.oz) }
             Karte { ErgebnisListe(zeilen: zeilen(m)) }
+            if !m.hinweis.isEmpty { Text(m.hinweis).font(.subheadline).foregroundStyle(Farbe.leise) }
+            if !m.ersatz.isEmpty { Text(m.ersatz).font(.subheadline).foregroundStyle(Farbe.leise) }
             if m.gleit > 0.4 { Text("Gemisch mit Gleit: Überhitzung mit dem Taupunkt, Unterkühlung mit dem Siedepunkt rechnen. Nur flüssig füllen.").font(.subheadline).foregroundStyle(Farbe.leise) }
             Button("Damit messen") { modell.waehleMittel(n); nav.zu(.messen) }.buttonStyle(.haupt)
             HStack(spacing: 10) {
@@ -52,7 +64,7 @@ struct MittelAnsicht: View {
         if let s = m.siede { o.append(Zeile(l: "Siedepunkt bei 1013 mbar", t: zahl(s), e: "°C")) }
         if m.gleit > 0.3 { o.append(Zeile(l: "Temperaturgleit", t: zahl(m.gleit), e: "K")) }
         if let a = m.Tc, let b = m.pc { o.append(Zeile(l: "Kritischer Punkt", t: "\(zahl(a)) °C, \(zahl(b)) bar", e: "")) }
-        o.append(Zeile(l: "Praktischer Grenzwert", t: zahl(m.pg * 1000, m.pg < 0.01 ? 2 : 0), e: "g/m³"))
+        if let pg = m.pg { o.append(Zeile(l: "Praktischer Grenzwert", t: zahl(pg * 1000, pg < 0.01 ? 2 : 0), e: "g/m³")) }
         o.append(Zeile(l: "Übliche Öle", t: m.oel, e: ""))
         if m.hfc > 0 { o.append(Zeile(l: "Kontrollpflicht ab (5 t CO₂-Äq.)", t: zahl(5000 / m.hfc, 2), e: "kg")) }
         if m.hfo > 0 { o.append(Zeile(l: "Kontrollpflicht ab (1 kg HFO)", t: zahl(1 / m.hfo, 2), e: "kg")) }
@@ -62,7 +74,8 @@ struct MittelAnsicht: View {
         var s = "Stoffdaten: CoolProp 8.2. "
         if let b = m.bitzer, let x = m.siede, let y = m.tau { s += "Siede- und Taupunkt bei 1013 mbar weichen höchstens \(zahl(max(0.1, abs(x - b[0]), abs(y - b[1])))) K von der BITZER-Liste A-540 ab. " }
         if let h = m.honeywell { s += "Gegen die Honeywell-Drucktabelle: Siedepunkt bis \(zahl(h[0])) K, Taupunkt bis \(zahl(h[1])) K Unterschied. " }
-        return s + (m.n == "R22" ? "GWP nach IPCC AR4. " : "GWP nach Verordnung (EU) 2024/573. ") + "Grenzwert und Öle: BITZER A-540."
+        s += m.oz.isEmpty ? "GWP nach Verordnung (EU) 2024/573. " : "GWP nach IPCC AR4. "
+        return s + "Zusammensetzung und Sicherheitsgruppe nach ASHRAE 34. " + (m.pg == nil ? "Für den praktischen Grenzwert fehlt ein Beleg, deshalb steht hier keiner. " : "Grenzwert: BITZER A-540. ") + "Öle sind die übliche Zuordnung, maßgeblich ist der Verdichterhersteller."
     }
 }
 
@@ -282,6 +295,7 @@ struct DatenAnsicht: View {
                 }
                 .frame(maxWidth: .infinity)
             }
+            Text("Alte Gemische wie R401A, R402A, R408A und R409A sind zusätzlich mit der Drucktabelle von Arkema abgeglichen: höchstens 0,3 K Unterschied. Zusammensetzungen nach ASHRAE 34.").font(.subheadline).foregroundStyle(Farbe.leise)
             Text("Bei R454A und R454C liegt der Taupunkt 0,6 bis 1,1 K über der Honeywell-Tabelle, weil ein neueres Gemischmodell verwendet wird. Die Überhitzung fällt dadurch um denselben Betrag kleiner aus.").font(.subheadline).foregroundStyle(Farbe.leise)
             VStack(alignment: .leading, spacing: 6) {
                 Link("CoolProp", destination: URL(string: "https://github.com/CoolProp/CoolProp")!)
