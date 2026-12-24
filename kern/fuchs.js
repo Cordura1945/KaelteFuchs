@@ -148,7 +148,7 @@ const codeNorm = c => c.toUpperCase().replace(/[\s.]/g, '').replace(/-(\d)$/, '-
 /* So fragt die App selbst nach einem Code, zum Beispiel „Carel MPXPRO E1“ */
 A.codeText = (h, code) => `${h.hersteller.split(' ')[0]} ${h.kurz} ${einzeln(code)[0]}`;
 /* Nächster Schritt zu einer Codebedeutung. Bei mehreren Bedeutungen nur, wenn alle zum selben Schritt führen */
-A.codeHilfe = texte => { const l = texte.map(t => { const n = K.norm(t); return W.CODEHILFE.find(x => x[0].test(n)); }); return l.length && l[0] && l[0][1] && l.every(x => x === l[0]) ? { text: l[0][1], ids: l[0][2], gefahr: l[0][3] ? [l[0][3]] : [] } : null; };
+A.codeHilfe = texte => { const l = texte.map(t => { const n = K.norm(t); return W.CODEHILFE.find(x => x[0].test(n)); }); const gr = x => x && (x[4] || x); if (!l.length || !l[0]?.[1] || !l.every(x => gr(x) === gr(l[0]))) return null; const [, text, ids, g] = l.reduce((a, b) => b[1].length > a[1].length ? b : a); return { text, ids, gefahr: g ? [g] : [] }; };
 /* Einträge „Parameter: …“ stehen in derselben Liste, gelten aber nur, wenn die Baureihe genannt ist */
 function PARAM(t) { return /^Parameter: /.test(t); }
 /* „u1…u5“ steht in der Liste als eine Zeile und wird zum Vergleichen aufgelöst */

@@ -496,7 +496,7 @@ W.RECHT = [
 ];
 
 /* ---------- Fehlercodes: nur aus Originalunterlagen, mit Dokumentnummer ---------- */
-/* Was nach der Bedeutung eines Codes zu tun ist. Eigene Hinweise, nicht aus der Anleitung: [Bedeutung (vereinheitlicht), nächster Schritt, Einträge, Gefahr]. Der erste Treffer zählt. */
+/* Was nach der Bedeutung eines Codes zu tun ist. Eigene Hinweise, nicht aus der Anleitung: [Bedeutung (vereinheitlicht), nächster Schritt, Einträge, Gefahr, Gruppe]. Der erste Treffer zählt. */
 W.CODEHILFE = [
   [/^(parameter|status)|kein alarm|\binformation|reinigung aktiv|standby|nicht abgeschlossen|vorgewaermt|leistungseinstellung/, null],
   [/durchfluss/, 'Wasserseite prüfen: Filter, Pumpe, Luft im Wasser, geschlossene Ventile.', ['bauteil:schmutzfaenger', 'liste:wp']],
@@ -505,7 +505,8 @@ W.CODEHILFE = [
   [/druckschalter (gestoert|auffaellig)/, 'Druck messen. Liegt er im normalen Bereich, Schalter, Stecker und Kabel prüfen. Nicht überbrücken.', ['bauteil:druckschalter', 'bauteil:nds'], 'strom'],
   [/(hoch|nieder)drucksensor|verdampferdruck auffaellig/, 'Druck mit der Monteurhilfe messen und mit der Anzeige vergleichen. Weicht er ab, Stecker und Druckgeber prüfen.', ['bauteil:druckgeber', 'rechner:geber']],
   [/inverter(?!verdichter)|kuehlkoerper (des|zu)|schaltkasten|gleichstrom|rotorlage|strommessung|stromsensor|(?<!uhren)platine/, 'Kühlkörper und Lüfter ansehen. Spannungsfrei schalten und die Entladezeit abwarten, dann Stecker und Klemmen prüfen.', ['bauteil:fu'], 'strom'],
-  [/fuehlerfehler|fuehler falsch|(fuehler|thermistor)\b.*(gestoert|defekt|auffaellig)/, 'Fühler vom Regler abklemmen, Widerstand messen und mit der Temperatur vergleichen, beim Druckgeber das Signal. Passt es, Klemmen, Kabel und den eingestellten Fühlertyp prüfen.', ['rechner:fuehler', 'pfad:regler', 'bauteil:druckgeber']],
+  [/(raum|abtau|verdampfer|luft|regel|temperatur|vorlauf|ruecklauf|wasser|speicher|heissgas|sauggas|fluessigkeits)fuehler\b.*(gestoert|defekt|auffaellig)|fuehler \d gestoert.*fuehler|fuehler am |thermistor|fuehlerfehler/, 'Fühler vom Regler abklemmen, Widerstand messen und mit der Temperatur vergleichen. Passt er, Klemmen, Kabel und den eingestellten Fühlertyp prüfen.', ['rechner:fuehler', 'pfad:regler'], null, 'fuehler'],
+  [/fuehler falsch|fuehler\b.*(gestoert|defekt|auffaellig)/, 'Fühler vom Regler abklemmen, Widerstand messen und mit der Temperatur vergleichen, beim Druckgeber das Signal. Passt es, Klemmen, Kabel und den eingestellten Fühlertyp prüfen.', ['rechner:fuehler', 'pfad:regler', 'bauteil:druckgeber'], null, 'fuehler'],
   [/verfluessigungstemperatur zu niedrig/, 'Bei Kälte im Freien die Regelung des Verflüssigers prüfen: Drehzahlregler oder Winterregler.', ['thema:winter', 'bauteil:drehzahl']],
   [/hochdruck|verfluessiger|verfluessigungstemperatur/, 'Hochdruck messen. Luftweg, Lamellen und Lüfter ansehen, bei Wasser den Durchfluss.', ['pfad:hd', 'bauteil:verfluessiger']],
   [/niederdruck|saugdruck|kaeltemittelmangel|verdampfungstemperatur zu niedrig/, 'Saugdruck und Überhitzung messen. Hohe Überhitzung spricht für zu wenig Kältemittel oder einen Engpass, niedrige für zu wenig Wärme am Verdampfer.', ['pfad:nd', 'thema:ueberhitzung']],

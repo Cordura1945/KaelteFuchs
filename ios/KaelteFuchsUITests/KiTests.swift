@@ -49,6 +49,7 @@ final class KiTests: Rolle {
         zurueck()
         reiter("Messen")
         tippe("einstellungen")
+        app.swipeUp(velocity: 500)
         siehe("Eigener KI-Dienst")
         bild("k6-einstellungen")
         app.swipeUp(velocity: 500)
