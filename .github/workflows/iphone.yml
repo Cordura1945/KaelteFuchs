@@ -18,7 +18,7 @@ jobs:
           T: ${{ github.token }}
         run: |
           erg="$RUNNER_TEMP/erg-Geraet"; mkdir -p "$erg"; stand=success; P="$RUNNER_TEMP/KaelteFuchs.xcarchive"
-          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
+          xcodebuild archive -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination 'generic/platform=iOS' -archivePath "$P" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$(date -u +%y%m%d.%H%M) > "$RUNNER_TEMP/geraet.log" 2>&1 || stand=failure
           grep -hE "error:|FAILED|SUCCEEDED|warning:" "$RUNNER_TEMP/geraet.log" | sort -u | head -80 > "$erg/bau.txt" || true
           A="$P/Products/Applications/KaelteFuchs.app"
           for d in kern.js diagnose.js wissen.js fuchs.js bericht.js messgeraet.js bruecke.js stoffdaten.json PrivacyInfo.xcprivacy Assets.car B612-Regular.ttf Metadata.appintents; do [ -e "$A/$d" ] || { echo "fehlt im Paket: $d" >> "$erg/bau.txt"; stand=failure; }; done
