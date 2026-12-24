@@ -24,7 +24,7 @@
 ["Fühler vom Expansionsventil wo befestigen","bauteil:tev|thema:expansion"],
 ["Wie messe ich die Unterkühlung?","thema:unterkuehlung"],
 ["Wie viel Mikron muss das Vakuum haben?","thema:vakuum|rechner:vakuum"],
-["Wie hoch muss der Prüfdruck sein?","rechner:drucktest|liste:inbetrieb|recht"],
+["Wie hoch muss der Prüfdruck sein?","fest:herstellerwert|rechner:drucktest"],
 ["Bördelgerät richtig benutzen","thema:boerdeln"],
 ["Welche Handschuhe und Brille brauche ich beim Kältemittel?","thema:absaugen|recht:dguv|liste:brennbar|nichts"],
 ["Leere Kältemittelflaschen zurückgeben","thema:absaugen"],

@@ -9,11 +9,11 @@
 ["Anlage pumpt ab, startet aber nicht wieder","pfad:start|pfad:nd|bauteil:magnetventil|ursache"],
 ["Verdampferlüfter dreht falsch herum","ursache:eis:e_luft|ursache|bauteil:verdampfer|pfad:eis|thema:motor"],
 ["Klimaanlage im Büro ist zu laut","pfad:laut|ursache:laut"],
-["Wie oft muss die Klimaanlage gewartet werden?","liste:wartung|recht:fgas"],
+["Wie oft muss die Klimaanlage gewartet werden?","fest:herstellerwert|liste:wartung"],
 ["Rohrleitung richtig dämmen","rechner:tau|thema:luft|ursache:heissgas:e_daemm"],
 ["Was mache ich mit altem Kältemittel?","thema:absaugen"],
-["Welche Überhitzung ist normal?","thema:ueberhitzung"],
-["Mit wie viel bar drücke ich ab?","rechner:drucktest"],
+["Welche Überhitzung ist normal?","fest:direkt|thema:ueberhitzung"],
+["Mit wie viel bar drücke ich ab?","fest:herstellerwert|rechner:drucktest"],
 ["Unterschied zwischen R32 und R410A","mittel:R32|berechnet"],
 ["Was ist ein Booster?","thema:co2trans"],
 ["Heißgasabtauung erklären","bauteil:abtauung|thema:abtauen"],
@@ -27,6 +27,6 @@
 ["Wärmepumpe zu laut für den Nachbarn","pfad:laut|ursache:laut"],
 ["Frostschutzstörung am Plattentauscher","bauteil:pwt|ursache|pfad:nd"],
 ["Raumfühler zeigt Quatsch an","bauteil:druckgeber|ursache:leistung:e_fuehler|rechner:fuehler"],
-["Leitungslänge zu groß, muss ich nachfüllen?","rechner:fuellung|thema:fuellen"],
-["Was bedeutet A2L?","liste:brennbar|recht|thema|berechnet"]
+["Leitungslänge zu groß, muss ich nachfüllen?","fest:herstellerwert|rechner:fuellung"],
+["Was bedeutet A2L?","fest:direkt"]
 ]
