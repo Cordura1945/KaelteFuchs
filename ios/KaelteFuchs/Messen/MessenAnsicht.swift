@@ -321,7 +321,7 @@ struct MittelWahl: View {
         NavigationStack {
             List {
                 if mitAnlagenart, suche.isEmpty {
-                    Section { Picker("Anlagenart", selection: $modell.anlagenart) { ForEach(modell.profile) { Text($0.name).tag($0.id) } }.accessibilityIdentifier("anlagenart") } footer: { Text("Danach richtet sich, welche Werte als üblich gelten.") }
+                    Section { Picker("Anlagenart", selection: $modell.anlagenart) { ForEach(modell.profile) { Text($0.kurz).tag($0.id) } }.accessibilityIdentifier("anlagenart") } footer: { Text("Danach richtet sich, welche Werte als üblich gelten.") }
                 }
                 if suche.isEmpty { Section("Zuletzt benutzt") { ForEach(modell.d.einst.zuletzt, id: \.self) { zeile(modell.mittel($0)) } } }
                 Section(suche.isEmpty ? "Alle" : "Treffer") { ForEach(treffer) { zeile($0) } }
