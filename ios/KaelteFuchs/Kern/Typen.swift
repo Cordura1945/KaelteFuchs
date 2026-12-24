@@ -159,7 +159,19 @@ nonisolated struct Auftrag: Codable, Sendable {
     let quellen: [Beleg]
 }
 nonisolated struct Beleg: Codable, Hashable, Identifiable, Sendable { let nr: Int; let typ, titel: String; let ziel: Verweis; var id: Int { nr } }
-nonisolated struct OhneKI: Codable, Sendable { let text: String; let quellen: [Beleg] }
+/// Antwort aus geprüften Sätzen und berechneten Zahlen, ohne Sprachmodell
+nonisolated struct Antwort: Codable, Sendable {
+    struct Folge: Codable, Hashable, Sendable { let t, pfad, knoten: String }
+    var art = "nichts", text = "Dazu steht nichts im Nachschlagewerk."
+    var quellen: [Beleg] = []
+    var fragen: [Folge] = []
+    var gefahr: [String] = []
+    /// Mehrere Einträge kommen infrage. Dann darf ein Sprachmodell auswählen.
+    var unsicher = false
+    var uebernehmen: Messung?
+}
+nonisolated struct Wahlauftrag: Codable, Sendable { let ids: [String]; let system, prompt: String }
+nonisolated struct Bereinigt: Codable, Sendable { let text: String; let weg: [String] }
 
 nonisolated struct Typenschild: Codable, Equatable, Sendable {
     var hersteller, n, modell, serie, baujahr, spannung: String?

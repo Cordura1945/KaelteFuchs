@@ -3,7 +3,7 @@ name: KI-Modell
 on:
   push:
     branches: [main]
-    paths: ['kern/fuchs.js', 'kern/tests/ki.mjs', '.github/workflows/ki.yml']
+    paths: ['kern/tests/ki.mjs', '.github/workflows/ki.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,11 +13,11 @@ concurrency:
 jobs:
   pruefstand:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        modell: ['ministral-3:3b', 'qwen3:4b', 'granite4:3b']
+        modell: ['ministral-3:3b', 'qwen3:4b', 'granite4:3b', 'qwen3:8b', 'ministral-3:14b', 'gpt-oss:20b']
     steps:
       - uses: actions/checkout@v4
       - name: Modell laden

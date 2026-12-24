@@ -66,7 +66,7 @@ struct PfadAnsicht: View {
         Karte { Label("So bestätigst du es", systemImage: "checklist.checked").font(.headline).foregroundStyle(Farbe.tinte); Text(k.p ?? "") }
         Karte { Label("Das ist zu tun", systemImage: "wrench.adjustable").font(.headline).foregroundStyle(Farbe.tinte); Text(k.t ?? "") }
         Button("An einer Anlage notieren") { anlagenWahl = true }.buttonStyle(.haupt)
-        Button("Den Fuchs dazu fragen") { nav.fragFuchs("\(p.titel). \(spur.isEmpty ? "" : "Bisher geprüft: \(spur.joined(separator: ", ")). ")Verdacht: \(u). Wie gehe ich jetzt am besten vor?") }.buttonStyle(.neben)
+        Verwandt(text: u)
     }
     private func waehle(_ z: String) {
         if z.hasPrefix("@") { nav.geh(.pfad(String(z.dropFirst()))) } else if z == "#messen" { nav.geh(.auswertung) } else { withAnimation(.snappy) { weg.append(z) } }

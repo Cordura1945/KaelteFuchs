@@ -35,6 +35,7 @@ enum Ziel: Hashable {
         case "einheiten": .einheiten
         case "stillstand": .stillstand
         case "kenn": .kenn
+        case "auswertung": .auswertung
         case "simulator": .simulator
         case "quiz": .quizwahl
         case "trainer": .trainer

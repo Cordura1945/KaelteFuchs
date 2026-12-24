@@ -57,6 +57,7 @@ final class AzubiTests: Rolle {
         bild("a16-bauteil")
         zurueck(); sleep(1); zurueck(); sleep(1)
         tippe("themen")
+        for _ in 0..<6 where !app.staticTexts["Schaltplan lesen"].firstMatch.exists { app.swipeUp(velocity: 900) }
         app.staticTexts["Schaltplan lesen"].firstMatch.tap()
         siehe("Ruhezustand")
         bild("a17-thema")

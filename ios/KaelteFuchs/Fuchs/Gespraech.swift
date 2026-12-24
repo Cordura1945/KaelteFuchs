@@ -1,14 +1,21 @@
 import SwiftUI
 import Observation
 
-/// Führt das Gespräch: Fakten sammeln, Modell formulieren lassen, Antwort prüfen
+/// Führt das Gespräch. Zuerst kommt immer die geprüfte Antwort aus dem Kern.
+/// Ein Sprachmodell darf auswählen, wenn mehrere Einträge infrage kommen, und auf Wunsch erklären.
 @Observable final class Gespraech {
     static let gemeinsam = Gespraech()
     var laufend = ""
     var laeuft = false
+    /// Nachricht, zu der gerade eine Erklärung entsteht
+    var erklaert: String?
+    /// Wie lange das Modell zum Auswählen Zeit hat
+    @ObservationIgnored var frist: Duration = .seconds(12)
     @ObservationIgnored private var lauf: Task<Void, Never>?
+    /// Fotos der letzten Fragen, nur solange die App läuft
+    @ObservationIgnored private var fotos: [String: (bild: CGImage?, text: String)] = [:]
 
-    /// Welches Modell antwortet? nil heißt: nur Nachschlagewerk
+    /// Welches Modell hilft? nil heißt: nur Nachschlagewerk
     static func modell(_ e: Einstellungen) -> (any Sprachmodell)? {
         switch e.ki {
         case "aus": nil
@@ -21,44 +28,55 @@ import Observation
         return DienstModell(basis: u, modell: e.dienstModell, schluessel: Schluesselbund.lies())
     }
     static func status(_ e: Einstellungen) -> String {
-        if let m = modell(e) { return m is AppleModell ? AppleModell.warum(.bereit) : "Antwortet mit \(m.name)." }
-        if e.ki == "aus" { return "KI ist ausgeschaltet. Antworten kommen aus dem Nachschlagewerk." }
-        return AppleModell.warum(AppleModell.zustand) + " Bis dahin antwortet das Nachschlagewerk."
+        if let m = modell(e) { return m is AppleModell ? AppleModell.warum(.bereit) : "Antworten kommen aus dem Nachschlagewerk, erklären hilft \(m.name)." }
+        if e.ki == "aus" { return "Antworten kommen aus Rechenkern und Nachschlagewerk, ohne KI und ohne Netz." }
+        return "Antworten kommen aus Rechenkern und Nachschlagewerk. " + AppleModell.warum(AppleModell.zustand)
     }
 
     func frage(_ text: String, _ m: Modell) {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !laeuft, !t.isEmpty || m.anhang != nil else { return }
-        let bild = m.anhang?.verkleinertFuerText().cgImage, foto = m.anhangText, hat = m.anhang != nil
-        let fr = t.isEmpty ? "Was erkennst du auf dem Foto, und was ist für mich wichtig?" : t
-        m.d.chat.append(Nachricht(rolle: "nutzer", text: fr, foto: hat))
+        let foto = m.anhangText, hat = m.anhang != nil, bild = m.anhang?.verkleinertFuerText().cgImage
+        let fr = t.isEmpty ? "Was erkennst du auf dem Foto?" : t
+        let n = Nachricht(rolle: "nutzer", text: fr, foto: hat)
+        if hat { fotos[n.id] = (bild, foto) }
+        m.d.chat.append(n)
         m.anhang = nil
         m.anhangText = ""
-        guard let modell = Self.modell(m.d.einst) else { ohne(fr, foto, m); return }
+        let a = m.antwort(fr, foto: foto, hatFoto: hat)
+        guard a.unsicher, !hat, let modell = Self.modell(m.d.einst), let w = m.wahlauftrag(fr) else { zeige(a, m); return }
+        laeuft = true
+        lauf = Task {
+            let wahl: [String] = await modell.waehle(w, frist: frist).flatMap { try? m.kern.frage("wahlErgebnis", $0, w.ids) } ?? []
+            if !Task.isCancelled { zeige(wahl.isEmpty ? a : m.antwort(fr, gewaehlt: wahl), m, wahl: wahl.isEmpty ? nil : modell.name) }
+            laeuft = false
+        }
+    }
+    private func zeige(_ a: Antwort, _ m: Modell, wahl: String? = nil) {
+        m.d.chat.append(Nachricht(rolle: "fuchs", text: a.text, belege: a.quellen, modell: wahl.map { "Ausgewählt mit \($0)" } ?? "", art: a.art, fragen: a.fragen.isEmpty ? nil : a.fragen, gefahr: a.gefahr.isEmpty ? nil : a.gefahr, uebernehmen: a.uebernehmen))
+        if m.d.chat.count > 60 { m.d.chat.removeFirst(m.d.chat.count - 60) }
+    }
+
+    /// Freie Erklärung zur geprüften Antwort. Sätze mit unbelegten Angaben werden ausgeblendet.
+    func erklaere(_ id: String, _ m: Modell) {
+        guard !laeuft, let i = m.d.chat.firstIndex(where: { $0.id == id }), i > 0, let modell = Self.modell(m.d.einst) else { return }
+        let fr = m.d.chat[i - 1].text, vor = Array(m.d.chat.prefix(i - 1)), foto = fotos[m.d.chat[i - 1].id]
         laeuft = true
         laufend = ""
+        erklaert = id
         lauf = Task {
+            func setze(_ f: (inout Nachricht) -> Void) { if let k = m.d.chat.firstIndex(where: { $0.id == id }) { f(&m.d.chat[k]) } }
             do {
-                let a = try m.auftrag(fr, klein: modell.klein, foto: foto)
-                var antwort = ""
-                for try await teil in modell.antworte(a, bild: modell.sieht ? bild : nil) { antwort = teil; laufend = teil }
-                let offen: [String] = (try? m.kern.frage("pruefe", antwort, a.grundlage)) ?? []
-                let genannt: [Beleg] = (try? m.kern.frage("belege", antwort, a.quellen)) ?? []
-                m.d.chat.append(Nachricht(rolle: "fuchs", text: antwort, belege: genannt.isEmpty ? Array(a.quellen.prefix(3)) : genannt, ungeprueft: offen, modell: modell.name))
-            } catch is CancellationError {
-                if !laufend.isEmpty { m.d.chat.append(Nachricht(rolle: "fuchs", text: laufend + "\n\n(angehalten)", modell: modell.name)) }
-            } catch {
-                m.d.chat.append(Nachricht(rolle: "hinweis", text: error.localizedDescription + " Hier ist, was das Nachschlagewerk dazu hat:"))
-                ohne(fr, foto, m)
-            }
-            if m.d.chat.count > 60 { m.d.chat.removeFirst(m.d.chat.count - 60) }
+                let a = try m.auftrag(fr, klein: modell.klein, foto: foto?.text ?? "", hatFoto: m.d.chat[i - 1].foto, vor: vor)
+                var roh = ""
+                for try await teil in modell.antworte(a, bild: modell.sieht ? foto?.bild : nil) { roh = teil; laufend = teil }
+                let b: Bereinigt = try m.kern.frage("bereinige", roh, a.grundlage)
+                setze { $0.ki = b.text.isEmpty ? "Die Erklärung enthielt nur Angaben ohne Beleg und ist deshalb ausgeblendet." : b.text; $0.weg = b.weg.isEmpty ? nil : b.weg; $0.modell = modell.name }
+            } catch is CancellationError {} catch { setze { $0.ki = error.localizedDescription } }
             laufend = ""
+            erklaert = nil
             laeuft = false
         }
     }
     func anhalten() { lauf?.cancel() }
-    private func ohne(_ f: String, _ foto: String, _ m: Modell) {
-        let o = m.ohneKI(f, foto: foto)
-        m.d.chat.append(Nachricht(rolle: "fuchs", text: o.text, belege: o.quellen, modell: "Nachschlagewerk"))
-    }
 }

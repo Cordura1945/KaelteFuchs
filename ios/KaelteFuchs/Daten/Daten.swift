@@ -103,7 +103,15 @@ nonisolated struct Nachricht: Codable, Identifiable, Equatable, Sendable {
     var ungeprueft: [String] = []
     var modell = ""
     var foto = false
-    static func == (a: Nachricht, b: Nachricht) -> Bool { a.id == b.id && a.text == b.text && a.ungeprueft == b.ungeprueft }
+    var art: String?
+    var fragen: [Antwort.Folge]?
+    var gefahr: [String]?
+    var uebernehmen: Messung?
+    /// Freie Erklärung eines Sprachmodells, von der geprüften Antwort getrennt
+    var ki: String?
+    /// Angaben, die das Modell ohne Beleg gemacht hat. Die Sätze sind ausgeblendet.
+    var weg: [String]?
+    static func == (a: Nachricht, b: Nachricht) -> Bool { a.id == b.id && a.text == b.text && a.ki == b.ki }
 }
 
 nonisolated struct Einstellungen: Codable, Equatable, Sendable {

@@ -48,13 +48,7 @@ struct ChatAnsicht: View {
                 LazyVStack(alignment: .leading, spacing: 16) {
                     Text(Gespraech.status(modell.d.einst)).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                     ForEach(modell.d.chat) { n in blase(n).id(n.id) }
-                    if gespraech.laeuft {
-                        VStack(alignment: .leading, spacing: 10) {
-                            if !gespraech.laufend.isEmpty { AntwortText(text: gespraech.laufend) }
-                            HStack(spacing: 10) { ProgressView(); Text("Der Fuchs überlegt").font(.subheadline).foregroundStyle(.secondary) }
-                        }
-                        .accessibilityIdentifier("laeuft")
-                    }
+                    if gespraech.laeuft, gespraech.erklaert == nil { HStack(spacing: 10) { ProgressView(); Text("Der Fuchs sucht den passenden Eintrag").font(.subheadline).foregroundStyle(.secondary) }.accessibilityIdentifier("laeuft") }
                     Color.clear.frame(height: 1).id("ende")
                 }
                 .padding(16).frame(maxWidth: 720).frame(maxWidth: .infinity)
@@ -68,8 +62,8 @@ struct ChatAnsicht: View {
         .navigationTitle("Der Fuchs").navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.hidden, for: .tabBar)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Mehr", systemImage: "ellipsis") { Toggle("Messwerte mitgeben", isOn: Bindable(modell).d.einst.messwerteMitgeben); Button("Neues Gespräch", systemImage: "square.and.pencil") { gespraech.anhalten(); modell.d.chat = [] }; Button("KI-Einstellungen", systemImage: "gearshape") { nav.geh(.einstellungen) } } } }
-        .sheet(isPresented: $fotoWahl) { NavigationStack { Seite(titel: "Foto zur Frage") { Text("Der Text auf dem Foto wird auf dem Gerät gelesen und dem Fuchs mitgegeben.").foregroundStyle(.secondary); BildQuelle { u in fotoWahl = false; modell.anhang = u; Task { modell.anhangText = await Texterkennung.lies(u) } } }.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { fotoWahl = false } } } }.presentationDetents([.medium]) }
-        .sheet(item: $sichern) { n in AnlagenWahl { a in modell.lege(Eintrag(anlage: a, art: "notiz", datum: modell.heute, text: "Fuchs (KI, ungeprüft): \(n.text)")); melder.zeige("An der Anlage gespeichert") } }
+        .sheet(isPresented: $fotoWahl) { NavigationStack { Seite(titel: "Foto zur Frage") { Text("Der Text auf dem Foto wird auf dem Gerät gelesen: Typenschild, Reglermeldung oder Schaltplan.").foregroundStyle(.secondary); BildQuelle { u in fotoWahl = false; modell.anhang = u; Task { modell.anhangText = await Texterkennung.lies(u) } } }.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { fotoWahl = false } } } }.presentationDetents([.medium]) }
+        .sheet(item: $sichern) { n in AnlagenWahl { a in modell.lege(Eintrag(anlage: a, art: "notiz", datum: modell.heute, text: n.text)); melder.zeige("An der Anlage gespeichert") } }
     }
 
     @ViewBuilder private func blase(_ n: Nachricht) -> some View {
@@ -81,12 +75,38 @@ struct ChatAnsicht: View {
         default:
             VStack(alignment: .leading, spacing: 12) {
                 AntwortText(text: n.text).accessibilityIdentifier("antwort")
-                if !n.ungeprueft.isEmpty { Gefahr(text: "Nicht aus den geprüften Daten: \(n.ungeprueft.joined(separator: ", ")). Sieh dafür in der Herstellerunterlage nach.") }
+                if let f = n.fragen { VStack(spacing: 8) { ForEach(f, id: \.self) { x in Button { nav.geh(.ergebnis(x.pfad, x.knoten)) } label: { HStack { Text(x.t).font(.headline).multilineTextAlignment(.leading); Spacer(); Image(systemName: "chevron.right").foregroundStyle(.secondary) }.foregroundStyle(Farbe.tinte).padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 52).background(Farbe.karte, in: .rect(cornerRadius: 14)).contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("folge-\(x.pfad)-\(x.knoten)") } } }
+                if let w = n.uebernehmen { Button("Werte in „Messen“ übernehmen", systemImage: "gauge.with.dots.needle.33percent") { uebernimm(w) }.buttonStyle(.neben).accessibilityIdentifier("uebernehmen") }
+                ForEach(n.gefahr ?? [], id: \.self) { if let t = modell.wissen.gefahr[$0] { Gefahr(text: t) } }
                 if !n.belege.isEmpty { Umbruch(abstand: 8) { ForEach(n.belege) { b in Button { nav.geh(Navigation.ziel(b.ziel, mittel: modell.m.n)) } label: { HStack(spacing: 6) { Text("\(b.nr)").font(.ziffer(13)).foregroundStyle(Farbe.akzent); Text(b.titel).font(.subheadline.weight(.medium)).lineLimit(1) }.padding(.horizontal, 12).frame(minHeight: 40).background(Farbe.karte, in: .capsule).contentShape(.capsule) }.buttonStyle(.plain).foregroundStyle(Farbe.tinte) } } }
-                HStack { Text(n.modell).font(.caption).foregroundStyle(.secondary); Spacer(); Button("An Anlage", systemImage: "tray.and.arrow.down") { sichern = n }.font(.caption.weight(.semibold)) }
+                erklaerung(n)
+                HStack { Label("Geprüfte Daten", systemImage: "checkmark.seal").font(.caption).foregroundStyle(.secondary); Spacer(); Button("An Anlage", systemImage: "tray.and.arrow.down") { sichern = n }.font(.caption.weight(.semibold)).frame(minHeight: 44) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    /// KI-Text steht immer getrennt von der geprüften Antwort
+    @ViewBuilder private func erklaerung(_ n: Nachricht) -> some View {
+        let entsteht = gespraech.erklaert == n.id
+        if n.ki != nil || entsteht {
+            Karte {
+                Label(entsteht ? "Die KI erklärt" : "Erklärung der KI", systemImage: "sparkles").font(.headline).foregroundStyle(Farbe.tinte)
+                if entsteht { if !gespraech.laufend.isEmpty { AntwortText(text: gespraech.laufend) }; ProgressView().accessibilityIdentifier("laeuft") } else {
+                    AntwortText(text: n.ki ?? "").accessibilityIdentifier("ki-text")
+                    if let w = n.weg { Text("Ausgeblendet, weil ohne Beleg: \(w.joined(separator: ", "))").font(.footnote.weight(.medium)).foregroundStyle(Farbe.warnung) }
+                    Text("\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+        } else if !["schutz", "ablassen", "herstellerwert", "nichts"].contains(n.art ?? ""), Gespraech.modell(modell.d.einst) != nil {
+            Button("Von der KI erklären lassen", systemImage: "sparkles") { gespraech.erklaere(n.id, modell) }.buttonStyle(.neben).disabled(gespraech.laeuft).accessibilityIdentifier("erklaeren")
+        }
+    }
+    private func uebernimm(_ w: Messung) {
+        var x = w
+        x.zeit = Date()
+        modell.m = x
+        nav.zu(.messen, .auswertung)
     }
 
     private var eingabe: some View {
@@ -98,7 +118,7 @@ struct ChatAnsicht: View {
                 Button { if gespraech.laeuft { gespraech.anhalten() } else { let t = text; text = ""; fokus = false; gespraech.frage(t, modell) } } label: { Image(systemName: gespraech.laeuft ? "stop.fill" : "arrow.up").font(.headline).frame(width: 44, height: 44).background(Farbe.fuchs, in: .circle).foregroundStyle(Farbe.nacht) }
                     .accessibilityLabel(gespraech.laeuft ? "Anhalten" : "Senden").accessibilityIdentifier("senden").disabled(!gespraech.laeuft && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && modell.anhang == nil)
             }
-            Text("KI kann sich irren. Sicherheitsrelevantes immer mit der Originalunterlage abgleichen.").font(.caption2).foregroundStyle(.secondary).frame(maxWidth: .infinity)
+            Text("Sicherheitsrelevantes immer mit der Originalunterlage abgleichen.").font(.caption2).foregroundStyle(.secondary).frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 14).padding(.vertical, 10).background(.bar)
     }

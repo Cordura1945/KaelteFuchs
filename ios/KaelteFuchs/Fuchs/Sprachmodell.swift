@@ -15,6 +15,20 @@ nonisolated protocol Sprachmodell: Sendable {
     func antworte(_ a: Auftrag, bild: CGImage?) -> AsyncThrowingStream<String, any Error>
 }
 
+nonisolated extension Sprachmodell {
+    /// Das Modell nennt nur Nummern passender Einträge. Dauert es zu lange, gilt das Ergebnis der Suche.
+    func waehle(_ w: Wahlauftrag, frist: Duration) async -> String? {
+        let a = Auftrag(system: w.system, prompt: w.prompt, grundlage: "", verlauf: [], quellen: [])
+        return await withTaskGroup(of: String?.self) { g in
+            g.addTask { var t = ""; do { for try await x in antworte(a, bild: nil) { t = x } } catch { return nil }; return t }
+            g.addTask { try? await Task.sleep(for: frist); return nil }
+            let erste = await g.next() ?? nil
+            g.cancelAll()
+            return erste
+        }
+    }
+}
+
 nonisolated extension Auftrag {
     var gespraech: String {
         verlauf.isEmpty ? prompt : "BISHERIGES GESPRÄCH\n" + verlauf.map { ($0.rolle == "nutzer" ? "Nutzer: " : "Fuchs: ") + $0.text }.joined(separator: "\n") + "\n\n" + prompt

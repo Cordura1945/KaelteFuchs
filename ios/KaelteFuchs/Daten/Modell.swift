@@ -128,11 +128,13 @@ import Observation
     }
     func suche(_ q: String) -> [Treffer] { q.trimmingCharacters(in: .whitespaces).isEmpty ? [] : (try? kern.frage("suche", q, eigene, 30)) ?? [] }
 
-    private nonisolated struct AuftragKern: Encodable { let frage: String; let verlauf: [Auftrag.Teil]; let stufe: Int; let m: Messung?; let vorgabe: [String: [Double]]?; let L: Double; let eigene: [Eigen]; let klein: Bool; let foto: String }
-    private func auftragKern(_ f: String, klein: Bool, foto: String) -> AuftragKern {
+    private nonisolated struct AuftragKern: Encodable { let frage: String; let verlauf: [Auftrag.Teil]; let stufe: Int; let m: Messung?; let vorgabe: [String: [Double]]?; let L: Double; let eigene: [Eigen]; let klein: Bool; let foto: String; let hatFoto: Bool; let eigeneCodes: [GefundenerCode]; let gewaehlt: [String]? }
+    private func auftragKern(_ f: String, klein: Bool, foto: String, hatFoto: Bool = false, gewaehlt: [String]? = nil, vor: [Nachricht]? = nil) -> AuftragKern {
         let mit = d.einst.messwerteMitgeben && m.p0u != nil && m.pcu != nil
-        return AuftragKern(frage: f, verlauf: d.chat.dropLast().filter { $0.rolle != "hinweis" }.map { .init(rolle: $0.rolle, text: $0.text) }, stufe: stufe, m: mit ? m : nil, vorgabe: vorgabe(m.profil), L: luftdruck, eigene: eigene, klein: klein, foto: foto)
+        return AuftragKern(frage: f, verlauf: (vor ?? d.chat.dropLast()).filter { $0.rolle != "hinweis" }.map { .init(rolle: $0.rolle, text: $0.text) }, stufe: stufe, m: mit ? m : nil, vorgabe: vorgabe(m.profil), L: luftdruck, eigene: eigene, klein: klein, foto: foto, hatFoto: hatFoto, eigeneCodes: d.codes.map { GefundenerCode(code: $0.code, hersteller: $0.hersteller, modell: $0.modell, text: $0.text, quelle: "eigener Eintrag") }, gewaehlt: gewaehlt)
     }
-    func auftrag(_ f: String, klein: Bool, foto: String) throws -> Auftrag { try kern.frage("auftrag", auftragKern(f, klein: klein, foto: foto)) }
-    func ohneKI(_ f: String, foto: String) -> OhneKI { (try? kern.frage("ohneKI", auftragKern(f, klein: false, foto: foto))) ?? OhneKI(text: "Dazu steht nichts im Nachschlagewerk.", quellen: []) }
+    func auftrag(_ f: String, klein: Bool, foto: String, hatFoto: Bool, vor: [Nachricht]) throws -> Auftrag { try kern.frage("auftrag", auftragKern(f, klein: klein, foto: foto, hatFoto: hatFoto, vor: vor)) }
+    func antwort(_ f: String, foto: String = "", hatFoto: Bool = false, gewaehlt: [String]? = nil) -> Antwort { (try? kern.frage("antwort", auftragKern(f, klein: false, foto: foto, hatFoto: hatFoto, gewaehlt: gewaehlt))) ?? Antwort() }
+    func wahlauftrag(_ f: String) -> Wahlauftrag? { try? kern.frage("wahlauftrag", auftragKern(f, klein: true, foto: "")) }
+    func verwandt(_ t: String) -> [Treffer] { (try? kern.frage("verwandt", t)) ?? [] }
 }

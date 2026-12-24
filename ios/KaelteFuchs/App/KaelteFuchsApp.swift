@@ -51,7 +51,7 @@ struct Wurzel: View {
             Tab("Fuchs", image: "Fuchs", value: Reiter.fuchs) { Stapel(reiter: .fuchs) { FuchsAnsicht() } }
         }
         .modifier(MelderAnsicht())
-        .modifier(Erscheinung(anzeige: modell.d.einst.anzeige))
+        .modifier(Erscheinung(anzeige: modell.d.einst.anzeige, rolle: modell.d.einst.rolle))
         .fullScreenCover(isPresented: Binding { modell.d.einst.rolle == 0 } set: { _ in }) { Begruessung() }
     }
 }
@@ -59,10 +59,13 @@ struct Wurzel: View {
 /// Hell, dunkel oder Sonne. Sonne heißt: höchster Kontrast und volle Displayhelligkeit, solange die App vorn ist.
 struct Erscheinung: ViewModifier {
     let anzeige: String
+    /// Nach der Begrüßung muss die Statusleiste neu gezeichnet werden
+    let rolle: Int
     @Environment(\.scenePhase) private var phase
     @State private var vorher: CGFloat?
     func body(content: Content) -> some View {
         content.onChange(of: "\(anzeige) \(phase == .active)", initial: true) { _, _ in setze() }
+            .onChange(of: rolle) { Task { try? await Task.sleep(for: .seconds(0.7)); for s in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) { for f in s.windows { f.rootViewController?.setNeedsStatusBarAppearanceUpdate() } } } }
     }
     private func setze() {
         for s in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {

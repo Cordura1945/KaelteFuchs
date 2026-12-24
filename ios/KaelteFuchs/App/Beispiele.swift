@@ -12,7 +12,7 @@ enum Beispiele {
         #if DEBUG
         if let r = wert("-rolle").flatMap(Int.init) { m.d.einst.rolle = r; if r == 1 { m.d.einst.werkzeug = 2 } }
         if let a = wert("-anzeige") { m.d.einst.anzeige = a }
-        if let u = wert("-dienst"), let n = wert("-modell") { m.d.einst.ki = "dienst"; m.d.einst.dienstURL = u; m.d.einst.dienstModell = n }
+        if let u = wert("-dienst"), let n = wert("-modell") { m.d.einst.ki = "dienst"; m.d.einst.dienstURL = u; m.d.einst.dienstModell = n; Gespraech.gemeinsam.frist = .seconds(150) }
         if arg.contains("-messung") { m.d.messung = Messung(n: "R449A", profil: "nk", ventil: "tev", p0u: 1.35, pcu: 15.2, tS: 1.5, tF: 33.9, zeit: Date()) }
         if arg.contains("-anlagen") {
             let a = Anlage(id: "a1", name: "Kühlraum 1", kunde: "Metzgerei Muster", ort: "Halle", hersteller: "Viessmann", modell: "TO2-CM 1230", serie: "7734567", n: "R449A", kg: 8.5, kontrolle: "2025-11-20")

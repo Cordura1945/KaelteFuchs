@@ -204,7 +204,7 @@ struct ThemaAnsicht: View {
                 Picker("Stufe", selection: Binding { s } set: { stufe = $0 }) { Text("Azubi").tag(1); Text("Geselle").tag(2); Text("Meister").tag(3) }.pickerStyle(.segmented)
                 Text(t.s[s - 1]).font(.title3).lineSpacing(5)
                 if let (n, z) = sprung[id] { Button(n) { nav.geh(z) }.buttonStyle(.haupt).padding(.top, 8) }
-                Button("Den Fuchs dazu fragen") { nav.fragFuchs("Erkläre mir \(t.titel) genauer, mit einem Beispiel aus der Praxis.") }.buttonStyle(.neben)
+                Verwandt(text: t.titel, ohne: "thema:\(t.id)")
             }
         }
     }
@@ -286,6 +286,20 @@ struct DatenAnsicht: View {
                 Link("BITZER A-540", destination: URL(string: "https://bitzer.de/shared_media/html/a-540/en-GB/369747979369749515.html")!)
             }
             .font(.subheadline)
+        }
+    }
+}
+
+/// Was zu einem Befund oder Thema sonst noch in der App steht
+struct Verwandt: View {
+    let text: String
+    var ohne = ""
+    @Environment(Modell.self) private var modell
+    var body: some View {
+        let t = modell.verwandt(text).filter { $0.id != ohne }
+        if !t.isEmpty {
+            Ueberschrift("Passt dazu")
+            Karte { ForEach(Array(t.enumerated()), id: \.element.id) { i, x in if i > 0 { Divider() }; NavigationLink(value: Navigation.ziel(x.ziel, mittel: modell.m.n)) { HStack { Reihe(titel: x.titel, unter: x.typ); Spacer(); Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary) }.contentShape(.rect) }.buttonStyle(.plain) } }
         }
     }
 }
