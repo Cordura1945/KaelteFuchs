@@ -21,7 +21,6 @@ struct BerichtAnsicht: View {
         if let a = modell.anlage(id) {
             let e = modell.eintraege(id).filter { $0.art != "bericht" }
             let gewaehlt = dabei ?? Set(e.filter { $0.datum == modell.heute }.map(\.id))
-            @Bindable var modell = modell
             Form {
                 Section {
                     TextField("Stichpunkte reichen: Verflüssiger gereinigt, Lüfterkondensator getauscht", text: Binding { modell.d.berichte[id] ?? "" } set: { modell.d.berichte[id] = $0 }, axis: .vertical).lineLimit(4...14).accessibilityIdentifier("arbeiten")
@@ -40,7 +39,7 @@ struct BerichtAnsicht: View {
                     Button { unterschreiben = true } label: { if unterschrift.isEmpty { Label("Kunde unterschreiben lassen", systemImage: "signature").frame(minHeight: 44) } else { UnterschriftBild(striche: unterschrift).frame(height: 90) } }
                     if !unterschrift.isEmpty { Button("Unterschrift löschen", role: .destructive) { unterschrift = [] } }
                 }
-                if modell.d.einst.betrieb.isEmpty { Section { TextField("Betrieb", text: $modell.d.einst.betrieb); TextField("Dein Name", text: $modell.d.einst.techniker) } header: { Text("Kopf des Berichts") } footer: { Text("Steht danach in den Einstellungen.") } }
+                if modell.d.einst.betrieb.isEmpty { Section { TextField("Betrieb", text: Binding { modell.d.einst.betrieb } set: { modell.d.einst.betrieb = $0 }); TextField("Dein Name", text: Binding { modell.d.einst.techniker } set: { modell.d.einst.techniker = $0 }) } header: { Text("Kopf des Berichts") } footer: { Text("Steht danach in den Einstellungen.") } }
                 Section { Button { erstelle(a, e.filter { gewaehlt.contains($0.id) }, e) } label: { if arbeitet { ProgressView() } else { Text("PDF erstellen") } }.buttonStyle(.haupt).disabled(arbeitet).listRowInsets(EdgeInsets()).listRowBackground(Color.clear).accessibilityIdentifier("pdf") }
             }
             .navigationTitle("Arbeitsbericht").navigationBarTitleDisplayMode(.inline)

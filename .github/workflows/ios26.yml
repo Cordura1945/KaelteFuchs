@@ -1,0 +1,31 @@
+name: iOS 26
+# Älteste unterstützte Fassung: baut mit Xcode 26 und bedient die App im Simulator mit iOS 26. Läuft von Hand und bei Änderungen an der App.
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/ios26.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios26
+  cancel-in-progress: true
+env:
+  XC: '26.6'
+  OSV: '26.5'
+  SCHALTER: 'OTHER_SWIFT_FLAGS=-D SDK26'
+jobs:
+  pruefen:
+    name: iOS 26
+    runs-on: macos-26
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        run: bash .github/app-test.sh bauen
+      - name: Testen
+        env:
+          TEST_RUNNER_JSC_useJIT: "0"
+          T: ${{ github.token }}
+          TEILE: 'Kern26:KaelteFuchsTests:iPhone 17|Geselle26:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister26:KaelteFuchsUITests/MeisterTests:iPhone 17|Barriere26:KaelteFuchsUITests/BarriereTests:iPhone 17'
+        run: bash .github/app-test.sh testen

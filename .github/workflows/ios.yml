@@ -3,17 +3,19 @@ name: iOS-App
 on:
   push:
     branches: [main]
-    paths: ['ios/**', 'kern/**', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'kern/**', '.github/workflows/ios.yml', '.github/app-test.sh']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: ios
   cancel-in-progress: true
+env:
+  OSV: '27.2'
 jobs:
   pruefen:
     name: ${{ matrix.name }}
-    runs-on: ${{ matrix.rechner || 'xcode-27' }}
+    runs-on: xcode-27
     timeout-minutes: 80
     strategy:
       fail-fast: false
@@ -21,21 +23,10 @@ jobs:
         include:
           - { name: 'Kern, Geselle, Meister', teile: 'Kern:KaelteFuchsTests:iPhone 17|Geselle:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister:KaelteFuchsUITests/MeisterTests:iPhone 18 Pro Max|Tablet:KaelteFuchsUITests/TabletTests:iPad' }
           - { name: 'Azubi, Anzeige, Barriere', teile: 'KI:KaelteFuchsUITests/KiTests:iPhone 17|Azubi:KaelteFuchsUITests/AzubiTests:iPhone 17e|Anzeige:KaelteFuchsUITests/AnzeigeTests:iPhone 17|Barriere:KaelteFuchsUITests/BarriereTests:iPhone 17', modell: 'attrappe' }
-          # Älteste unterstützte Fassung: Xcode 26 mit iOS 26
-          - { name: 'iOS 26', rechner: 'macos-26', xcode: '26.6', os: '26.5', schalter: 'OTHER_SWIFT_FLAGS=-D SDK26', teile: 'Kern26:KaelteFuchsTests:iPhone 17|Geselle26:KaelteFuchsUITests/GeselleTests:iPhone 17|Meister26:KaelteFuchsUITests/MeisterTests:iPhone 17|Barriere26:KaelteFuchsUITests/BarriereTests:iPhone 17' }
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
-        env:
-          XC: ${{ matrix.xcode }}
-          OSV: ${{ matrix.os || '27.2' }}
-          SCHALTER: ${{ matrix.schalter }}
-        run: |
-          if [ -n "$XC" ]; then sudo xcode-select -s "/Applications/Xcode_$XC.app"; fi; xcodebuild -version
-          mehr=(); if [ -n "$SCHALTER" ]; then mehr=("$SCHALTER"); fi
-          xcodebuild build-for-testing "${mehr[@]}" -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,name=iPhone 17,OS=$OSV" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { echo FEHLER > "$RUNNER_TEMP/bau.kaputt"; grep -E "error:|ld: |BUILD FAILED" "$RUNNER_TEMP/bau.log" | sort -u | head -60; }
-          # Kennt das System die Siri-Befehle?
-          M=$(find "$RUNNER_TEMP/dd/Build/Products" -path "*KaelteFuchs.app/Metadata.appintents/extract.actionsdata" | head -1); if [ -n "$M" ]; then echo "warning: KF Siri: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(list(d.get('actions',{}).keys()),[p.get('key') for s in d.get('autoShortcuts',[]) for p in s.get('phraseTemplates',[])])" "$M" 2>&1 | tail -1)" >> "$RUNNER_TEMP/bau.log"; else echo "warning: KF Siri: keine Befehle im Paket" >> "$RUNNER_TEMP/bau.log"; fi
+        run: bash .github/app-test.sh bauen
       - name: KI-Dienst nachstellen
         # Antwortet sofort und immer gleich: Hier geht es nur um den Ablauf in der App. Echte Modelle prüfen ki.yml und vergleich.yml.
         if: matrix.modell
@@ -47,38 +38,8 @@ jobs:
           TEST_RUNNER_JSC_useJIT: "0"
           T: ${{ github.token }}
           TEILE: ${{ matrix.teile }}
-          OSV: ${{ matrix.os || '27.2' }}
           TEST_RUNNER_KF_MODELL: ${{ matrix.modell }}
-        run: |
-          cd "$GITHUB_WORKSPACE"; schlecht=0
-          # Kennung eines Simulators mit der gewünschten iOS-Fassung, für „iPad“ ein passendes Modell
-          kennung() { xcrun simctl list devices available -j | python3 -c "import json,sys;w=sys.argv[1];o=sys.argv[2].replace('.','-');l=[(x['name'],x['udid']) for k,v in json.load(sys.stdin)['devices'].items() if o in k for x in v];p=[u for n,u in l if n==w] or [u for n,u in l if n.startswith(w) and ('A16' in n or 'Air 11' in n)] or [u for n,u in l if n.startswith(w)];print(p[0] if p else '')" "$1" "$OSV"; }
-          while IFS=: read -r teil tests geraet; do
-            erg="$RUNNER_TEMP/erg-$teil"; mkdir -p "$erg"; stand=success
-            grep -hE "error:|ld: |FAILED|SUCCEEDED" "$RUNNER_TEMP/bau.log" | sort -u | head -200 > "$erg/bau.txt" || true
-            grep -hE "warning:" "$RUNNER_TEMP/bau.log" | sort -u | head -80 > "$erg/warnungen.txt" || true
-            if [ -f "$RUNNER_TEMP/bau.kaputt" ]; then stand=failure; else
-              # Der Cloud-Mac ist langsam: erst den Simulator ganz hochfahren. Startet kein einziger Test, liegt es am Simulator, dann noch einmal.
-              id=$(kennung "$geraet"); echo "$teil auf $geraet ($id)"; wdh="-retry-tests-on-failure -test-iterations 2"
-              for versuch in 1 2 3; do
-                stand=success; rm -rf "$RUNNER_TEMP/$teil.xcresult"; 
-                (xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null & p=$!; for i in $(seq 36); do kill -0 $p 2> /dev/null || break; sleep 5; done; kill $p 2> /dev/null || true)
-                xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/$teil.xcresult" -only-testing:"$tests" $wdh > "$RUNNER_TEMP/$teil.log" 2>&1 < /dev/null || stand=failure
-                if [ $stand = success ] || grep -q "Test Case '.*started" "$RUNNER_TEMP/$teil.log"; then break; fi
-                echo "KF: $teil startete nicht, Versuch $versuch"; xcrun simctl shutdown all || true; sleep 5
-              done
-              grep -hE "error:|Test Case|FAILED|SUCCEEDED|KF:|Terminating|crash" "$RUNNER_TEMP/$teil.log" | tail -500 > "$erg/test.txt" || true
-              if [ -d "$RUNNER_TEMP/$teil.xcresult" ]; then xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$teil.xcresult" --output-path "$erg/bilder" > /dev/null || true; for f in "$erg"/bilder/*.png; do [ -f "$f" ] && sips -Z 1300 -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; fi
-              # Bildschirmvideos fehlgeschlagener Tests sind für ein Repository zu groß
-              find "$erg" -type f \( -name '*.mp4' -o -name '*.mov' -o -size +5M \) -delete 2> /dev/null || true
-              [ "$teil" = KI ] && tail -60 "$RUNNER_TEMP/dienst.log" > "$erg/dienst.txt" 2> /dev/null || true
-              xcrun simctl shutdown all || true
-            fi
-            [ $stand = success ] || { schlecht=1; echo "== $teil"; grep -hE "error:" "$erg/test.txt" "$erg/bau.txt" | sort -u | head -30; }
-            echo "$GITHUB_SHA $teil $stand" > "$erg/STAND"
-            (cd "$erg" && git init -q -b "ci-$teil" . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis $teil zu $GITHUB_SHA" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" "ci-$teil")
-          done <<< "$(echo "$TEILE" | tr '|' '\n')"
-          exit $schlecht
+        run: bash .github/app-test.sh testen
   geraet:
     uses: ./.github/workflows/iphone.yml
     permissions:
