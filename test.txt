@@ -1,0 +1,6 @@
+objc[35134]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LTn0zU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105f28310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LTn0zU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105f5c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[KaelteFuchsUITests.AnzeigeTests testDunkelUndSonne]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.AnzeigeTests testDunkelUndSonne]' passed (59.258 seconds).
+Test Case '-[KaelteFuchsUITests.AnzeigeTests testGrosseSchrift]' started (Iteration 1 of 2).
+Test Case '-[KaelteFuchsUITests.AnzeigeTests testGrosseSchrift]' passed (34.649 seconds).
+** TEST EXECUTE SUCCEEDED **
