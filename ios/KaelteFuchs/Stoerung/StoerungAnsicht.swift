@@ -84,7 +84,7 @@ struct CodesAnsicht: View {
     var body: some View {
         List {
             if suche.isEmpty {
-                Section { Text("Ein Code gilt nur für die genannte Baureihe. Hier stehen ausschließlich Codes aus Originalunterlagen und die, die du selbst einträgst.").font(.subheadline).foregroundStyle(Farbe.leise) }
+                Section { Text("Ein Code gilt nur für die genannte Baureihe. Steht ein anderer Markenname auf dem Regler, such auf dem Typenschild nach der Baureihe. Codes, die hier fehlen, trägst du selbst ein.").font(.subheadline).foregroundStyle(Farbe.leise) }
                 eigene(modell.d.codes)
                 Section("Aus Originalunterlagen") { ForEach(modell.wissen.codes) { h in
                     DisclosureGroup(isExpanded: Binding { offen.contains(h.id) } set: { if $0 { offen.insert(h.id) } else { offen.remove(h.id) } }) {
@@ -95,7 +95,7 @@ struct CodesAnsicht: View {
             } else {
                 let q = suche.lowercased().replacingOccurrences(of: " ", with: "")
                 let worte = suche.lowercased().split(separator: " ").map(String.init)
-                let t = modell.wissen.codes.flatMap { h in h.c.filter { c in worte.allSatisfy { w in c.c.lowercased().hasPrefix(w) || "\(h.hersteller) \(h.modell)".lowercased().contains(w) || (w.count > 3 && c.t.lowercased().contains(w)) } }.map { (h, $0) } }
+                let t = modell.wissen.codes.flatMap { h in h.c.filter { c in worte.allSatisfy { w in c.s.contains { $0.hasPrefix(w) } || "\(h.hersteller) \(h.modell)".lowercased().contains(w) || (w.count > 3 && c.t.lowercased().contains(w)) } }.map { (h, $0) } }
                 eigene(modell.d.codes.filter { ($0.code + $0.hersteller + $0.modell).lowercased().replacingOccurrences(of: " ", with: "").contains(q) })
                 Section("Aus Originalunterlagen") {
                     ForEach(Array(t.enumerated()), id: \.offset) { _, x in VStack(alignment: .leading, spacing: 4) { zeile(x.1.c, x.1.t); Text("\(x.0.hersteller) \(x.0.modell)").font(.footnote).foregroundStyle(Farbe.leise) } }

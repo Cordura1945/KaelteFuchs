@@ -122,7 +122,11 @@ nonisolated struct Wissen: Codable, Sendable {
     struct Punkt: Codable, Hashable, Sendable { let t: String; let e: String? }
     struct Liste: Codable, Identifiable, Hashable, Sendable { let id, name: String; let p: [Punkt] }
     struct Recht: Codable, Identifiable, Hashable, Sendable { let id, titel, stand, url: String; let p: [String] }
-    struct Code: Codable, Hashable, Sendable { let c, t: String }
+    struct Code: Codable, Hashable, Sendable {
+        let c, t: String
+        /// Einzelne Codes in Kleinschrift, „u1…u5“ ist hier aufgelöst
+        let s: [String]
+    }
     struct Codes: Codable, Identifiable, Hashable, Sendable { let id, hersteller, modell, quelle, url: String; let c: [Code] }
     struct Formel: Codable, Hashable, Sendable { let n, f, h, r: String }
     struct Kenn: Codable, Hashable, Sendable { let k, neu, alt: String }
