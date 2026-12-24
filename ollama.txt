@@ -1,0 +1,40 @@
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 35
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.01 ms, tokens: text = 35, total = 35
+slot print_timing: id  0 | task 0 | prompt eval time =    5115.38 ms /    35 tokens (  146.15 ms per token,     6.84 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    3271.54 ms /    10 tokens (  363.50 ms per token,     2.75 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    8386.92 ms /    45 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =          9
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 44, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/24 - 06:43:28 | 200 |   35.43s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.002 (3/1209) > 0.100
+slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 266006246
+srv  update_promp: updating prompt cache
+srv   prompt_save:  - saving prompt with length 44, total state size = 3.439 MiB (draft: 0.000 MiB)
+slot  prompt_save: id  0 | task -1 | prompt cache save took 98.29 ms
+srv   find_better:  - looking for better prompt, base f_keep = 0.068, f_sim = 0.002
+srv   find_better:    - prompt with length      44, lcp =       3, f_keep = 0.068, f_sim = 0.002
+srv        update:  - cache state: 1 prompts, 3.439 MiB (limits: 8192.000 MiB, 4096 tokens, 104813 est)
+srv        update:    - prompt 0x7a4509cc10:      44 tokens, checkpoints:  0,     3.439 MiB
+srv  update_promp: prompt cache update took 98.31 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.200
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 11 | processing task, is_child = 0
+slot   operator(): id  0 | task 11 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1209
+slot   operator(): id  0 | task 11 | cached n_tokens = 3, memory_seq_rm [3, end)
+slot print_timing: id  0 | task 11 | prompt processing, n_tokens =    512, progress = 0.43, t = 157.48 s / 3.25 tokens per second
+slot   operator(): id  0 | task 11 | cached n_tokens = 515, memory_seq_rm [515, end)
+sched_graph_realloc: graph reallocation: nodes = 2673 (changed = 0), splits = 525, n_same = 1, n_diff = 0
+[GIN] 2026/12/24 - 06:55:02 | 500 |     3m0s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv          stop: cancel task, id_task = 11
+slot      release: id  0 | task 11 | stop processing: n_tokens = 1027, truncated = 0
+srv  update_slots: all slots are idle

@@ -1,0 +1,85 @@
+Application, 0x1072ac8c0, pid: 7157, label: 'KälteFuchs' <App element pid: 7157>
+  Window (Main), 0x1072ac780, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4415193088.3>
+    Other, 0x1072acb40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4458587136.4>
+    Other, 0x1072ae800, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459781632.5>
+      Other, 0x1072afe80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459782912.6>
+        Other, 0x1072ada40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4415212032.7>
+          Other, 0x1072ad680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5288872288.8>
+            Other, 0x1072ae300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4458578944.9>
+              Other, 0x1072ad900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4458596224.10>
+                Other, 0x1072ade00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459747328.145>
+                  Other, 0x1072adcc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5273665536.146>
+                    Other, 0x1072acdc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 6124030784.147>
+                      Other, 0x1072aea80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 6124030624.148>
+                        Other, 0x1072acc80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459665920.149>
+                          NavigationBar, 0x1073183c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Der Fuchs' <AX element pid: 7157, elementOrHash.elementID: 5287478784.150>
+                            Button, 0x107318140, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Suchen und fragen' <AX element pid: 7157, elementOrHash.elementID: 4415549824.153>
+                            StaticText, 0x107319b80, {{160.7, 73.7}, {80.7, 20.7}}, label: 'Der Fuchs' <AX element pid: 7157, elementOrHash.elementID: 4459465216.154>
+                            Button, 0x107318500, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Mehr' <AX element pid: 7157, elementOrHash.elementID: 6024247040.155>
+                          Other, 0x107319540, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5358282816.151>
+                            Other, 0x107319a40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459470336.156>
+                              Other, 0x107318640, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5274433536.158>
+                                Other, 0x1073188c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5288883968.159>
+                                  ScrollView, 0x107319900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5306485760.160>
+                                    Other, 0x107318dc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5275380224.165>
+                                      Other, 0x107318b40, {{0.0, 0.0}, {402.0, 156.0}} <AX element pid: 7157, elementOrHash.elementID: 6025047872.170>
+                                    Other, 0x107319040, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5275381120.166>
+                                    Other, 0x107318c80, {{0.0, 116.0}, {402.0, 806.0}} <AX element pid: 7157, elementOrHash.elementID: 5307743232.167>
+                                      Other, 0x107318280, {{16.0, 132.0}, {370.0, 742.7}} <AX element pid: 7157, elementOrHash.elementID: 5288884928.171>
+                                        StaticText, 0x107318000, {{16.0, 132.0}, {370.0, 33.7}}, label: 'Antworten kommen aus dem Nachschlagewerk, erklären hilft granite4:3b über localhost.' <AX element pid: 7157, elementOrHash.elementID: 4462211104.174>
+                                        StaticText, 0x10731a440, {{72.3, 193.7}, {297.7, 42.3}}, label: 'Was sagen meine Messwerte, und was soll ich als Nächstes tun?' <AX element pid: 7157, elementOrHash.elementID: 5286791840.175>
+                                        StaticText, 0x10731a1c0, {{16.0, 264.0}, {84.0, 20.3}}, identifier: 'antwort', label: 'Gemessen' <AX element pid: 7157, elementOrHash.elementID: 5286791040.176>
+                                        StaticText, 0x10731a6c0, {{33.3, 292.3}, {351.0, 42.3}}, identifier: 'antwort', label: 'R449A: Saugdruck 1,35 bar, Hochdruck 15,20 bar (Überdruck)' <AX element pid: 7157, elementOrHash.elementID: 5286791360.177>
+                                        Image, 0x10731a580, {{16.7, 303.7}, {6.0, 6.0}}, identifier: 'antwort', label: 'Kreis' <AX element pid: 7157, elementOrHash.elementID: 5286792320.178>
+                                        StaticText, 0x10731aa80, {{33.3, 342.7}, {338.3, 42.3}}, identifier: 'antwort', label: 'Überhitzung 22,3 K, Richtwert 5 bis 12 K: zu hoch' <AX element pid: 7157, elementOrHash.elementID: 5286791200.179>
+                                        Image, 0x10731a800, {{16.7, 354.0}, {6.0, 6.0}}, identifier: 'antwort', label: 'Kreis' <AX element pid: 7157, elementOrHash.elementID: 5286790720.180>
+                                        StaticText, 0x10731a940, {{33.3, 393.0}, {330.3, 42.3}}, identifier: 'antwort', label: 'Unterkühlung 0,5 K, Richtwert 2 bis 8 K: zu niedrig' <AX element pid: 7157, elementOrHash.elementID: 5286796960.181>
+                                        Image, 0x10731ad00, {{16.7, 404.3}, {6.0, 6.0}}, identifier: 'antwort', label: 'Kreis' <AX element pid: 7157, elementOrHash.elementID: 5286796640.182>
+                                        StaticText, 0x10731ae40, {{16.0, 443.3}, {88.7, 20.3}}, identifier: 'antwort', label: 'Vermutung' <AX element pid: 7157, elementOrHash.elementID: 5286797280.183>
+                                        StaticText, 0x10731abc0, {{16.0, 471.7}, {361.0, 42.3}}, identifier: 'antwort', label: 'Für eine belastbare Aussage fehlen noch Messwerte. Erste Richtung: Kältemittelmangel.' <AX element pid: 7157, elementOrHash.elementID: 5286797600.184>
+                                        StaticText, 0x10731b0c0, {{16.0, 522.0}, {130.3, 20.3}}, identifier: 'antwort', label: 'Nächster Schritt' <AX element pid: 7157, elementOrHash.elementID: 5286797920.185>
+                                        StaticText, 0x10731b700, {{16.0, 550.3}, {331.7, 42.3}}, identifier: 'antwort', label: 'Schauglas: Schauglas bei laufender Anlage ansehen.' <AX element pid: 7157, elementOrHash.elementID: 5286798560.186>
+                                        Button, 0x10731af80, {{16.0, 604.7}, {172.7, 40.0}}, label: '1, Auswertung öffnen' <AX element pid: 7157, elementOrHash.elementID: 5286794560.187>
+                                          StaticText, 0x10731b840, {{28.0, 616.7}, {8.7, 16.0}}, label: '1' <AX element pid: 7157, elementOrHash.elementID: 5286790880.194>
+                                          StaticText, 0x10731b980, {{42.7, 615.7}, {134.0, 18.0}}, label: 'Auswertung öffnen' <AX element pid: 7157, elementOrHash.elementID: 5286794720.195>
+                                        Button, 0x10731bac0, {{196.7, 604.7}, {166.0, 40.0}}, label: '2, Kältemittelmangel' <AX element pid: 7157, elementOrHash.elementID: 5286803200.188>
+                                          StaticText, 0x10731be80, {{208.7, 616.7}, {8.7, 16.0}}, label: '2' <AX element pid: 7157, elementOrHash.elementID: 5286794880.196>
+                                          StaticText, 0x10731bc00, {{223.3, 615.7}, {127.3, 18.0}}, label: 'Kältemittelmangel' <AX element pid: 7157, elementOrHash.elementID: 5286795200.197>
+                                        Button, 0x10731bd40, {{16.0, 652.7}, {171.3, 40.0}}, label: '3, log-p-h-Diagramm' <AX element pid: 7157, elementOrHash.elementID: 5288878848.189>
+                                          StaticText, 0x10731b480, {{28.0, 664.7}, {8.7, 16.0}}, label: '3' <AX element pid: 7157, elementOrHash.elementID: 5286803360.198>
+                                          StaticText, 0x10731b200, {{42.7, 663.7}, {132.7, 18.0}}, label: 'log-p-h-Diagramm' <AX element pid: 7157, elementOrHash.elementID: 5286803520.199>
+                                        Image, 0x10731b5c0, {{33.7, 722.0}, {16.0, 19.3}}, identifier: 'sparkles', label: 'Funken' <AX element pid: 7157, elementOrHash.elementID: 5288882848.204>
+                                        StaticText, 0x10731a300, {{33.7, 722.0}, {153.3, 20.3}}, label: 'Erklärung der KI' <AX element pid: 7157, elementOrHash.elementID: 5288882688.205>
+                                        StaticText, 0x10731a080, {{16.0, 736.7}, {285.0, 52.3}}, identifier: 'ki-text', label: 'Der KI-Dienst ist nicht erreichbar.' <AX element pid: 7157, elementOrHash.elementID: 6025243904.208>
+                                        StaticText, 0x10731b340, {{32.0, 783.0}, {316.3, 33.7}}, label: '. Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.' <AX element pid: 7157, elementOrHash.elementID: 6025237824.209>
+                                        Image, 0x103627c00, {{17.0, 859.7}, {14.0, 14.0}}, identifier: 'checkmark.seal', label: 'Überprüft', Selected <AX element pid: 7157, elementOrHash.elementID: 5288877728.191>
+                                        StaticText, 0x103627480, {{17.0, 859.7}, {110.3, 14.4}}, label: 'Geprüfte Daten' <AX element pid: 7157, elementOrHash.elementID: 5288885568.192>
+                                        Button, 0x103625400, {{301.0, 858.7}, {85.0, 16.0}}, label: 'An Anlage' <AX element pid: 7157, elementOrHash.elementID: 5288885088.193>
+                                          StaticText, 0x103627ac0, {{301.0, 858.7}, {85.0, 16.0}}, label: 'An Anlage' <AX element pid: 7157, elementOrHash.elementID: 5288885248.202>
+                                          Image, 0x103627d40, {{302.3, 859.7}, {14.3, 14.0}}, identifier: 'tray.and.arrow.down', label: 'Eingang' <AX element pid: 7157, elementOrHash.elementID: 5288885408.203>
+                                    Other, 0x103627840, {{369.0, 116.0}, {30.0, 630.7}}, label: 'Vertikaler Rollbalken, 2 Seiten', value: 0 % <AX element pid: 7157, elementOrHash.elementID: 4459470848.168>
+                                      Other, 0x103627980, {{396.0, 119.0}, {3.0, 520.3}} <AX element pid: 7157, elementOrHash.elementID: 6025043392.172>
+                                    Other, 0x103627700, {{369.0, 116.0}, {30.0, 630.7}}, label: 'Vertikaler Rollbalken, 2 Seiten', value: 0 % <AX element pid: 7157, elementOrHash.elementID: 4459470848.168>
+                                      Other, 0x1036252c0, {{396.0, 119.0}, {3.0, 520.3}} <AX element pid: 7157, elementOrHash.elementID: 6025043392.172>
+                                  Button, 0x10645bc00, {{14.0, 764.7}, {44.0, 44.0}}, identifier: 'camera.fill', label: 'Foto anhängen' <AX element pid: 7157, elementOrHash.elementID: 5288884608.161>
+                                  Button, 0x10645be80, {{344.0, 764.7}, {44.0, 44.0}}, identifier: 'senden', label: 'Senden', Disabled <AX element pid: 7157, elementOrHash.elementID: 5288884288.162>
+                                  TextField, 0x106458640, {{82.0, 775.7}, {238.0, 22.0}}, identifier: 'frage', placeholderValue: 'Frage stellen' <AX element pid: 7157, elementOrHash.elementID: 4462042112.163>
+                                    Other, 0x10645a440, {{82.0, 775.7}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView' <AX element pid: 7157, elementOrHash.elementID: 5307722368.213>
+                                      Other, 0x106458c80, {{82.0, 775.7}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading' <AX element pid: 7157, elementOrHash.elementID: 4416499200.214>
+                                        Other, 0x106459e00, {{74.8, 762.2}, {16.5, 16.5}} <AX element pid: 7157, elementOrHash.elementID: 6125584384.216>
+                                        Other, 0x106458f00, {{82.0, 775.7}, {2.0, 0.0}} <AX element pid: 7157, elementOrHash.elementID: 4416469440.217>
+                                      Other, 0x106459a40, {{82.0, 775.7}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading' <AX element pid: 7157, elementOrHash.elementID: 4416498176.215>
+                                        Other, 0x106459180, {{74.8, 762.2}, {16.5, 16.5}} <AX element pid: 7157, elementOrHash.elementID: 6125585280.218>
+                                        Other, 0x106459f40, {{82.0, 775.7}, {2.0, 0.0}} <AX element pid: 7157, elementOrHash.elementID: 6125584832.219>
+                                    Other, 0x10645a6c0, {{82.0, 783.7}, {238.0, 11.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 7157, elementOrHash.elementID: 4459471872.169>
+                                      Other, 0x10645b840, {{85.0, 791.7}, {232.0, 3.0}} <AX element pid: 7157, elementOrHash.elementID: 6025043840.173>
+                                  StaticText, 0x10645b700, {{28.0, 816.7}, {346.0, 13.3}}, label: 'Sicherheitsrelevantes immer mit der Originalunterlage abgleichen.' <AX element pid: 7157, elementOrHash.elementID: 5288884128.164>
+                          Toolbar, 0x10645b340, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Symbolleiste' <AX element pid: 7157, elementOrHash.elementID: 4459667456.152>
+                            Other, 0x10645abc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 5307713408.157>
+              Other, 0x10645af80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4415198208.11>
+                Other, 0x106458780, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 7157, elementOrHash.elementID: 4458586112.13>
+                  Other, 0x10645ae40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4416463168.15>
+                  Other, 0x10645a300, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 7157, elementOrHash.elementID: 4458586624.16>
+  Window, 0x10645b980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 6023387392.210>
+    Other, 0x10645b480, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459662848.211>
+      Other, 0x10645b200, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 7157, elementOrHash.elementID: 4459662336.212>

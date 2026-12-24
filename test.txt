@@ -1,0 +1,5 @@
+** TEST BUILD SUCCEEDED **
+** TEST EXECUTE FAILED **
+/Users/runner/work/KaelteFuchs/KaelteFuchs/ios/KaelteFuchsUITests/Helfer.swift:47: error: -[KaelteFuchsUITests.KiTests testFreiesModellAntwortet] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{82.0, 775.7}, {238.0, 22.0}}, identifier: 'frage', placeholderValue: 'Frage stellen'
+Test Case '-[KaelteFuchsUITests.KiTests testFreiesModellAntwortet]' failed (470.220 seconds).
+Test Case '-[KaelteFuchsUITests.KiTests testFreiesModellAntwortet]' started.
