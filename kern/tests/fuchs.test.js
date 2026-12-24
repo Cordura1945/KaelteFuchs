@@ -33,3 +33,10 @@ test('Notfall: erst Menschen, dann die Anlage. Harmloses löst nichts aus', () =
   for (const [id, l] of Object.entries(soll)) for (const f of l) { const r = antwort(f); a.equal(r.art, 'notfall', f); a.equal(r.haupt, 'notfall:' + id, f); a.match(r.text, /Notruf 112/, f); a.match(A.gesprochen(r), /112/, f); }
   for (const f of ['Brennt R32?', 'Verdichter durchgebrannt', 'Magnetventil von Hand öffnen', 'Kontrollleuchte brennt', 'Heizstab brennt durch', 'Schütz klebt', 'Sicherheitsventil bläst ab', 'Öl tritt aus', 'Wie schütze ich mich vor Stromschlag?', 'Wann explodiert Propan?', 'Schauglas zischt', 'Brenner Flamme einstellen', 'Kältemittel strömt nicht durch den Verdampfer', 'Gas strömt durch das Magnetventil', 'Kältemittel aus der Flasche füllen', 'Ist R290 explosiv?']) a.ok(!/^notfall/.test(antwort(f).haupt || '') && antwort(f).art !== 'notfall', f);
   const w = antwort('Erste Hilfe'); a.equal(w.fragen.length, W.NOTFALL.length); a.match(ruf('antwort', { frage: w.fragen[0].t, gewaehlt: [w.fragen[0].id], L }).text, /Strom abschalten/); for (const d of ['', 2, 3, 4, 5, 6, 7, 8, 9, 10]) for (const [f] of JSON.parse(fs.readFileSync(`${__dirname}/fragen${d}.json`))) a.notEqual(antwort(f).art, 'notfall', f); });
+test('Carel easy: Parameter gelten nur, wenn die Baureihe genannt ist', () => {
+  const f = q => A.antwort({ frage: q, L: 1.01325 });
+  a.match(f('Was ist dP beim Carel easy?').text, /Längste Dauer der Abtauung/); a.match(f('wie stelle ich beim easy die Abtauung ein').text, /\*\*dI:\*\* Zeit zwischen/); a.match(f('Carel easy Parameter für die Tür').text, /\*\*d8:\*\*/);
+  for (const q of ['Carel ir33 Parameter AL', 'Dixell Parameter IdF', 'Carel Parameter dI']) { const r = f(q); a.match(r.text, /nicht belegt/, q); a.ok(!/Tieftemperaturalarm|Zeit zwischen/.test(r.text), q); }
+  a.ok(!/Carel easy/.test(f('Regler zeigt AL').text)); a.ok(!/Carel easy/.test(f('Fehler A4').text)); a.deepEqual(A.codesIn('A4 AL 230 V').filter(x => x.modell.startsWith('easy')), []);
+  a.match(f('Carel easy zeigt CHt').text, /Rückstellung von Hand/); a.match(f('was heißt SrC am easy split').text, /Wartung fällig/);
+});

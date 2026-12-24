@@ -71,6 +71,18 @@ final class TestoTests: XCTestCase {
         XCTAssertNil(Testo.lies(try XCTUnwrap(URL(string: "kaeltefuchs://anlage/1")), m))
         XCTAssertNotNil(Testo.lies(try XCTUnwrap(URL(string: "testoapp+de.kaeltefuchs.app://data?userinfo=messen&json=kaputt")), m)?.fehler)
     }
+    /// Derselbe Export als Datei, auch mit den unsichtbaren Zeichen am Anfang, die testo voranstellt
+    func testExportAlsDatei() throws {
+        let m = Modell.gemeinsam, u = URL.temporaryDirectory.appending(path: "Kälte.json")
+        try ("\u{FEFF}" + #"{"channels":[{"type":{"name":"HP"},"unit":{"name":"bar"},"values":[{"timeStamp":"1","value":14.2}]}],"properties":[{"name":"refrigerant","description":"R449A","values":[]}],"device":{"name":"testo 570s"},"timeStamp":"1798099200"}"#).write(to: u, atomically: true, encoding: .utf8)
+        defer { try? FileManager.default.removeItem(at: u) }
+        let t = Testo.liesDatei(u, m)
+        XCTAssertEqual(t.geraet, "testo 570s")
+        XCTAssertEqual(t.werte?["pcu"], 14.2)
+        try "{}".write(to: u, atomically: true, encoding: .utf8)
+        XCTAssertNotNil(Testo.liesDatei(u, m).fehler)
+        XCTAssertNotNil(Testo.liesDatei(URL.temporaryDirectory.appending(path: "gibt-es-nicht.json"), m).fehler)
+    }
 }
 
 final class AblageTests: XCTestCase {

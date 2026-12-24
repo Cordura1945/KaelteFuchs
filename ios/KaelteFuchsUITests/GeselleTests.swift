@@ -95,10 +95,10 @@ final class GeselleTests: Rolle {
     /// Werte kommen als Export aus testo Smart zurück
     func testMesswerteVonTesto() {
         func k(_ n: String, _ e: String, _ v: Double) -> String { "{\"type\":{\"name\":\"\(n)\"},\"unit\":{\"name\":\"\(e)\"},\"values\":[{\"timeStamp\":\"1798099200\",\"value\":\(v)}]}" }
-        let json = "{\"type\":{\"name\":\"Kälte\"},\"timeStamp\":\"1798099200\",\"device\":[{\"name\":\"testo 558s\"}],\"properties\":[{\"name\":\"refrigerant\",\"values\":[{\"name\":\"refrigerantValue\",\"value\":\"R32\"}]}],\"channels\":[\(k("LP", "bar", 9.2)),\(k("HP", "bar", 26.9)),\(k("toh", "°C", 12.8)),\(k("tcu", "°C", 37.5))]}"
+        let json = "{\"type\":{\"name\":\"Kälte\"},\"timeStamp\":\"1798099200\",\"device\":[{\"name\":\"testo 570s\"}],\"properties\":[{\"name\":\"refrigerant\",\"values\":[{\"name\":\"refrigerantValue\",\"value\":\"R32\"}]}],\"channels\":[\(k("LP", "bar", 9.2)),\(k("HP", "bar", 26.9)),\(k("toh", "°C", 12.8)),\(k("tcu", "°C", 37.5))]}"
         let b = Data(json.utf8).base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: ",")
         starte("-rolle", "2", "-testo", "-testojson", b)
-        siehe("testo 558s")
+        siehe("testo 570s")
         siehe("26,90 bar")
         bild("g40-testo")
         tippe("testo-uebernehmen")

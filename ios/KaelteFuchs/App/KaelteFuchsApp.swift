@@ -26,6 +26,12 @@ struct KaelteFuchsApp: App {
     /// kaeltefuchs://anlage/<id>, kaeltefuchs://rechner/<id>, kaeltefuchs://mittel/<name>, kaeltefuchs://probe/<id>
     private func oeffne(_ url: URL) {
         if let t = Testo.lies(url, modell) { nav.zu(.messen); nav.testo = t; return }
+        if url.isFileURL {
+            // Geteilte JSON-Datei. iOS legt eine Kopie in „Inbox“ ab, die danach niemand mehr braucht.
+            let t = Testo.liesDatei(url, modell)
+            if url.pathComponents.contains("Inbox") { try? FileManager.default.removeItem(at: url) }
+            nav.zu(.messen); nav.testo = t; return
+        }
         guard url.scheme == "kaeltefuchs" else { return }
         let id = url.lastPathComponent
         switch url.host() {

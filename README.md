@@ -15,8 +15,8 @@
 
 | Bereich | Inhalt |
 |---|---|
-| **Messen** | Monteurhilfe für 112 Kältemittel, auch alte und seltene: Drücke antippen, ziehen, ansagen oder aus testo Smart übernehmen, Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
-| **Störung** | Zwölf geführte Störungssuchen, auch für Regler und Abtauung, Fehlercodes mit Originalquelle, eigene Codes, Fremdgastest, Notfall und Erste Hilfe |
+| **Messen** | Monteurhilfe für 112 Kältemittel, auch alte und seltene: Drücke antippen, ziehen, ansagen oder aus testo Smart übernehmen (digitale Monteurhilfen wie testo 570s), Überhitzung und Unterkühlung sofort. „Auswerten“ vergleicht mit typischen Fehlerbildern und nennt die nächste sinnvolle Messung. |
+| **Störung** | Zwölf geführte Störungssuchen, auch für Regler und Abtauung, Fehlercodes mit Originalquelle (Carel ir33+, MPXPRO und easy, Dixell XR, Danfoss EKC 202, Daikin Altherma), eigene Codes, Fremdgastest, Notfall und Erste Hilfe |
 | **Werkzeug** | 18 Rechner, Magnetfeldtester für Magnetventile und Motoren, log-p-h-Diagramm, Einheiten, Bauteile, 25 Themen in drei Stufen, Vorschriften, Prüfungsfragen, Rechentrainer, Störungssimulator |
 | **Anlagen** | Historie, QR-Code, Fristen nach F-Gase-Verordnung, Checklisten, Druck- und Vakuumprobe, Arbeitsbericht als PDF mit Unterschrift |
 | **Fuchs** | Frage tippen, ansagen oder über Siri stellen: Die Antwort kommt aus Rechenkern und Nachschlagewerk. Typenschild, Reglermeldung und Schaltplan per Foto. Antworten lassen sich vorlesen. |
@@ -59,6 +59,8 @@ GitHub Actions baut die App bei jeder Änderung und bedient sie im Simulator so,
 ## Aufs iPhone
 
 **Mit Mac:** `ios/KaelteFuchs.xcodeproj` in Xcode 27 öffnen, unter „Signing & Capabilities“ das eigene Team eintragen, iPhone anschließen, starten. Mit einem kostenlosen Apple-Konto läuft die App sieben Tage und muss dann neu aufgespielt werden.
+
+**Ohne Mac, mit eigenem Zertifikat:** Der Ablauf „iOS-App“ legt bei jeder Änderung die Datei `KaelteFuchs.ipa` im Branch `ci-Geraet` ab. Sie ist nicht signiert. Wer ein Entwicklerzertifikat mit passendem Profil hat, signiert und installiert sie auf dem iPhone selbst, zum Beispiel mit der App Feather. Nötig ist iOS 26 oder neuer. Ohne gültiges Zertifikat startet die App nicht mehr, deshalb vorher in den Einstellungen unter „Deine Daten“ eine Sicherung erstellen.
 
 **Ohne Mac, über TestFlight:** Dafür ist ein kostenpflichtiges Apple-Entwicklerkonto nötig.
 
