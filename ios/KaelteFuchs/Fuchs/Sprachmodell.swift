@@ -65,7 +65,7 @@ nonisolated struct AppleModell: Sprachmodell {
             let lauf = Task {
                 do {
                     let sitzung = LanguageModelSession(instructions: a.system)
-                    let o = GenerationOptions(temperature: 0.2)
+                    let o = GenerationOptions(temperature: 0.2, maximumResponseTokens: 900)
                     if #available(iOS 27.0, *), let bild {
                         let p = Prompt { a.gespraech; Attachment(bild) }
                         for try await t in sitzung.streamResponse(to: p, options: o) { fort.yield(t.content) }
@@ -90,7 +90,8 @@ nonisolated struct DienstModell: Sprachmodell {
     let sieht = false
 
     private struct Nachricht: Encodable { let role, content: String }
-    private struct Anfrage: Encodable { let model: String; let messages: [Nachricht]; let stream = true; let temperature = 0.2 }
+    /// Die Obergrenze stoppt Modelle, die sich in Wiederholungen verlieren. Sie lässt auch Modellen Platz, die erst nachdenken.
+    private struct Anfrage: Encodable { let model: String; let messages: [Nachricht]; let stream = true; let temperature = 0.2; let max_tokens = 3000 }
     private struct Stueck: Decodable { struct Wahl: Decodable { struct Delta: Decodable { let content: String? }; let delta: Delta? }; let choices: [Wahl]? }
 
     func antworte(_ a: Auftrag, bild: CGImage?) -> AsyncThrowingStream<String, any Error> {
