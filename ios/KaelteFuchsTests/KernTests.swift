@@ -11,12 +11,25 @@ final class KernTests: XCTestCase {
         XCTAssertNil(k.saettigung("R32", druck: 500).tau)
     }
 
-    /// Dieselben Prüfpunkte wie im Kerntest unter Node, diesmal in JavaScriptCore
+    private struct Prueffall: Decodable { let n: String; let sat: [[Double]] }
+    private struct Pruefdatei: Decodable { let faelle: [Prueffall] }
+
+    /// Dieselben Prüfpunkte wie im Kerntest unter Node, diesmal in JavaScriptCore auf iOS
     func testPruefpunkte() throws {
         let u = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "kern/tests/testvektoren.json")
         guard let roh = try? Data(contentsOf: u) else { throw XCTSkip("Prüfpunkte nur im Quellbaum") }
-        let v = try XCTUnwrap(JSONSerialization.jsonObject(with: roh) as? [Any])
-        XCTAssertGreaterThan(v.count, 10)
+        let v = try JSONDecoder().decode(Pruefdatei.self, from: roh)
+        var n = 0, dT = 0.0, dp = 0.0
+        for f in v.faelle { for z in f.sat {
+            let s = k.druck(f.n, bei: z[0]), a = k.saettigung(f.n, druck: z[1]), b = k.saettigung(f.n, druck: z[4])
+            dp = max(dp, abs(try XCTUnwrap(s.siede) / z[1] - 1), abs(try XCTUnwrap(s.tau) / z[4] - 1))
+            dT = max(dT, abs(try XCTUnwrap(a.siede) - z[0]), abs(try XCTUnwrap(b.tau) - z[0]))
+            n += 1
+        } }
+        print("KF: \(n) Prüfpunkte, größte Abweichung \(dT) K und \(dp * 100) %")
+        XCTAssertGreaterThan(n, 100)
+        XCTAssertLessThan(dT, 0.01)
+        XCTAssertLessThan(dp, 0.001)
     }
 
     func testRechnerGebenErgebnisse() throws {

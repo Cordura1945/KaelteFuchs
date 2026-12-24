@@ -1,0 +1,83 @@
+import XCTest
+
+/// Meister: bewertet, rechnet, achtet auf Fristen und Pflichten
+final class MeisterTests: Rolle {
+    func testFristenUndRechner() {
+        starte("-rolle", "3", "-messung", "-anlagen")
+        bild("m01-start")
+        reiter("Anlagen")
+        siehe("überfällig")
+        bild("m02-anlagen")
+        app.staticTexts["Kühlraum 1"].firstMatch.tap()
+        siehe("Kältemittelverlust")
+        bild("m03-anlage")
+        app.swipeUp()
+        bild("m04-verlauf")
+        reiter("Werkzeug")
+        bild("m05-rechnen")
+        tippe("rechner-fgas")
+        siehe("Dichtheitskontrolle")
+        bild("m06-fgas")
+        tippe("feld-kg"); ziffern("12")
+        zurueck()
+        tippe("ph")
+        sleep(3)
+        let d = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'log-p-h-Diagramm R449A'")).firstMatch
+        if d.exists { d.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.5)).press(forDuration: 0.2, thenDragTo: d.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.45))) }
+        siehe("Enthalpie")
+        bild("m07-ph")
+        zurueck()
+        tippe("einheiten")
+        tippe("einheit-wert"); ziffern("25")
+        siehe("psi")
+        bild("m08-einheiten")
+    }
+
+    func testVakuumprobeUndListe() {
+        addUIInterruptionMonitor(withDescription: "Mitteilungen") { a in
+            for t in ["Erlauben", "Allow"] where a.buttons[t].exists { a.buttons[t].tap(); return true }
+            return false
+        }
+        starte("-rolle", "3", "-anlagen")
+        reiter("Werkzeug")
+        tippe("rechner-vakuum")
+        bild("m10-vakuum")
+        tippe("probe-start")
+        tippe("probe-p"); ziffern("1,8"); ziffern("16")
+        bild("m11-probe-start")
+        tippe("probe-los")
+        sleep(2)
+        app.tap()
+        siehe("Noch")
+        bild("m12-probe")
+        reiter("Anlagen")
+        tippe("checklisten")
+        tippe("liste-dicht")
+        for i in 0..<4 { tippe("punkt-\(i)") }
+        bild("m13-checkliste")
+        for _ in 0..<4 { app.swipeUp() }
+        tippe("abschliessen")
+        app.staticTexts["Kühlraum 1"].firstMatch.tap()
+        siehe("Bei der Anlage gespeichert")
+        bild("m14-abgeschlossen")
+    }
+
+    func testFuchsOhneNetzUndFoto() {
+        starte("-rolle", "3", "-messung", "-foto", "schild")
+        reiter("Fuchs")
+        bild("m20-fuchs")
+        let s = app.searchFields.firstMatch
+        XCTAssertTrue(s.waitForExistence(timeout: 5))
+        s.tap(); s.typeText("Hochdruck")
+        siehe("Hochdruckstörung")
+        bild("m21-suche")
+        tippe("fuchs-fragen")
+        XCTAssertTrue(finde("antwort").waitForExistence(timeout: 20))
+        bild("m22-antwort")
+        zurueck()
+        if app.buttons["Schließen"].exists { app.buttons["Schließen"].tap() }
+        tippe("foto")
+        siehe("RXM35R5V1B")
+        bild("m23-foto")
+    }
+}
