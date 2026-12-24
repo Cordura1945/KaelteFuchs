@@ -92,7 +92,7 @@ struct ChatAnsicht: View {
                 ForEach(n.gefahr ?? [], id: \.self) { if let t = modell.wissen.gefahr[$0] { Gefahr(text: t) } }
                 if !n.belege.isEmpty { Umbruch(abstand: 8) { ForEach(n.belege) { b in Button { nav.geh(Navigation.ziel(b.ziel, mittel: modell.m.n)) } label: { HStack(spacing: 6) { Text("\(b.nr)").font(.ziffer(13)).foregroundStyle(Farbe.akzent); Text(b.titel).font(.subheadline.weight(.medium)).lineLimit(1) }.padding(.horizontal, 12).frame(minHeight: 40).background(Farbe.karte, in: .capsule).contentShape(.capsule) }.buttonStyle(.plain).foregroundStyle(Farbe.tinte) } } }
                 erklaerung(n)
-                HStack(spacing: 18) { Label("Geprüfte Daten", systemImage: "checkmark.seal").font(.caption).foregroundStyle(Farbe.leise); Spacer(); Button(vorleser.spricht == n.id ? "Stopp" : "Vorlesen", systemImage: vorleser.spricht == n.id ? "stop.fill" : "speaker.wave.2") { if vorleser.spricht == n.id { vorleser.stopp() } else { vorleser.lies(n, modell) } }.font(.caption.weight(.semibold)).frame(minHeight: 44).accessibilityIdentifier("vorlesen"); Button("An Anlage", systemImage: "tray.and.arrow.down") { sichern = n }.font(.caption.weight(.semibold)).frame(minHeight: 44) }
+                HStack(spacing: 18) { if !["nichts", "auswahl"].contains(n.art ?? "") { Label("Geprüfte Daten", systemImage: "checkmark.seal").font(.caption).foregroundStyle(Farbe.leise) }; Spacer(); Button(vorleser.spricht == n.id ? "Stopp" : "Vorlesen", systemImage: vorleser.spricht == n.id ? "stop.fill" : "speaker.wave.2") { if vorleser.spricht == n.id { vorleser.stopp() } else { vorleser.lies(n, modell) } }.font(.caption.weight(.semibold)).frame(minHeight: 44).accessibilityIdentifier("vorlesen"); Button("An Anlage", systemImage: "tray.and.arrow.down") { sichern = n }.font(.caption.weight(.semibold)).frame(minHeight: 44) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -107,11 +107,11 @@ struct ChatAnsicht: View {
                 if entsteht { if !gespraech.laufend.isEmpty { AntwortText(text: gespraech.laufend) }; ProgressView().accessibilityIdentifier("laeuft") } else {
                     AntwortText(text: n.ki ?? "").accessibilityIdentifier("ki-text")
                     if let w = n.weg { Text("Ausgeblendet, weil ohne Beleg: \(w.joined(separator: ", "))").font(.footnote.weight(.medium)).foregroundStyle(Farbe.warnung) }
-                    Text("\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(Farbe.leise)
+                    Text(n.art == "nichts" ? "\(n.modell). Kann Fehler enthalten, geprüfte Einträge gab es dazu nicht." : "\(n.modell). Kann Fehler enthalten, es gilt die geprüfte Antwort darüber.").font(.footnote).foregroundStyle(Farbe.leise)
                 }
             }
-        } else if modell.d.einst.erklaeren, let ki = Gespraech.modell(modell.d.einst), !["schutz", "ablassen", "herstellerwert"].contains(n.art ?? ""), !["nichts", "auswahl", "foto"].contains(n.art ?? "") || ki.sieht && n.art == "foto" {
-            Button("Von der KI erklären lassen", systemImage: "sparkles") { gespraech.erklaere(n.id, modell) }.buttonStyle(.neben).disabled(gespraech.laeuft).accessibilityIdentifier("erklaeren")
+        } else if modell.d.einst.erklaeren, let ki = Gespraech.modell(modell.d.einst), Gespraech.darf(n.art ?? "", ki) {
+            Button(n.art == "nichts" || n.art == "auswahl" ? "Die KI fragen" : "Von der KI erklären lassen", systemImage: "sparkles") { gespraech.erklaere(n.id, modell) }.buttonStyle(.neben).disabled(gespraech.laeuft).accessibilityIdentifier("erklaeren")
         }
     }
     private func uebernimm(_ w: Messung) {

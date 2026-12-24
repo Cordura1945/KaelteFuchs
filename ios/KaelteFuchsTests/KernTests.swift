@@ -153,5 +153,16 @@ final class ZeichenTests: XCTestCase {
         XCTAssertEqual(gelesen, ["kaeltefuchs://anlage/4711-ab"])
         XCTAssertEqual(URL(string: gelesen?.first ?? "")?.lastPathComponent, "4711-ab")
     }
+    /// Starke Modelle dürfen auch ohne passenden Eintrag antworten, kleine nicht. Bei Schutzeinrichtungen schweigen beide.
+    @MainActor func testWannDieKiMitredet() throws {
+        let stark = DienstModell(basis: try XCTUnwrap(URL(string: "https://beispiel.de/v1")), modell: "stark", schluessel: "", sieht: true)
+        let blind = DienstModell(basis: stark.basis, modell: "blind", schluessel: "", sieht: false), klein = AppleModell()
+        for art in ["schutz", "ablassen", "herstellerwert"] { XCTAssertFalse(Gespraech.darf(art, stark), art); XCTAssertFalse(Gespraech.darf(art, klein), art) }
+        XCTAssertTrue(Gespraech.darf("wissen", klein))
+        XCTAssertTrue(Gespraech.darf("nichts", stark))
+        XCTAssertFalse(Gespraech.darf("nichts", klein))
+        XCTAssertTrue(Gespraech.darf("foto", stark))
+        XCTAssertFalse(Gespraech.darf("foto", blind))
+    }
     func testSchriftGeladen() { XCTAssertNotNil(UIFont(name: "B612-Bold", size: 20)); XCTAssertNotNil(UIImage(named: "Fuchs")) }
 }

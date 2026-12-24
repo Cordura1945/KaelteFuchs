@@ -130,6 +130,8 @@ nonisolated struct Einstellungen: Codable, Equatable, Sendable {
     var messwerteMitgeben = true
     /// Darf ein Sprachmodell Antworten in eigenen Worten erklären?
     var erklaeren = false
+    /// Ein starkes Modell antwortet dann bei jeder Frage mit, ohne weiteren Tipp
+    var erklaerenImmer = false
     /// Nach der ersten gelungenen Übernahme öffnet der Knopf testo Smart ohne Anleitung
     var testoKlappt = false
 }

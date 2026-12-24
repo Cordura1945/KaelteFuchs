@@ -20,7 +20,7 @@ Messen, Diagnose, Nachschlagen, Lernen und Berichte laufen ohne Netz und ohne Ko
 
 1. **Rechenkern:** Zahlen stammen aus geprüften Funktionen und Stoffdatentabellen, nie aus einem Sprachmodell.
 2. **Nachschlagewerk:** Der Fuchs setzt seine Antwort aus geprüften Einträgen zusammen. Fehlt ein Beleg, sagt er das. Unbekannte Fehlercodes und Drehmomente rät er nicht.
-3. **Sprachmodell, nur als Helfer:** Es wählt bei unklarer Frage den passenden Eintrag aus und kann die Antwort auf Wunsch erklären. Sätze mit unbelegten Zahlen oder Codes blendet die App aus. Möglich sind Apples Modell auf dem Gerät oder ein eigener Dienst mit OpenAI-kompatibler Schnittstelle. Versteht das Modell Bilder, bekommt es das Foto mit.
+3. **Sprachmodell, nur als Helfer:** Es wählt bei unklarer Frage den passenden Eintrag aus und kann die Antwort auf Wunsch erklären. Sätze mit unbelegten Zahlen oder Codes blendet die App aus. Möglich sind Apples Modell auf dem Gerät oder ein eigener Dienst mit OpenAI-kompatibler Schnittstelle. Versteht das Modell Bilder, bekommt es das Foto mit. Starke Modelle können auf Wunsch bei jeder Frage mitantworten, getrennt von der geprüften Antwort.
 
 Schutzeinrichtungen überbrücken und Kältemittel ablassen lehnt der Fuchs ab und zeigt den sicheren Weg.
 

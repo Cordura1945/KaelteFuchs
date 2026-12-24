@@ -50,8 +50,7 @@ import Observation
         let a = m.antwort(fr, foto: foto, hatFoto: hat)
         guard a.unsicher, !hat, let modell = Self.modell(m.d.einst), let w = m.wahlauftrag(fr) else {
             zeige(a, m)
-            // Ein Foto versteht nur ein Modell, das Bilder sieht. Dann antwortet es ohne weiteren Tipp.
-            if hat, m.d.einst.erklaeren, Self.modell(m.d.einst)?.sieht == true, let l = m.d.chat.last { erklaere(l.id, m) }
+            ergaenze(hat, m)
             return
         }
         laeuft = true
@@ -59,13 +58,30 @@ import Observation
             let wahl: [String] = await modell.waehle(w, frist: frist).flatMap { try? m.kern.frage("wahlErgebnis", $0, w.ids) } ?? []
             if !Task.isCancelled { zeige(wahl.isEmpty ? a : m.antwort(fr, gewaehlt: wahl), m, wahl: wahl.isEmpty ? nil : modell.name) }
             laeuft = false
+            if !Task.isCancelled { ergaenze(false, m) }
         }
+    }
+    /// Darf dieses Modell zu dieser Antwort etwas sagen? Bei Schutzeinrichtungen und Herstellerwerten bleibt es bei der festen Antwort.
+    /// Kleine Modelle erklären nur, was geprüft dasteht. Starke dürfen auch dann antworten, wenn kein Eintrag passt.
+    static func darf(_ art: String, _ ki: any Sprachmodell) -> Bool {
+        switch art {
+        case "schutz", "ablassen", "herstellerwert": false
+        case "foto": ki.sieht
+        case "nichts", "auswahl": !ki.klein
+        default: true
+        }
+    }
+    /// Zu einem Foto antwortet ein Modell, das Bilder sieht, von selbst. Sonst nur, wenn der Nutzer das für jede Frage will.
+    private func ergaenze(_ foto: Bool, _ m: Modell) {
+        guard m.d.einst.erklaeren, let ki = Self.modell(m.d.einst), let l = m.d.chat.last, Self.darf(l.art ?? "", ki) else { return }
+        if foto ? ki.sieht : m.d.einst.erklaerenImmer && !ki.klein { erklaere(l.id, m) }
     }
     /// Der Nutzer hat einen vorgeschlagenen Eintrag angetippt
     func nimm(_ f: Antwort.Folge, _ m: Modell) {
         guard !laeuft else { return }
         m.d.chat.append(Nachricht(rolle: "nutzer", text: f.t))
         zeige(m.antwort(f.t, gewaehlt: [f.id]), m)
+        ergaenze(false, m)
     }
     private func zeige(_ a: Antwort, _ m: Modell, wahl: String? = nil) {
         m.d.chat.append(Nachricht(rolle: "fuchs", text: a.text, belege: a.quellen, modell: wahl.map { "Ausgewählt mit \($0)" } ?? "", art: a.art, fragen: a.fragen.isEmpty ? nil : a.fragen, gefahr: a.gefahr.isEmpty ? nil : a.gefahr, uebernehmen: a.uebernehmen))

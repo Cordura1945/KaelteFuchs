@@ -24,4 +24,15 @@ final class KiTests: Rolle {
         XCTAssertGreaterThanOrEqual(antworten.count, 2)
         bild("k3-ausgewaehlt")
     }
+    /// Mit „Bei jeder Frage mitantworten“ kommt die Ergänzung ohne weiteren Tipp
+    func testAntwortetVonSelbstMit() throws {
+        guard let modell = ProcessInfo.processInfo.environment["KF_MODELL"], !modell.isEmpty else { throw XCTSkip("Kein Testmodell angegeben") }
+        starte("-rolle", "1", "-erklaeren", "-immer", "-dienst", "http://localhost:11434/v1", "-modell", modell)
+        reiter("Fuchs")
+        schreibe("frage", "Was macht ein Sammler?")
+        tippe("senden")
+        XCTAssertTrue(finde("antwort").waitForExistence(timeout: 60))
+        XCTAssertTrue(finde("ki-text").waitForExistence(timeout: 300))
+        bild("k4-von-selbst")
+    }
 }

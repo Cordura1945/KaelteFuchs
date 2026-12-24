@@ -58,14 +58,15 @@ struct EinstellungenAnsicht: View {
         Section {
             Picker("Der Fuchs antwortet mit", selection: $modell.d.einst.ki) { Text("Apple, auf dem Gerät").tag("auto"); Text("Eigener KI-Dienst").tag("dienst"); Text("Ohne KI").tag("aus") }.pickerStyle(.inline).labelsHidden()
             if modell.d.einst.ki == "dienst" {
-                Menu("Anbieter einsetzen") { ForEach(anbieter, id: \.0) { a in Button(a.0) { modell.d.einst.dienstURL = a.1; modell.d.einst.dienstModell = a.2; modell.d.einst.dienstSieht = true } } }
+                Menu("Anbieter einsetzen") { ForEach(anbieter, id: \.0) { a in Button(a.0) { modell.d.einst.dienstURL = a.1; modell.d.einst.dienstModell = a.2; modell.d.einst.dienstSieht = true; modell.d.einst.erklaeren = true; modell.d.einst.erklaerenImmer = true } } }
                 TextField("Adresse, etwa https://…/v1", text: $modell.d.einst.dienstURL).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                 TextField("Modellname", text: $modell.d.einst.dienstModell).textInputAutocapitalization(.never).autocorrectionDisabled()
                 SecureField("Schlüssel, falls nötig", text: $schluessel).onChange(of: schluessel) { _, s in Schluesselbund.schreibe(s) }
                 Toggle("Modell versteht Bilder", isOn: $modell.d.einst.dienstSieht)
             }
             if modell.d.einst.ki != "aus" { Toggle("Freie Erklärungen zulassen", isOn: $modell.d.einst.erklaeren) }
-        } header: { Text("KI") } footer: { Text(Gespraech.status(modell.d.einst) + (modell.d.einst.ki == "dienst" ? " Fragen, Messwerte und Fotos gehen an diesen Dienst. Gib keine Kundendaten ein. Kosten und Datenschutz regelt der Anbieter." : "") + (modell.d.einst.erklaeren && modell.d.einst.ki != "aus" ? " Mit freien Erklärungen darf die KI eine Antwort in eigenen Worten erläutern. Kleine Modelle haben dabei im Test auch Falsches geschrieben. Sätze mit unbelegten Zahlen blendet die App aus, den Rest musst du selbst prüfen." : "")) }
+            if modell.d.einst.ki == "dienst", modell.d.einst.erklaeren { Toggle("Bei jeder Frage mitantworten", isOn: $modell.d.einst.erklaerenImmer) }
+        } header: { Text("KI") } footer: { Text(Gespraech.status(modell.d.einst) + (modell.d.einst.ki == "dienst" ? " Fragen, Messwerte und Fotos gehen an diesen Dienst. Gib keine Kundendaten ein. Kosten und Datenschutz regelt der Anbieter." : "") + (modell.d.einst.erklaeren && modell.d.einst.ki != "aus" ? " Mit freien Erklärungen darf die KI eine Antwort in eigenen Worten erläutern. Kleine Modelle haben dabei im Test auch Falsches geschrieben. Sätze mit unbelegten Zahlen blendet die App aus, den Rest musst du selbst prüfen." : "") + (modell.d.einst.ki == "dienst" && modell.d.einst.erklaeren && modell.d.einst.erklaerenImmer ? " Antwortet die KI immer mit, rechnet der Anbieter jede Frage ab." : "")) }
     }
 
     private var sicherung: URL? {
