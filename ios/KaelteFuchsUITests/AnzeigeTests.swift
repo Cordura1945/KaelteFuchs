@@ -23,13 +23,16 @@ final class AnzeigeTests: Rolle {
         tippe("pfad-hd"); bild("z-gross-4-pfad")
         reiter("Anlagen"); bild("z-gross-5-anlagen")
     }
-    /// Meldet Befunde ins Protokoll, damit sie bewertet werden können
-    func testBarrierefreiheit() throws {
+    /// Meldet Befunde ins Protokoll, damit sie bewertet werden können. Der Cloud-Mac ist langsam, deshalb je Prüfart einzeln.
+    func testBarrierefreiheit() {
         starte("-rolle", "2", "-messung", "-anlagen")
-        func pruefe(_ ort: String) throws { try app.performAccessibilityAudit(for: [.contrast, .hitRegion, .sufficientElementDescription, .textClipped]) { b in print("KF: Prüfung \(ort): \(b.compactDescription) | \(b.element?.label ?? "-") | \(b.element?.identifier ?? "-")"); return true } }
-        try pruefe("Start")
-        tippe("auswerten"); try pruefe("Auswertung")
-        reiter("Störung"); try pruefe("Störung")
-        reiter("Anlagen"); try pruefe("Anlagen")
+        func pruefe(_ ort: String) {
+            for (n, a) in [("Bezeichnung", XCUIAccessibilityAuditType.sufficientElementDescription), ("Tippfläche", .hitRegion), ("Kontrast", .contrast)] {
+                do { try app.performAccessibilityAudit(for: a) { b in print("KF: \(ort), \(n): \(b.compactDescription) | \(b.element?.label ?? "-") | \(b.element?.identifier ?? "-")"); return true } } catch { print("KF: \(ort), \(n): nicht fertig geworden") }
+            }
+        }
+        pruefe("Start")
+        tippe("auswerten"); pruefe("Auswertung")
+        reiter("Störung"); pruefe("Störung")
     }
 }

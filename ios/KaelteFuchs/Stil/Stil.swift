@@ -7,8 +7,12 @@ extension Color {
     init(hex: UInt32) {
         self.init(.sRGB, red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
     }
-    init(hell: UInt32, dunkel: UInt32) {
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dunkel)) : UIColor(Color(hex: hell)) })
+    /// sonne gilt bei erhöhtem Kontrast, also auch im Sonnenmodus der App
+    init(hell: UInt32, dunkel: UInt32, sonne: UInt32? = nil) {
+        self.init(uiColor: UIColor { t in
+            if t.userInterfaceStyle == .dark { return UIColor(Color(hex: dunkel)) }
+            return UIColor(Color(hex: t.accessibilityContrast == .high ? sonne ?? hell : hell))
+        })
     }
 }
 
@@ -17,16 +21,16 @@ enum Farbe {
     static let nachtTief = Color(hex: 0x0A1722)
     static let fuchs = Color(hex: 0xF5A54C)
     static let eis = Color(hex: 0x74B9D3)
-    static let tinte = Color(hell: 0x12293E, dunkel: 0xEFF5F9)
-    static let akzent = Color(hell: 0x9A4F07, dunkel: 0xF5A54C)
-    static let saug = Color(hell: 0x1160B8, dunkel: 0x1A67C4)
-    static let saugTief = Color(hell: 0x0C4688, dunkel: 0x0F4180)
-    static let druck = Color(hell: 0xC22F25, dunkel: 0xC4352B)
-    static let druckTief = Color(hell: 0x93201A, dunkel: 0x8A211A)
+    static let tinte = Color(hell: 0x12293E, dunkel: 0xEFF5F9, sonne: 0x000000)
+    static let akzent = Color(hell: 0x9A4F07, dunkel: 0xF5A54C, sonne: 0x6B3400)
+    static let saug = Color(hell: 0x1160B8, dunkel: 0x1A67C4, sonne: 0x003A94)
+    static let saugTief = Color(hell: 0x0C4688, dunkel: 0x0F4180, sonne: 0x00245E)
+    static let druck = Color(hell: 0xC22F25, dunkel: 0xC4352B, sonne: 0xA30D08)
+    static let druckTief = Color(hell: 0x93201A, dunkel: 0x8A211A, sonne: 0x6E0400)
     static let saugText = Color(hell: 0x0C4F9C, dunkel: 0x7FB4F5)
     static let druckText = Color(hell: 0xA6231B, dunkel: 0xFF9188)
-    static let gut = Color(hell: 0x0B7A4B, dunkel: 0x3CCB8C)
-    static let warnung = Color(hell: 0xA3341F, dunkel: 0xFFA28F)
+    static let gut = Color(hell: 0x0B7A4B, dunkel: 0x3CCB8C, sonne: 0x005C36)
+    static let warnung = Color(hell: 0xA3341F, dunkel: 0xFFA28F, sonne: 0x7E1400)
     static let gefahr = Color(hex: 0xFFC400)
     static let flaeche = Color(hell: 0xE9EFF3, dunkel: 0x13283A)
     static let karte = Color(uiColor: .secondarySystemGroupedBackground)
@@ -51,8 +55,6 @@ func zahlKnapp(_ v: Double?) -> String {
     guard let v, v.isFinite else { return "" }
     return v.formatted(.number.precision(.fractionLength(0...4)).locale(Locale(identifier: "de_DE"))).replacingOccurrences(of: "-", with: "−")
 }
-
-extension EnvironmentValues { @Entry var sonne = false }
 
 struct HauptKnopf: ButtonStyle {
     @Environment(\.isEnabled) private var an
@@ -164,7 +166,7 @@ struct ErgebnisListe: View {
     }
 }
 
-/// Kurze Rückmeldung am unteren Rand
+/// Kurze Rückmeldung am oberen Rand
 @Observable final class Melder {
     var text: String?
     @ObservationIgnored private var lauf: Task<Void, Never>?
@@ -178,13 +180,13 @@ struct ErgebnisListe: View {
 struct MelderAnsicht: ViewModifier {
     @Environment(Melder.self) private var melder
     func body(content: Content) -> some View {
-        content.overlay(alignment: .bottom) {
+        content.overlay(alignment: .top) {
             if let t = melder.text {
                 Text(t).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 18).padding(.vertical, 12)
                     .background(Farbe.nacht, in: .capsule).overlay(Capsule().strokeBorder(.white.opacity(0.25)))
-                    .padding(.bottom, 96).padding(.horizontal, 20)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .padding(.top, 62).padding(.horizontal, 20)
+                    .transition(.move(edge: .top).combined(with: .opacity))
                     .accessibilityAddTraits(.isStaticText)
             }
         }

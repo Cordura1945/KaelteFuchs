@@ -25,7 +25,7 @@ struct FuchsAnsicht: View {
             }
         }
         .navigationTitle("Suchen und fragen")
-        .searchable(text: $suche, prompt: "Suchen oder fragen")
+        .searchable(text: $suche, placement: .navigationBarDrawer(displayMode: .always), prompt: "Suchen oder fragen")
         .onSubmit(of: .search) { frage() }
         .autocorrectionDisabled()
     }

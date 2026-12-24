@@ -91,7 +91,7 @@ struct Schaubild: View {
                 if punkte.isEmpty {
                     ForEach(teile) { t in
                         let breite = t.anker == .center ? t.f.width : 170.0
-                        Button { tippe(t.id) } label: { Color.clear.contentShape(.rect) }
+                        Button { tippe(t.id) } label: { Color.clear.contentShape(.rect) }.buttonStyle(.borderless)
                             .frame(width: breite * k, height: max(44, t.f.height * k))
                             .position(x: (t.anker == .center ? t.f.midX : t.anker == .leading ? 40 + breite / 2 : t.f.maxX - breite / 2) * k, y: t.f.midY * k)
                             .accessibilityLabel(t.name).accessibilityIdentifier("teil-\(t.id)")

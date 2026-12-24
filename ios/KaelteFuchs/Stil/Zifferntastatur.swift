@@ -76,6 +76,7 @@ struct ZifferBlatt: View {
         .presentationDetents([.height(430)])
         .presentationDragIndicator(.hidden)
         .presentationBackgroundInteraction(.enabled)
+        .presentationBackground(Color(uiColor: .systemBackground))
         .sensoryFeedback(.impact(weight: .light), trigger: tipp)
         .onAppear { index = folge.start; lade() }
     }

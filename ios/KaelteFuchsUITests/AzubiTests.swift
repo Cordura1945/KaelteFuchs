@@ -55,7 +55,7 @@ final class AzubiTests: Rolle {
         tippe("teil-tev")
         siehe("Thermostatisches Expansionsventil")
         bild("a16-bauteil")
-        zurueck(); zurueck()
+        zurueck(); sleep(1); zurueck(); sleep(1)
         tippe("themen")
         app.staticTexts["Schaltplan lesen"].firstMatch.tap()
         siehe("Ruhezustand")

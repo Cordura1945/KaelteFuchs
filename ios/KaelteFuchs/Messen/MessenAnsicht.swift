@@ -28,7 +28,7 @@ struct MessenAnsicht: View {
                 Button("Einstellungen", systemImage: "gearshape") { nav.geh(.einstellungen) }.accessibilityIdentifier("einstellungen")
             }
         }
-        .toolbarColorScheme(.dark, for: .navigationBar, .tabBar)
+        .toolbarColorScheme(nav.pfade[.messen, default: []].isEmpty ? .dark : nil, for: .navigationBar, .tabBar)
         .toolbarBackground(Farbe.nacht, for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .ziffern($folge)
@@ -109,7 +109,6 @@ struct ManometerHaelfte: View {
     let azubi: Bool
     let tippeDruck, tippeTemperatur, tippeErgebnis: () -> Void
     let ziehe: (Double) -> Void
-    @Environment(\.sonne) private var sonne
     @State private var anfang: Double?
 
     private var saug: Bool { seite == .saug }

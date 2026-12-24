@@ -9,7 +9,8 @@ class Rolle: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-leer", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] + arg
         app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60))
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 90))
+        XCTAssertTrue(app.buttons.firstMatch.waitForExistence(timeout: 60))
     }
     func bild(_ name: String) {
         let b = XCTAttachment(screenshot: app.screenshot())

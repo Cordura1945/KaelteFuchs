@@ -41,14 +41,6 @@ struct Wurzel: View {
     @Environment(Modell.self) private var modell
     @Environment(Navigation.self) private var nav
 
-    private var schema: ColorScheme? {
-        switch modell.d.einst.anzeige {
-        case "hell", "sonne": .light
-        case "dunkel": .dark
-        default: nil
-        }
-    }
-
     var body: some View {
         @Bindable var nav = nav
         TabView(selection: $nav.reiter) {
@@ -56,25 +48,29 @@ struct Wurzel: View {
             Tab("Störung", systemImage: "waveform.path.ecg", value: Reiter.stoerung) { Stapel(reiter: .stoerung) { StoerungAnsicht() } }
             Tab("Werkzeug", systemImage: "wrench.and.screwdriver", value: Reiter.werkzeug) { Stapel(reiter: .werkzeug) { WerkzeugAnsicht() } }
             Tab("Anlagen", systemImage: "building.2", value: Reiter.anlagen) { Stapel(reiter: .anlagen) { AnlagenAnsicht() } }
-            Tab("Fuchs", image: "Fuchs", value: Reiter.fuchs, role: .search) { Stapel(reiter: .fuchs) { FuchsAnsicht() } }
+            Tab("Fuchs", image: "Fuchs", value: Reiter.fuchs) { Stapel(reiter: .fuchs) { FuchsAnsicht() } }
         }
         .modifier(MelderAnsicht())
-        .preferredColorScheme(schema)
-        .environment(\.sonne, modell.d.einst.anzeige == "sonne")
-        .modifier(SonnenLicht(an: modell.d.einst.anzeige == "sonne"))
+        .modifier(Erscheinung(anzeige: modell.d.einst.anzeige))
         .fullScreenCover(isPresented: Binding { modell.d.einst.rolle == 0 } set: { _ in }) { Begruessung() }
     }
 }
 
-/// Sonnenmodus: volle Displayhelligkeit, solange die App vorn ist
-struct SonnenLicht: ViewModifier {
-    let an: Bool
+/// Hell, dunkel oder Sonne. Sonne heißt: höchster Kontrast und volle Displayhelligkeit, solange die App vorn ist.
+struct Erscheinung: ViewModifier {
+    let anzeige: String
     @Environment(\.scenePhase) private var phase
     @State private var vorher: CGFloat?
     func body(content: Content) -> some View {
-        content.onChange(of: an && phase == .active, initial: true) { _, hell in
-            guard let schirm = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.screen }).first else { return }
-            if hell { vorher = vorher ?? schirm.brightness; schirm.brightness = 1 } else if let v = vorher { schirm.brightness = v; vorher = nil }
+        content.onChange(of: "\(anzeige) \(phase == .active)", initial: true) { _, _ in setze() }
+    }
+    private func setze() {
+        for s in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {
+            for f in s.windows {
+                f.overrideUserInterfaceStyle = anzeige == "dunkel" ? .dark : anzeige == "auto" ? .unspecified : .light
+                if anzeige == "sonne" { f.traitOverrides.accessibilityContrast = .high } else if f.traitOverrides.contains(UITraitAccessibilityContrast.self) { f.traitOverrides.remove(UITraitAccessibilityContrast.self) }
+            }
+            if anzeige == "sonne", phase == .active { vorher = vorher ?? s.screen.brightness; s.screen.brightness = 1 } else if let v = vorher { s.screen.brightness = v; vorher = nil }
         }
     }
 }

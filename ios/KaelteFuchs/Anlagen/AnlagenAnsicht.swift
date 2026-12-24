@@ -188,7 +188,7 @@ struct AnlageAnsicht: View {
                     aktion("Kontrolliert", "checkmark.shield") { dicht = true }
                     aktion("Bericht", "doc.text") { nav.geh(.bericht(id)) }
                 }
-                Karte { ErgebnisListe(zeilen: zeilen(a, f)) }
+                Karte { ErgebnisListe(zeilen: zeilen(a, f)); if a.kg == nil { Button("Füllmenge eintragen, dann rechnet die App die Prüffristen") { bearbeiten = true }.font(.subheadline.weight(.semibold)).foregroundStyle(Farbe.akzent).multilineTextAlignment(.leading).frame(minHeight: 44) } }
                 if !a.notiz.isEmpty { Karte { Text(a.notiz) } }
                 Ueberschrift("Verlauf")
                 if e.isEmpty { Text("Noch keine Einträge.").foregroundStyle(.secondary) } else {
@@ -237,7 +237,7 @@ struct AnlageAnsicht: View {
         o.append(Zeile(l: "Dichtheitskontrolle", t: f?.pflicht ?? "–", e: ""))
         if let v = f?.verlust { o.append(Zeile(l: "Verlust in 12 Monaten", t: "\(zahl(v)) %" + (f?.grenze.map { ", zulässig \(zahl($0, 0)) %" } ?? ""), e: "", s: f?.verlustOk == false ? "warn" : "ok")) }
         if f?.les == true { o.append(Zeile(l: "Leckage-Erkennungssystem", t: "Pflicht", e: "", s: a.les == "ja" ? "ok" : "warn")) }
-        if let v = f?.verbot, !v.isEmpty { o.append(Zeile(l: "Nachfüllen", t: v, e: "", s: "warn")) }
+        if let v = f?.verbot, !v.isEmpty { o.append(Zeile(l: "Nachfüllen", t: v, e: "", s: v.contains("verboten seit") ? "warn" : nil)) }
         let g = [a.hersteller, a.modell].filter { !$0.isEmpty }.joined(separator: " ")
         if !g.isEmpty { o.append(Zeile(l: "Gerät", t: g, e: "")) }
         if !a.serie.isEmpty { o.append(Zeile(l: "Seriennummer", t: a.serie, e: "")) }

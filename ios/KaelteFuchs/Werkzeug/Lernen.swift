@@ -144,6 +144,7 @@ struct SimulatorAnsicht: View {
                 Text("Vereinfachtes Modell für stationären Betrieb. Echte Anlagen streuen stärker.").font(.footnote).foregroundStyle(.secondary)
             }
         }
+        .id("\(fall?.seed ?? 0) \(tipp != nil)")
     }
     private func neu(_ schwer: Bool) {
         laedt = true

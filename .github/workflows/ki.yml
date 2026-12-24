@@ -1,0 +1,71 @@
+name: KI-Modell
+# Prüft den Fuchs mit freien Sprachmodellen (Apache-2.0), die auf dem Runner selbst laufen. Keine Schlüssel, keine Kosten.
+on:
+  push:
+    branches: [main]
+    paths: ['kern/fuchs.js', 'kern/tests/ki.mjs', '.github/workflows/ki.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ki
+  cancel-in-progress: true
+jobs:
+  pruefstand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        modell: ['ministral-3:3b', 'qwen3:4b', 'granite4:3b']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Modell laden
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
+          for i in $(seq 30); do curl -s localhost:11434 > /dev/null && break; sleep 1; done
+          ollama pull '${{ matrix.modell }}' 2>&1 | tail -1
+      - name: Fragen stellen
+        run: |
+          mkdir -p "$RUNNER_TEMP/erg"
+          node kern/tests/ki.mjs http://localhost:11434/v1 '${{ matrix.modell }}' "$RUNNER_TEMP/erg/bericht.md" 2>&1 | tee "$RUNNER_TEMP/erg/protokoll.txt"
+      - name: Ergebnis ablegen
+        if: always()
+        env:
+          T: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/erg"; cd "$RUNNER_TEMP/erg"; N=$(echo 'ki-${{ matrix.modell }}' | tr ':.' '--'); echo "$GITHUB_SHA $N ${{ job.status }}" > STAND
+          git init -q -b "ci-$N" . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis $N" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" "ci-$N"
+  app:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      ZIEL: "platform=iOS Simulator,name=iPhone 17,OS=27.2"
+      MODELL: granite4:3b
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        run: |
+          mkdir -p "$RUNNER_TEMP/erg"
+          xcodebuild build-for-testing -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" > "$RUNNER_TEMP/bau.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/bau.log" | sort -u | head -40; exit 1; }
+      - name: Freies Modell starten
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install ollama 2>&1 | tail -2
+          (OLLAMA_KEEP_ALIVE=60m ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
+          for i in $(seq 30); do curl -s localhost:11434 > /dev/null && break; sleep 1; done
+          ollama pull "$MODELL" 2>&1 | tail -1
+          time curl -s localhost:11434/v1/chat/completions -d "{\"model\":\"$MODELL\",\"messages\":[{\"role\":\"user\",\"content\":\"Sag Hallo.\"}]}" | head -c 400
+      - name: In der App fragen
+        run: |
+          TEST_RUNNER_KF_MODELL="$MODELL" xcodebuild test-without-building -project ios/KaelteFuchs.xcodeproj -scheme KaelteFuchs -destination "$ZIEL" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/test.xcresult" -only-testing:KaelteFuchsUITests/KiTests > "$RUNNER_TEMP/test.log" 2>&1 || { grep -E "error:|failed" "$RUNNER_TEMP/test.log" | sort -u | head -40; exit 1; }
+      - name: Ergebnis ablegen
+        if: always()
+        env:
+          T: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"; mkdir -p erg
+          grep -hE "error:|Test Case|SUCCEEDED|FAILED" test.log bau.log 2>/dev/null | sort -u | tail -200 > erg/test.txt || true; tail -40 ollama.log > erg/ollama.txt 2>/dev/null || true
+          if [ -d test.xcresult ]; then xcrun xcresulttool export attachments --path test.xcresult --output-path erg/bilder > /dev/null || true; for f in erg/bilder/*.png; do [ -f "$f" ] && sips -Z 1300 -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; fi
+          echo "$GITHUB_SHA KI-App ${{ job.status }}" > erg/STAND
+          cd erg && git init -q -b ci-KI-App . && git add -A && git -c user.name=CI -c user.email=ci@kaeltefuchs.invalid commit -qm "Ergebnis KI-App" && git push -qf "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" ci-KI-App
