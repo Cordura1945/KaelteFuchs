@@ -114,6 +114,7 @@ struct CodesAnsicht: View {
     @State private var suche = ""
     @State private var neu = false
     @Environment(Modell.self) private var modell
+    private let parameter = "Parameter: "
     init(offen: String) { _offen = State(initialValue: offen.isEmpty ? [] : [offen]) }
 
     var body: some View {
@@ -123,7 +124,9 @@ struct CodesAnsicht: View {
                 eigene(modell.d.codes)
                 Section("Aus Originalunterlagen") { ForEach(modell.wissen.codes) { h in
                     DisclosureGroup(isExpanded: Binding { offen.contains(h.id) } set: { if $0 { offen.insert(h.id) } else { offen.remove(h.id) } }) {
-                        ForEach(h.c, id: \.self) { zeile($0.c, $0.t) }
+                        ForEach(h.c.filter { !$0.t.hasPrefix(parameter) }, id: \.self) { zeile($0.c, $0.t) }
+                        let p = h.c.filter { $0.t.hasPrefix(parameter) }
+                        if !p.isEmpty { Text("Parameter").font(.headline).foregroundStyle(Farbe.tinte).accessibilityAddTraits(.isHeader); ForEach(p, id: \.self) { zeile($0.c, String($0.t.dropFirst(parameter.count))) } }
                         if let u = URL(string: h.url) { Link(destination: u) { Label("Quelle: \(h.quelle)", systemImage: "doc.text").font(.footnote) } }
                     } label: { Reihe(titel: h.hersteller, unter: h.modell) }
                 } }

@@ -145,4 +145,19 @@ final class GeselleTests: Rolle {
         siehe("Fühlertyp oder Abgleich")
         bild("g64-regler-ergebnis")
     }
+    /// Der Fuchs erklärt einen Parameter und führt zur Liste der Baureihe, dort stehen Parameter unter den Codes
+    func testReglerparameter() {
+        starte("-rolle", "2")
+        reiter("Fuchs")
+        let s = app.searchFields.firstMatch
+        XCTAssertTrue(s.waitForExistence(timeout: 8)); s.tap(); s.typeText("Was ist dP beim Carel easy?")
+        tippe("fuchs-fragen")
+        siehe("Längste Dauer der Abtauung")
+        bild("g65-parameter")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "dP, Carel easy")).firstMatch.tap()
+        let ziel = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Zeit zwischen zwei Abtauungen")).firstMatch
+        for _ in 0..<8 where !ziel.waitForExistence(timeout: 1) { app.swipeUp() }
+        siehe("Zeit zwischen zwei Abtauungen")
+        bild("g66-parameterliste")
+    }
 }
