@@ -27,6 +27,7 @@ enum Ziel: Hashable {
         switch v.art {
         case "rechner": .rechner(v.id)
         case "mittel": .mittel(v.id)
+        case "mittelliste": .mittelliste
         case "pfad": v.knoten.map { .ergebnis(v.id, $0) } ?? .pfad(v.id)
         case "bauteil": .bauteil(v.id)
         case "thema": .thema(v.id)

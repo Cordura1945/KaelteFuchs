@@ -4,7 +4,7 @@ Die App rechnet mit fertigen Tabellen (`kern/stoffdaten.json`). Hier steht, wie 
 
 1. [CoolProp](https://github.com/CoolProp/CoolProp) als gemeinsame Bibliothek bauen, dazu `paar.cpp` gegen dieselbe Bibliothek: `g++ -shared -fPIC paar.cpp -o libpaar.so -L. -lCoolProp`
 2. Pfade setzen: `COOLPROP` (Quellbaum), `COOLPROP_LIB`, `PAAR_LIB`, `KERN`
-3. `gen.py` erzeugt die 27 häufigen Kältemittel, `selten.py` die 86 seltenen und alten, `zusammenbau.py` führt beide zusammen und zieht neue Prüfpunkte.
+3. `gen.py` erzeugt die 27 häufigen Kältemittel, `selten.py` die 85 seltenen und alten, `zusammenbau.py` führt beide zusammen und zieht neue Prüfpunkte.
 
 | Datei | Aufgabe |
 |---|---|
